@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  parseJunit, parseCoverage, assetKey, parseLighthouse,
+  parseJunit, parseCoverage, assetKey, parseLighthouse, pathProblems,
   coverageComment, bundleComment, appendHistory, type Metrics,
 } from './metrics.ts'
 
@@ -98,5 +98,18 @@ describe('appendHistory', () => {
     const h = appendHistory([one, { ...one, sha: 'b' }], { ...one, sha: 'a', tests: 9 }, 2)
     expect(h.map((e) => [e.sha, e.tests])).toEqual([['b', 1], ['a', 9]])
     expect(appendHistory(h, { ...one, sha: 'c' }, 2).map((e) => e.sha)).toEqual(['a', 'c'])
+  })
+})
+
+describe('pathProblems (the built app must work under any repo name)', () => {
+  const html = '<link href="./assets/a.css"><script src="./assets/a.js"></script>'
+  const manifest = JSON.stringify({ start_url: './', scope: './', icons: [{ src: 'icon-192.png' }] })
+  it('accepts relative paths only', () => {
+    expect(pathProblems(html, manifest)).toEqual([])
+  })
+  it('flags absolute or repo-specific paths in index.html and the manifest', () => {
+    expect(pathProblems('<script src="/Are/assets/a.js"></script>', manifest)).toEqual(['index.html: /Are/assets/a.js'])
+    expect(pathProblems(html, JSON.stringify({ start_url: '/Are/app/', scope: './', icons: [{ src: '/icon.png' }] })))
+      .toEqual(['manifest start_url: /Are/app/', 'manifest icon: /icon.png'])
   })
 })

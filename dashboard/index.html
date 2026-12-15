@@ -112,6 +112,8 @@
 </div>
 
 <script>
+// The repo comes from the Pages URL (<owner>.github.io/<repo>/), so a rename never leaves stale links.
+const REPO = `https://github.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}`
 const $ = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const kb = (b) => (b / 1024).toFixed(1)
@@ -181,7 +183,7 @@ async function load() {
   if (!m) { main.innerHTML = '<p class="empty">ยังไม่มีข้อมูล: รอ CI รันบน main ครั้งแรก</p>'; return }
 
   document.getElementById('commit').innerHTML =
-    `commit <a href="https://github.com/sittipew101/Are/commit/${esc(m.sha)}"><code>${esc(m.sha.slice(0, 7))}</code></a><br>${ago(m.date)}`
+    `commit <a href="${REPO}/commit/${esc(m.sha)}"><code>${esc(m.sha.slice(0, 7))}</code></a><br>${ago(m.date)}`
 
   const ok = m.status === 'success', t = m.tests, c = m.coverage, b = m.bundle, l = m.lighthouse, p = m.pwa
   const installable = p && p.manifest && p.icons && p.serviceWorker
@@ -230,7 +232,7 @@ async function load() {
   </div></section>`))
 
   const rows = h.slice(-12).reverse().map((e) => `<tr>
-    <td><a href="https://github.com/sittipew101/Are/commit/${esc(e.sha)}"><code>${esc(e.sha.slice(0, 7))}</code></a></td>
+    <td><a href="${REPO}/commit/${esc(e.sha)}"><code>${esc(e.sha.slice(0, 7))}</code></a></td>
     <td>${ago(e.date)}</td><td>${e.passed}/${e.tests}</td>
     <td>${e.coverage != null ? e.coverage.toFixed(1) + '%' : '—'}</td>
     <td>${e.gzip != null ? kb(e.gzip) + ' KB' : '—'}</td>
