@@ -32,6 +32,15 @@ describe('homographs', () => {
 })
 
 describe('poolFor', () => {
+  it('kana distractors come from the same script and group (e.g. combos vs combos), not all kana', () => {
+    const k = (id: string, romaji: string, tags: string[]) => item({ id, type: 'kana', world: 1, romaji, tags })
+    const combos = ['kya', 'kyu', 'kyo', 'sha', 'shu'].map(r => k(`h-${r}`, r, ['hiragana', 'combo']))
+    const basic = ['ku', 'ka', 'ki'].map(r => k(`h-${r}`, r, ['hiragana', 'basic']))
+    const kata = k('k-kya', 'kya', ['katakana', 'combo'])
+    expect(poolFor([...combos, ...basic, kata], combos[0])).toEqual(['kya', 'kyu', 'kyo', 'sha', 'shu'])
+    // a group too small for 3 distractors falls back to every kana
+    expect(poolFor([...combos, ...basic, kata], basic[0])).toHaveLength(9)
+  })
   it('draws distractors from the same item type only', () => {
     expect(poolFor([a, cat, dog, kj], cat)).toEqual(['แมว', 'dog'])
     expect(poolFor([a, cat, dog, kj], a)).toEqual(['a'])

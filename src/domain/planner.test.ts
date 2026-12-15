@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { planDay, planSession, pickMinutes, requiredMinutesPerDay, type PlanInput } from './planner'
 import { unlockedWorlds } from './unlock'
 import { newCard } from './srs'
+import { WORLDS } from './syllabus'
 import type { ContentItem, UserCard } from './types'
 
 const now = new Date('2026-12-15T03:00:00Z')
@@ -87,6 +88,18 @@ describe('difficulty', () => {
 })
 
 describe('feasibility', () => {
+  it('a fresh start needs the whole ~150 h of the N5 syllabus, not just the app items (PEDAGOGY §0)', () => {
+    expect(requiredMinutesPerDay(kana(208), () => false, '2026-12-15', '2027-03-25') * 100).toBeCloseTo(150 * 60) // 100 days
+  })
+  it('when your own answer times make the items slower than the hour budget, the items win', () => {
+    const slow = WORLDS.map(w => ({ ...w, minNew: 20, minReview: 5 }))
+    expect(requiredMinutesPerDay(kana(208), () => false, '2026-12-15', '2027-03-25', slow)).toBeGreaterThan(150 * 60 / 100)
+  })
+  it('a skill counts only its share not yet introduced', () => {
+    const half = (id: string) => Number(id.split('-')[1]) < 104
+    const full = requiredMinutesPerDay(kana(208), () => false, '2026-12-15', '2027-03-25')
+    expect(full - requiredMinutesPerDay(kana(208), half, '2026-12-15', '2027-03-25')).toBeCloseTo(15 * 60 / 2 / 100)
+  })
   it('is ok with a generous target', () => {
     expect(planDay(base({ targetDate: '2028-12-15', minutesPerDay: 60 })).feasibility.ok).toBe(true)
   })
@@ -134,7 +147,8 @@ describe('onboarding defaults (fix 1)', () => {
   const OPTIONS = [10, 15, 20, 30, 45, 60]
   it('picks the smallest option that makes a fresh start feasible', () => {
     const req = requiredMinutesPerDay(kana(208), () => false, '2026-12-15', '2027-06-13') // 180 days
-    expect(pickMinutes(req, OPTIONS)).toBe(30)
+    expect(req).toBeCloseTo(150 * 60 / 180) // the 150 h budget, not the app's item estimate
+    expect(pickMinutes(req, OPTIONS)).toBe(60)
   })
   it('the picked default never shows the warning on day one', () => {
     for (const target of ['2027-03-15', '2027-06-13', '2027-12-15', '2028-06-15']) {

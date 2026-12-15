@@ -10,10 +10,10 @@ import type { Quest } from '../domain/planner'
 import { th } from '../i18n/th'
 import { saveFailed } from '../ui/toast'
 
-interface Props { profile: Profile; onStart: (q: Quest) => void; onQuick: () => void; onSettings: () => void }
+interface Props { profile: Profile; onStart: (q: Quest) => void; onQuick: () => void; onSettings: () => void; onStats?: () => void }
 interface WorldStat { introduced: number; mastered: number; total: number }
 
-export function Home({ profile, onStart, onQuick, onSettings }: Props) {
+export function Home({ profile, onStart, onQuick, onSettings, onStats }: Props) {
   const [quest, setQuest] = useState<Quest | null>(null)
   const [day, setDay] = useState<DayRecord | undefined>()
   const [worlds, setWorlds] = useState<{ unlocked: number[]; stats: Map<number, WorldStat> } | null>(null)
@@ -25,15 +25,16 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
     const refresh = () => setToday(dayKey())
     window.addEventListener('focus', refresh)
     document.addEventListener('visibilitychange', refresh)
-    return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh) }
+    const tick = setInterval(refresh, 60_000) // also a desktop tab that stays focused overnight
+    return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); clearInterval(tick) }
   }, [])
 
   useEffect(() => {
     let alive = true
     void (async () => {
-      setQuest(await sessionQuest())
-      setNextDue(await nextDueAt())
-      setDay(await db.days.get(today))
+      // Load first, then set together: no frame where the quest shows without today's record.
+      const [q, due, d] = [await sessionQuest(), await nextDueAt(), await db.days.get(today)]
+      setDay(d); setNextDue(due); setQuest(q)
       const cards = await db.cards.toArray()
       const byId = new Map(cards.map(c => [c.itemId, c]))
       const stats = new Map<number, WorldStat>()
@@ -77,7 +78,10 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
           <div className="text-lg font-bold text-orange-500">🔥 {displayStreak(profile, today)}</div>
         </div>
         <div className="text-center" title={th.home.freezes}><div className="text-lg font-bold text-sky-500">❄️ {profile.freezes}</div></div>
-        <button aria-label={th.home.settings} onClick={onSettings} className="text-2xl">⚙️</button>
+        <div className="flex gap-3">
+          {onStats && <button aria-label={th.stats.open} onClick={onStats} className="text-2xl">📊</button>}
+          <button aria-label={th.home.settings} onClick={onSettings} className="text-2xl">⚙️</button>
+        </div>
       </header>
 
       {maintenance ? (
@@ -142,7 +146,8 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
       )}
       {chestMsg && <div className="rounded-2xl bg-amber-100 p-3 text-center font-semibold text-amber-900">{chestMsg}</div>}
 
-      <button onClick={onQuick} className="h-12 rounded-2xl border-2 border-shu-200 bg-white font-semibold text-shu-700 active:scale-95">⚡ {th.home.quick}</button>
+      <button onClick={onQuick} disabled={!quest || quest.reviews.length + quest.mistakes.length === 0}
+        className="h-12 rounded-2xl border-2 border-shu-200 bg-white font-semibold text-shu-700 active:scale-95 disabled:opacity-40">⚡ {th.home.quick}</button>
 
       <section>
         <h2 className="mb-2 font-semibold text-slate-600">{th.home.worlds}</h2>

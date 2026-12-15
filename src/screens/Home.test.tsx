@@ -43,6 +43,15 @@ describe('Home: several sessions a day', () => {
   })
 })
 
+describe('Home: quick session', () => {
+  it('is disabled when nothing is due (it would open an empty session)', async () => {
+    await createProfile({ targetDate: addDays(dayKey(), 30), minutesPerDay: 30, startLevel: 'zero' })
+    render(<Home profile={(await getProfile())!} onStart={() => {}} onQuick={() => {}} onSettings={() => {}} />)
+    await screen.findByRole('button', { name: /เริ่มภารกิจ/ })
+    expect((screen.getByRole('button', { name: /โหมดด่วน/ }) as HTMLButtonElement).disabled).toBe(true)
+  })
+})
+
 describe('Home: data removed while loading (reset in Settings)', () => {
   it('does not throw after the profile is gone', async () => {
     const errors: unknown[] = []

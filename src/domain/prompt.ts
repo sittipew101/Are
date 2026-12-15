@@ -21,9 +21,14 @@ export function homographsOf(items: ContentItem[]): Set<string> {
 export const isHomograph = (i: ContentItem, h: Set<string>) => h.has(key(i))
 export const promptOf = (i: ContentItem, h: Set<string>) => (isHomograph(i, h) ? `${i.japanese}（${i.reading}）` : i.japanese)
 
-// Distractors come from the same item type (kana romaji, word meanings, kanji meanings).
-export const poolFor = (items: ContentItem[], i: ContentItem, fixes: Fixes = NONE) =>
-  items.filter(x => x.type === i.type).map(x => answerOf(x, fixes))
+// Distractors come from the same item type (kana romaji, word meanings, kanji meanings); for kana from the same
+// script and group (basic/dakuten/combo) when it has 4+ items, so "kya" competes with "kyu", not with "ku".
+const groupKey = (i: ContentItem) => `${i.tags[0]}/${i.tags[1]}`
+export function poolFor(items: ContentItem[], i: ContentItem, fixes: Fixes = NONE) {
+  const same = items.filter(x => x.type === i.type)
+  const group = i.type === 'kana' ? same.filter(x => groupKey(x) === groupKey(i)) : []
+  return (group.length >= 4 ? group : same).map(x => answerOf(x, fixes))
+}
 
 // Listen-and-choose: hear the item, pick the kana (kana items) or the meaning (words, kanji).
 export const listenAnswer = (i: ContentItem, fixes: Fixes = NONE) => (i.type === 'kana' ? i.japanese : answerOf(i, fixes))
