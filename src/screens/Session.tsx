@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { allItems, itemById } from '../content'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { allItems, homographs, itemById } from '../content'
+import { db } from '../data/db'
+import { answerOf, isHomograph, poolFor, promptOf } from '../domain/prompt'
 import { buildRounds } from '../domain/session'
 import { createAnswerHandler } from './answerHandler'
 import { saveFailed, showToast } from '../ui/toast'
@@ -9,15 +12,14 @@ import { dayKey } from '../domain/dates'
 import { Flashcard } from '../games/Flashcard'
 import { MatchPairs } from '../games/MatchPairs'
 import { SpeedRound } from '../games/SpeedRound'
-import type { Answer } from '../games/types'
+import type { Answer, ItemView } from '../games/types'
 import { th } from '../i18n/th'
 
 interface Props { quest: Quest; onExit: () => void }
 
-const romajiPool = allItems.filter(i => i.type === 'kana').map(i => i.romaji)
 
 export function Session({ quest, onExit }: Props) {
-  const rounds = useMemo(() => buildRounds(quest, quest.difficulty), [quest])
+  const rounds = useMemo(() => buildRounds(quest, quest.difficulty, id => itemById.get(id)?.japanese ?? id), [quest])
   const [round, setRound] = useState(0)
   const [combo, setCombo] = useState(0)
   const questDay = useRef(dayKey()) // the session's day, even if it crosses midnight
@@ -25,6 +27,19 @@ export function Session({ quest, onExit }: Props) {
   handler.current ??= createAnswerHandler(a => recordAnswer(a, new Date(), questDay.current))
   const stats = handler.current.stats
   const finished = useRef(false)
+  // Your meaning fixes are the answers in match/speed games; load them before the first round.
+  const fixRows = useLiveQuery(() => db.meaningFixes.toArray(), [])
+  const view = useMemo<ItemView | null>(() => {
+    if (!fixRows) return null
+    const fixes = new Map(fixRows.map(f => [f.itemId, f.meaning_th]))
+    const pools = new Map<string, string[]>()
+    return {
+      answer: i => answerOf(i, fixes),
+      prompt: i => promptOf(i, homographs),
+      pool: i => pools.get(i.type) ?? pools.set(i.type, poolFor(allItems, i, fixes)).get(i.type)!,
+      showReading: i => isHomograph(i, homographs),
+    }
+  }, [fixRows])
 
   // Quest completion is decided from saved answers (repo), not from reaching the end of the rounds.
   const finish = useCallback(() => {
@@ -62,6 +77,7 @@ export function Session({ quest, onExit }: Props) {
     )
   }
 
+  if (!view) return null
   const items = current.itemIds.map(id => itemById.get(id)!).filter(Boolean)
   const key = `${round}-${current.game}`
   return (
@@ -75,9 +91,9 @@ export function Session({ quest, onExit }: Props) {
           {combo >= 2 ? th.game.combo(combo) : ''}
         </span>
       </div>
-      {current.game === 'flashcard' && <Flashcard key={key} items={items} learn={current.learn} onAnswer={onAnswer} onDone={onDone} />}
-      {current.game === 'match' && <MatchPairs key={key} items={items} onAnswer={onAnswer} onDone={onDone} />}
-      {current.game === 'speed' && <SpeedRound key={key} items={items} pool={romajiPool} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'flashcard' && <Flashcard key={key} items={items} view={view} learn={current.learn} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'match' && <MatchPairs key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'speed' && <SpeedRound key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
     </div>
   )
 }

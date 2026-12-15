@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { allItems, itemById } from '../content'
+import { allItems, itemById, kanaItems } from '../content'
 import { addDays, dayKey } from '../domain/dates'
 import { placementSize, samplePlacement } from '../domain/placement'
 import { makeChoices } from '../domain/session'
@@ -91,7 +91,7 @@ export function Onboarding() {
         primary(th.next, () => (level === 'zero' ? void finish() : setStep('placementIntro'))))
     case 'placementIntro':
       return card(th.onboarding.placementTitle,
-        <p className="text-slate-600">{th.onboarding.placementBody(placementSize(allItems, PER_GROUP))}</p>,
+        <p className="text-slate-600">{th.onboarding.placementBody(placementSize(kanaItems, PER_GROUP))}</p>,
         <div className="flex flex-col gap-3">
           {primary(th.onboarding.placementStart, () => setStep('placement'))}
           <button onClick={() => void finish()} className="h-12 text-slate-500">{th.onboarding.placementSkip}</button>
@@ -102,8 +102,8 @@ export function Onboarding() {
 }
 
 function Placement({ onDone }: { onDone: (r: { itemId: string; correct: boolean }[]) => void }) {
-  const ids = useMemo(() => samplePlacement(allItems, PER_GROUP, Math.random), [])
-  const pool = useMemo(() => allItems.map(i => i.romaji), [])
+  const ids = useMemo(() => samplePlacement(kanaItems, PER_GROUP, Math.random), [])
+  const pool = useMemo(() => kanaItems.map(i => i.romaji), [])
   const [i, setI] = useState(0)
   const [results, setResults] = useState<{ itemId: string; correct: boolean }[]>([])
   const done = useRef(false)
