@@ -1,0 +1,6 @@
+{
+  "ci": {
+    "collect": { "staticDistDir": "./dist", "numberOfRuns": 3 },
+    "upload": { "target": "filesystem", "outputDir": "./reports/lighthouse" }
+  }
+}
