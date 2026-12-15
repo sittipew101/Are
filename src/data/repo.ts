@@ -1,0 +1,131 @@
+// The only module that touches storage. Swap its internals for a backend later; keep the signatures.
+import { Rating, type Grade } from 'ts-fsrs'
+import { db, type DayRecord, type Profile, type Settings, type StartLevel } from './db'
+import { allItems, itemById } from '../content'
+import { dayKey } from '../domain/dates'
+import { grade, newCard } from '../domain/srs'
+import { applyMistake } from '../domain/mistakes'
+import { planDay, type Quest } from '../domain/planner'
+import { unlockedWorlds } from '../domain/unlock'
+import { openChest, updateStreak } from '../domain/progress'
+import type { Game, UserCard } from '../domain/types'
+import { knownItems } from '../domain/placement'
+
+export const DEFAULT_SETTINGS: Settings = { furigana: true, romaji: true, unlockThreshold: 0.8, mistakeClearN: 3 }
+// shortcut: only the latest 500 answers feed difficulty/unlock; switch to per-world indexed queries if that ever matters.
+const LOG_WINDOW = 500
+
+export const getProfile = () => db.profile.get('me')
+
+export async function createProfile(p: { targetDate: string; minutesPerDay: number; startLevel: StartLevel }, now = new Date()) {
+  await db.profile.put({
+    id: 'me', ...p, settings: DEFAULT_SETTINGS, xp: 0, createdAt: now,
+    streak: 0, longestStreak: 0, freezes: 0, lastActiveDay: null,
+  })
+}
+
+export const updateProfile = (changes: Partial<Omit<Profile, 'id'>>) => db.profile.update('me', changes)
+
+const emptyDay = (day: string): DayRecord => ({ day, xp: 0, answers: 0, correct: 0, sessions: 0, questDone: false, chestOpened: false })
+const getDay = async (day: string) => (await db.days.get(day)) ?? emptyDay(day)
+
+async function planContext(now: Date) {
+  const profile = (await getProfile())!
+  const cards = Object.fromEntries((await db.cards.toArray()).map(c => [c.itemId, c]))
+  const logs = (await db.logs.orderBy('id').reverse().limit(LOG_WINDOW).toArray()).reverse()
+  return {
+    profile, cards,
+    input: {
+      today: dayKey(now), targetDate: profile.targetDate, minutesPerDay: profile.minutesPerDay,
+      items: allItems, cards, mistakes: await db.mistakes.toArray(),
+      recentLogs: logs.filter(l => l.game !== 'placement').slice(-50),
+      unlockedWorlds: unlockedWorlds(allItems, cards, logs, profile.settings.unlockThreshold), now,
+    },
+  }
+}
+
+// Planned once per local day, then frozen (learning cards due again in minutes must not grow the quest).
+export async function getTodayQuest(now = new Date()): Promise<Quest> {
+  const day = await getDay(dayKey(now))
+  if (day.quest) return day.quest
+  const quest = planDay((await planContext(now)).input)
+  await db.days.put({ ...day, quest })
+  return quest
+}
+
+export async function remainingQuest(now = new Date()): Promise<Quest> {
+  const q = await getTodayQuest(now)
+  const done = new Set((await db.logs.where('day').equals(dayKey(now)).toArray()).map(l => l.itemId))
+  const keep = (ids: string[]) => ids.filter(id => !done.has(id))
+  return { ...q, reviews: keep(q.reviews), mistakes: keep(q.mistakes), newItems: keep(q.newItems) }
+}
+
+export async function quickQuest(now = new Date()): Promise<Quest> {
+  return planDay({ ...(await planContext(now)).input, quick: true })
+}
+
+export async function currentUnlockedWorlds(): Promise<number[]> {
+  return (await planContext(new Date())).input.unlockedWorlds
+}
+
+export interface AnswerInput { itemId: string; correct: boolean; rating: Grade | null; ms: number; game: Game; xp: number }
+
+export async function recordAnswer(a: AnswerInput, now = new Date()) {
+  const item = itemById.get(a.itemId)
+  if (!item) return
+  const day = dayKey(now)
+  await db.transaction('rw', [db.cards, db.logs, db.mistakes, db.days, db.profile], async () => {
+    if (a.rating !== null) {
+      const prev = await db.cards.get(a.itemId)
+      const card = grade(prev ?? newCard(now), a.rating, now)
+      await db.cards.put({ ...card, itemId: a.itemId, introducedAt: prev?.introducedAt ?? now } as UserCard)
+    }
+    await db.logs.add({ itemId: a.itemId, world: item.world, correct: a.correct, rating: a.rating, ms: a.ms, game: a.game, at: now, day })
+    const profile = (await getProfile())!
+    const m = applyMistake(await db.mistakes.get(a.itemId), a.correct, now, item.tags, profile.settings.mistakeClearN)
+    if (m) await db.mistakes.put({ ...m, itemId: a.itemId })
+    else await db.mistakes.delete(a.itemId)
+    const d = await getDay(day)
+    await db.days.put({ ...d, xp: d.xp + a.xp, answers: d.answers + 1, correct: d.correct + (a.correct ? 1 : 0) })
+    await db.profile.update('me', { xp: profile.xp + a.xp })
+  })
+}
+
+export async function finishSession(now = new Date(), questDone: boolean) {
+  const today = dayKey(now)
+  await db.transaction('rw', [db.days, db.profile], async () => {
+    const d = await getDay(today)
+    await db.days.put({ ...d, sessions: d.sessions + 1, questDone: d.questDone || questDone })
+    const p = (await getProfile())!
+    const s = updateStreak(p, today)
+    await db.profile.update('me', { streak: s.streak, longestStreak: s.longestStreak, freezes: s.freezes, lastActiveDay: s.lastActiveDay })
+  })
+}
+
+export async function openTodayChest(now = new Date(), rand: () => number = Math.random) {
+  return db.transaction('rw', [db.days, db.profile], async () => {
+    const d = await getDay(dayKey(now))
+    if (!d.questDone || d.chestOpened) return null
+    const p = (await getProfile())!
+    const reward = openChest(rand, p.freezes)
+    await db.days.put({ ...d, chestOpened: true, xp: d.xp + reward.xp })
+    await db.profile.update('me', { xp: p.xp + reward.xp, freezes: p.freezes + (reward.freeze ? 1 : 0) })
+    return reward
+  })
+}
+
+// Known items get an Easy first review so FSRS schedules them far out; unknown ones stay new.
+export async function savePlacement(results: { itemId: string; correct: boolean }[], now = new Date()) {
+  const day = dayKey(now)
+  const known = knownItems(allItems, results)
+  await db.transaction('rw', [db.cards, db.logs], async () => {
+    for (const id of known) await db.cards.put({ ...grade(newCard(now), Rating.Easy, now), itemId: id, introducedAt: now } as UserCard)
+    for (const r of results) {
+      const item = itemById.get(r.itemId)
+      if (!item) continue
+      await db.logs.add({ itemId: r.itemId, world: item.world, correct: r.correct, rating: r.correct ? Rating.Easy : null, ms: 0, game: 'placement', at: now, day })
+    }
+  })
+}
+
+export const saveMeaningFix = (itemId: string, meaning_th: string) => db.meaningFixes.put({ itemId, meaning_th, at: new Date() })
