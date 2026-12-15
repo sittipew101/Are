@@ -1,0 +1,382 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for scripts/ci/ci.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">scripts/ci</a> ci.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/70</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/64</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/10</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/52</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// CI glue. Run with plain Node (type stripping), no install needed.
+//   node scripts/ci/ci.ts report       reports/* + dist/ → reports/metrics.json, summary.md, comment-*.md
+//   node scripts/ci/ci.ts site &lt;dir&gt;   assemble the GitHub Pages site (gh-pages checkout) in &lt;dir&gt;
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { basename, join, relative } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import {
+  appendHistory, assetKey, bundleComment, coverageComment, historyEntry, parseCoverage, parseJunit,
+  parseLighthouse, stepSummary, type Bundle, type HistoryEntry, type Metrics, type Pwa,
+} from './metrics.ts'
+&nbsp;
+const R = <span class="cstat-no" title="statement not covered" >'reports'</span>
+const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >readJson = &lt;T&gt;(p</span>ath: string): T | null =&gt; (<span class="cstat-no" title="statement not covered" >existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null)</span></span>
+&nbsp;
+function <span class="fstat-no" title="function not covered" >files(</span>dir: string): string[] {
+<span class="cstat-no" title="statement not covered" >  return readdirSync(dir, { recursive: true, encoding: 'utf8' }).<span class="fstat-no" title="function not covered" >filter((f</span>) =&gt; <span class="cstat-no" title="statement not covered" >statSync(join(dir, f)).isFile())</span></span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >bundle(</span>dist: string): Bundle | null {
+<span class="cstat-no" title="statement not covered" >  if (!existsSync(dist)) <span class="cstat-no" title="statement not covered" >return null</span></span>
+  const b: Bundle = <span class="cstat-no" title="statement not covered" >{ gzip: 0, raw: 0, fonts: 0, files: {} }</span>
+<span class="cstat-no" title="statement not covered" >  for (const f of files(dist)) {</span>
+    const buf = <span class="cstat-no" title="statement not covered" >readFileSync(join(dist, f))</span>
+<span class="cstat-no" title="statement not covered" >    if (f.endsWith('.woff2') || f.endsWith('.woff')) { <span class="cstat-no" title="statement not covered" >b.fonts += buf.length; <span class="cstat-no" title="statement not covered" >c</span>ontinue }</span></span>
+<span class="cstat-no" title="statement not covered" >    if (!/\.(js|css|html|webmanifest)$/.test(f)) <span class="cstat-no" title="statement not covered" >continue</span></span>
+    const entry = <span class="cstat-no" title="statement not covered" >{ raw: buf.length, gzip: gzipSync(buf, { level: 9 }).length }</span>
+<span class="cstat-no" title="statement not covered" >    b.files[assetKey(f.split('\\').join('/'))] = entry</span>
+<span class="cstat-no" title="statement not covered" >    b.raw += entry.raw</span>
+<span class="cstat-no" title="statement not covered" >    b.gzip += entry.gzip</span>
+  }
+<span class="cstat-no" title="statement not covered" >  return b</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >pwa(</span>dist: string): Pwa | null {
+<span class="cstat-no" title="statement not covered" >  if (!existsSync(dist)) <span class="cstat-no" title="statement not covered" >return null</span></span>
+  const manifest = <span class="cstat-no" title="statement not covered" >readJson&lt;{ icons?: { sizes?: string }[] }&gt;(join(dist, 'manifest.webmanifest'))</span>
+  const <span class="cstat-no" title="statement not covered" >sizes = (manifest?.icons ?? []).<span class="fstat-no" title="function not covered" >map((i</span>) =&gt; <span class="cstat-no" title="statement not covered" >i.sizes)</span></span>
+<span class="cstat-no" title="statement not covered" >  return { manifest: !!manifest, icons: sizes.includes('192x192') &amp;&amp; sizes.includes('512x512'), serviceWorker: existsSync(join(dist, 'sw.js')) }</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >report(</span>) {
+  const junit = <span class="cstat-no" title="statement not covered" >join(R, 'junit.xml')</span>
+  const cov = <span class="cstat-no" title="statement not covered" >readJson&lt;Parameters&lt;typeof parseCoverage&gt;[0]&gt;(join(R, 'coverage/coverage-summary.json'))</span>
+  const lh = <span class="cstat-no" title="statement not covered" >readJson&lt;Parameters&lt;typeof parseLighthouse&gt;[0]&gt;(join(R, 'lighthouse/manifest.json'))</span>
+  const tests = <span class="cstat-no" title="statement not covered" >existsSync(junit) ? parseJunit(readFileSync(junit, 'utf8')) : null</span>
+  const lighthouse = <span class="cstat-no" title="statement not covered" >lh &amp;&amp; parseLighthouse(lh)</span>
+  const m: Metrics = <span class="cstat-no" title="statement not covered" >{</span>
+    sha: process.env.HEAD_SHA || process.env.GITHUB_SHA || 'local',
+    date: new Date().toISOString(),
+    status: process.env.CI_STATUS === 'success' &amp;&amp; tests &amp;&amp; !tests.failed ? 'success' : 'failure',
+    runUrl: process.env.RUN_URL ?? '',
+    tests,
+    coverage: cov &amp;&amp; parseCoverage(cov, process.cwd()),
+    bundle: bundle('dist'),
+    lighthouse: lighthouse &amp;&amp; { ...lighthouse, html: basename(lighthouse.html) },
+    pwa: pwa('dist'),
+  }
+  const base = <span class="cstat-no" title="statement not covered" >readJson&lt;Metrics&gt;(join(R, 'base.json'))</span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(R, 'metrics.json'), JSON.stringify(m, null, 2))</span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(R, 'summary.md'), stepSummary(m, base) + '\n')</span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(R, 'comment-coverage.md'), coverageComment(m, base) + '\n')</span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(R, 'comment-bundle.md'), bundleComment(m, base) + '\n')</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >copy(</span>from: string, to: string) {
+<span class="cstat-no" title="statement not covered" >  if (existsSync(from)) <span class="cstat-no" title="statement not covered" >cpSync(from, to, { recursive: true, force: true })</span></span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >site(</span>dir: string) {
+  const m = <span class="cstat-no" title="statement not covered" >readJson&lt;Metrics&gt;(join(R, 'metrics.json'))</span>
+<span class="cstat-no" title="statement not covered" >  if (!m) <span class="cstat-no" title="statement not covered" >throw new Error('reports/metrics.json missing — run `ci.ts report` first')</span></span>
+<span class="cstat-no" title="statement not covered" >  mkdirSync(join(dir, 'data'), { recursive: true })</span>
+  const history = <span class="cstat-no" title="statement not covered" >appendHistory(readJson&lt;HistoryEntry[]&gt;(join(dir, 'data/history.json')) ?? [], historyEntry(m))</span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(dir, 'data/history.json'), JSON.stringify(history))</span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(dir, 'data/latest.json'), JSON.stringify(m, null, 2))</span>
+  const pct = <span class="cstat-no" title="statement not covered" >m.coverage?.lines</span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(dir, 'data/coverage-badge.json'), JSON.stringify({</span>
+    schemaVersion: 1, label: 'coverage', message: pct === undefined ? 'n/a' : `${pct.toFixed(0)}%`,
+    color: pct === undefined ? 'lightgrey' : pct &gt;= 80 ? 'brightgreen' : pct &gt;= 60 ? 'yellow' : 'red',
+  }))
+<span class="cstat-no" title="statement not covered" >  copy('dashboard', dir)</span>
+  // replace, don't merge: hashed asset names would otherwise pile up on gh-pages
+<span class="cstat-no" title="statement not covered" >  rmSync(join(dir, 'reports'), { recursive: true, force: true })</span>
+<span class="cstat-no" title="statement not covered" >  copy(join(R, 'vitest'), join(dir, 'reports/vitest'))</span>
+<span class="cstat-no" title="statement not covered" >  copy(join(R, 'coverage'), join(dir, 'reports/coverage'))</span>
+<span class="cstat-no" title="statement not covered" >  if (m.lighthouse) {</span>
+    const html = <span class="cstat-no" title="statement not covered" >files(join(R, 'lighthouse')).<span class="fstat-no" title="function not covered" >find((f</span>) =&gt; <span class="cstat-no" title="statement not covered" >basename(f) === m.lighthouse!.html)</span></span>
+<span class="cstat-no" title="statement not covered" >    if (html) { <span class="cstat-no" title="statement not covered" >mkdirSync(join(dir, 'reports/lighthouse'), { recursive: true }); <span class="cstat-no" title="statement not covered" >c</span>pSync(join(R, 'lighthouse', html), join(dir, 'reports/lighthouse/index.html')) }</span></span>
+  }
+  // keep the last green app installed on phones; a red build only updates the dashboard
+<span class="cstat-no" title="statement not covered" >  if (m.status === 'success' &amp;&amp; existsSync('dist')) { <span class="cstat-no" title="statement not covered" >rmSync(join(dir, 'app'), { recursive: true, force: true }); <span class="cstat-no" title="statement not covered" >c</span>opy('dist', join(dir, 'app')) }</span></span>
+<span class="cstat-no" title="statement not covered" >  writeFileSync(join(dir, '.nojekyll'), '')</span>
+<span class="cstat-no" title="statement not covered" >  console.log(`site ready in ${relative(process.cwd(), dir) || '.'}: ${m.sha.slice(0, 7)}, ${history.length} commits in history`)</span>
+}
+&nbsp;
+const [cmd, arg] = <span class="cstat-no" title="statement not covered" >process.argv.slice(2)</span>
+<span class="cstat-no" title="statement not covered" >if (cmd === 'report') <span class="cstat-no" title="statement not covered" >report()</span></span>
+else <span class="cstat-no" title="statement not covered" >if (cmd === 'site' &amp;&amp; arg) <span class="cstat-no" title="statement not covered" >site(arg)</span></span>
+else { <span class="cstat-no" title="statement not covered" >console.error('usage: ci.ts report | ci.ts site &lt;dir&gt;'); <span class="cstat-no" title="statement not covered" >p</span>rocess.exit(2) }</span>
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-15T08:43:50.954Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

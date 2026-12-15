@@ -1,0 +1,183 @@
+{
+  "sha": "c654a573c16315a1adf61a85065ffafaba129db7",
+  "date": "2026-12-15T08:45:18.861Z",
+  "status": "success",
+  "runUrl": "https://github.com/sittipew101/Are/actions/runs/49500186677",
+  "tests": {
+    "total": 88,
+    "passed": 88,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 0.273678668,
+    "files": [
+      {
+        "name": "scripts/ci/metrics.test.ts",
+        "total": 8,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.007832331
+      },
+      {
+        "name": "src/content/content.test.ts",
+        "total": 3,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.003752145
+      },
+      {
+        "name": "src/data/repo.test.ts",
+        "total": 14,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.188187569
+      },
+      {
+        "name": "src/screens/answerHandler.test.ts",
+        "total": 4,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.010643734
+      },
+      {
+        "name": "src/domain/dates.test.ts",
+        "total": 5,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.003847221
+      },
+      {
+        "name": "src/domain/match.test.ts",
+        "total": 6,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.006870715
+      },
+      {
+        "name": "src/domain/placement.test.ts",
+        "total": 3,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.007855888
+      },
+      {
+        "name": "src/domain/planner.test.ts",
+        "total": 21,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.019644726
+      },
+      {
+        "name": "src/domain/progress.test.ts",
+        "total": 11,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.008715705
+      },
+      {
+        "name": "src/domain/session.test.ts",
+        "total": 6,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.008895613
+      },
+      {
+        "name": "src/domain/srs.test.ts",
+        "total": 7,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.007433021
+      }
+    ],
+    "failures": []
+  },
+  "coverage": {
+    "lines": 46.87,
+    "statements": 45.32,
+    "functions": 44.07,
+    "branches": 36.85,
+    "files": {
+      "scripts/build-kana.ts": 0,
+      "scripts/ci/ci.ts": 0,
+      "scripts/ci/metrics.ts": 67.04,
+      "src/App.tsx": 0,
+      "src/audio/speak.ts": 0,
+      "src/content/index.ts": 100,
+      "src/data/db.ts": 100,
+      "src/data/repo.ts": 98.5,
+      "src/domain/dates.ts": 100,
+      "src/domain/grading.ts": 100,
+      "src/domain/match.ts": 100,
+      "src/domain/mistakes.ts": 100,
+      "src/domain/placement.ts": 100,
+      "src/domain/planner.ts": 100,
+      "src/domain/progress.ts": 100,
+      "src/domain/session.ts": 100,
+      "src/domain/srs.ts": 100,
+      "src/domain/syllabus.ts": 100,
+      "src/domain/types.ts": 100,
+      "src/domain/unlock.ts": 100,
+      "src/games/Flashcard.tsx": 0,
+      "src/games/MatchPairs.tsx": 0,
+      "src/games/MeaningLine.tsx": 0,
+      "src/games/SpeedRound.tsx": 0,
+      "src/games/types.ts": 100,
+      "src/i18n/th.ts": 0,
+      "src/screens/Home.tsx": 0,
+      "src/screens/Onboarding.tsx": 0,
+      "src/screens/Session.tsx": 0,
+      "src/screens/Settings.tsx": 0,
+      "src/screens/answerHandler.ts": 100,
+      "src/ui/ChoiceGrid.tsx": 0,
+      "src/ui/JpText.tsx": 0,
+      "src/ui/settings.ts": 0,
+      "src/ui/toast.tsx": 0
+    }
+  },
+  "bundle": {
+    "gzip": 203293,
+    "raw": 661301,
+    "fonts": 13264720,
+    "files": {
+      "index.html": {
+        "raw": 686,
+        "gzip": 380
+      },
+      "manifest.webmanifest": {
+        "raw": 450,
+        "gzip": 299
+      },
+      "registerSW.js": {
+        "raw": 136,
+        "gzip": 126
+      },
+      "sw.js": {
+        "raw": 1629,
+        "gzip": 887
+      },
+      "workbox.js": {
+        "raw": 21434,
+        "gzip": 7308
+      },
+      "assets/index.css": {
+        "raw": 223719,
+        "gzip": 72892
+      },
+      "assets/index.js": {
+        "raw": 413247,
+        "gzip": 121401
+      }
+    }
+  },
+  "lighthouse": {
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 90,
+    "html": "localhost-index_html-2026_12_15_08_45_00.report.html"
+  },
+  "pwa": {
+    "manifest": true,
+    "icons": true,
+    "serviceWorker": true
+  }
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N5 Quest · CI</title>
+<meta name="theme-color" content="#0f0e0d">
+<link rel="icon" href="app/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d; --card: #1c1917; --line: #2e2a27; --muted: #a8a29e; --text: #f5f5f4;
+    --shu: #f0583a; --shu-deep: #c73c23; --shu-wash: rgba(240, 88, 58, .12);
+    --good: #4ade80; --warn: #fbbf24; --bad: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font: 15px/1.6 'Noto Sans Thai', 'Noto Sans JP', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 64px; }
+
+  header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .seal {
+    width: 56px; height: 56px; border-radius: 10px; background: var(--shu-deep); color: #fff;
+    display: grid; place-items: center; font: 900 22px 'Noto Sans JP'; transform: rotate(-4deg);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.15);
+  }
+  h1 { margin: 0; font: 900 28px/1.1 'Noto Sans JP', sans-serif; letter-spacing: .02em; }
+  h1 small { display: block; font: 400 14px 'Noto Sans Thai'; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
+  .commit { margin-left: auto; text-align: right; color: var(--muted); font-size: 13px; }
+  .commit code { color: var(--text); font-size: 14px; }
+
+  .kanji-bg { position: fixed; right: -40px; bottom: -80px; font: 900 420px/1 'Noto Sans JP'; color: rgba(240,88,58,.04); pointer-events: none; z-index: -1; }
+
+  section { margin-top: 36px; }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; position: relative; }
+  .label { color: var(--muted); font-size: 13px; }
+  .big { font: 700 40px/1.15 'Noto Sans JP', sans-serif; margin: 6px 0 2px; }
+  .big .unit { font-size: 18px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .meter { height: 6px; border-radius: 3px; background: var(--line); margin-top: 12px; overflow: hidden; }
+  .meter > i { display: block; height: 100%; background: var(--shu); border-radius: 3px; }
+
+  .status.card { border-color: transparent; }
+  .status.ok { background: linear-gradient(135deg, #14532d33, var(--card) 60%); border-color: #166534; }
+  .status.fail { background: linear-gradient(135deg, #88133733, var(--card) 60%); border-color: #9f1239; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 22px; margin: 8px 0 4px; }
+  .pill .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .ok .dot { background: var(--good); box-shadow: 0 0 0 4px #4ade8026; }
+  .fail .dot { background: var(--bad); box-shadow: 0 0 0 4px #fb718526; }
+
+  .lh { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .ring { display: flex; align-items: center; gap: 14px; }
+  .ring svg { flex: none; }
+  .ring b { font-size: 15px; display: block; }
+
+  .charts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: 170px; overflow: visible; }
+  .chart .now { font: 700 22px 'Noto Sans JP'; }
+  .tip {
+    position: absolute; pointer-events: none; background: #f5f5f4; color: #1c1917; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -110%); display: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  }
+  .tip b { font-size: 14px; }
+
+  .links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .link { text-decoration: none; display: flex; flex-direction: column; gap: 4px; transition: border-color .15s, transform .15s; }
+  .link:hover, .link:focus-visible { border-color: var(--shu); transform: translateY(-2px); outline: none; }
+  .link b { font-size: 16px; }
+  .link .arrow { position: absolute; right: 18px; top: 16px; color: var(--shu); font-size: 18px; }
+  .link.primary { background: var(--shu-deep); border-color: var(--shu-deep); }
+  .link.primary .sub, .link.primary .arrow { color: #ffe4dc; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  .table-card { padding: 6px 10px; overflow-x: auto; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; text-align: center; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  td { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 24px; }
+    .commit { margin-left: 0; text-align: left; }
+    .lh { grid-template-columns: 1fr 1fr; }
+    .ring { flex-direction: column; text-align: center; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
+</style>
+</head>
+<body>
+<div class="kanji-bg" aria-hidden="true">朱</div>
+<div class="wrap">
+  <header>
+    <div class="seal" aria-hidden="true">N5</div>
+    <h1>N5 Quest <span style="color:var(--shu)">CI</span><small>สถานะล่าสุดของ <code>main</code>: เทสต์ coverage ขนาดแอป และ Lighthouse</small></h1>
+    <div class="commit" id="commit"></div>
+  </header>
+
+  <main id="main"><p class="empty">กำลังโหลด…</p></main>
+
+  <footer>Built by GitHub Actions on every push to <code>main</code> · data: <a href="data/latest.json">latest.json</a> · <a href="data/history.json">history.json</a></footer>
+</div>
+
+<script>
+const $ = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild }
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const kb = (b) => (b / 1024).toFixed(1)
+const ago = (iso) => new Date(iso).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })
+const scoreTone = (n) => n >= 90 ? ['var(--good)', 'ดี'] : n >= 50 ? ['var(--warn)', 'พอใช้'] : ['var(--bad)', 'ต้องแก้']
+
+function ring(score, label) {
+  const r = 24, c = 2 * Math.PI * r, [color, word] = scoreTone(score)
+  return `<div class="card ring">
+    <svg width="60" height="60" viewBox="0 0 60 60" role="img" aria-label="${label} ${score}">
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/>
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"
+        stroke-dasharray="${c * score / 100} ${c}" transform="rotate(-90 30 30)"/>
+      <text x="30" y="35" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="700">${score}</text>
+    </svg>
+    <div><b>${label}</b><span class="sub">${word}</span></div></div>`
+}
+
+function chart(title, points, fmt, unit) {
+  const el = $(`<div class="card chart"><div class="label">${title}</div>
+    <div class="now">${points.length ? fmt(points.at(-1).v) : '—'}<span class="sub"> ${unit}</span></div>
+    <svg viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="${title} ย้อนหลัง ${points.length} commit"></svg>
+    <div class="tip" role="status"></div></div>`)
+  const svg = el.querySelector('svg'), tip = el.querySelector('.tip')
+  if (!points.length) return el
+  const vs = points.map((p) => p.v), lo = Math.min(...vs), hi = Math.max(...vs)
+  const pad = (hi - lo) * 0.15 || Math.abs(hi) * 0.05 || 1
+  const y0 = lo - pad, y1 = hi + pad, W = 300, H = 110
+  const x = (i) => points.length === 1 ? W / 2 : (i / (points.length - 1)) * W
+  const y = (v) => H - ((v - y0) / (y1 - y0)) * (H - 10)
+  const ns = 'http://www.w3.org/2000/svg'
+  let g = ''
+  for (const v of [y0 + (y1 - y0) * 0.25, y0 + (y1 - y0) * 0.75])
+    g += `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <text x="0" y="${y(v) - 4}" fill="var(--muted)" font-size="9">${fmt(v)}</text>`
+  const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p.v)}`).join('')
+  svg.innerHTML = g + `
+    <path d="${d} L${x(points.length - 1)},${H} L${x(0)},${H} Z" fill="var(--shu-wash)"/>
+    <path d="${d}" fill="none" stroke="var(--shu)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <line class="xh" y1="0" y2="${H}" stroke="var(--muted)" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/>`
+  // markers drawn in HTML so they stay round under preserveAspectRatio="none"
+  const dot = (cls, i) => { const m = $(`<span class="${cls}" style="position:absolute;width:10px;height:10px;border-radius:50%;background:var(--shu);box-shadow:0 0 0 2px var(--card);transform:translate(-50%,-50%);pointer-events:none"></span>`); el.append(m); return m }
+  const end = dot('end'), hover = dot('hover'); hover.style.display = 'none'
+  const place = (m, i) => { const r = svg.getBoundingClientRect(), b = el.getBoundingClientRect()
+    m.style.left = (r.left - b.left + x(i) / W * r.width) + 'px'; m.style.top = (r.top - b.top + y(points[i].v) / 120 * r.height) + 'px' }
+  const xh = svg.querySelector('.xh')
+  const show = (clientX) => {
+    const r = svg.getBoundingClientRect()
+    const i = Math.max(0, Math.min(points.length - 1, Math.round((clientX - r.left) / r.width * (points.length - 1))))
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible')
+    hover.style.display = ''; place(hover, i); place(tip, i)
+    tip.style.display = 'block'
+    tip.innerHTML = `<b>${fmt(points[i].v)} ${unit}</b><br><code>${esc(points[i].sha.slice(0, 7))}</code> · ${ago(points[i].date)}`
+  }
+  const hide = () => { xh.setAttribute('visibility', 'hidden'); hover.style.display = 'none'; tip.style.display = 'none' }
+  svg.addEventListener('pointermove', (e) => show(e.clientX))
+  svg.addEventListener('pointerleave', hide)
+  requestAnimationFrame(() => place(end, points.length - 1))
+  addEventListener('resize', () => place(end, points.length - 1))
+  return el
+}
+
+async function load() {
+  const get = (p) => fetch(p, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null)
+  const [m, history] = await Promise.all([get('data/latest.json'), get('data/history.json')])
+  const main = document.getElementById('main')
+  if (!m) { main.innerHTML = '<p class="empty">ยังไม่มีข้อมูล: รอ CI รันบน main ครั้งแรก</p>'; return }
+
+  document.getElementById('commit').innerHTML =
+    `commit <a href="https://github.com/sittipew101/Are/commit/${esc(m.sha)}"><code>${esc(m.sha.slice(0, 7))}</code></a><br>${ago(m.date)}`
+
+  const ok = m.status === 'success', t = m.tests, c = m.coverage, b = m.bundle, l = m.lighthouse, p = m.pwa
+  const installable = p && p.manifest && p.icons && p.serviceWorker
+  main.innerHTML = ''
+  main.append($(`<section><h2>ภาพรวม</h2><div class="grid">
+    <a class="card status ${ok ? 'ok' : 'fail'}" href="${esc(m.runUrl || '#')}" style="text-decoration:none">
+      <div class="label">CI บน main</div>
+      <div class="pill"><span class="dot"></span>${ok ? 'ผ่าน' : 'ไม่ผ่าน'}</div>
+      <div class="sub">${ok ? 'ทุกขั้นตอนผ่าน' : 'มีขั้นตอนที่ล้มเหลว'} · ดู run →</div></a>
+    <div class="card"><div class="label">เทสต์ผ่าน</div>
+      <div class="big">${t ? t.passed : '—'}<span class="unit">/ ${t ? t.total : '—'}</span></div>
+      <div class="sub">${t ? `${t.files.length} ไฟล์ · ${t.seconds.toFixed(1)} วินาที${t.failed ? ` · <span style="color:var(--bad)">✗ ${t.failed} ล้มเหลว</span>` : ''}` : 'ไม่มีผลเทสต์'}</div></div>
+    <div class="card"><div class="label">Coverage (lines)</div>
+      <div class="big">${c ? c.lines.toFixed(1) : '—'}<span class="unit">%</span></div>
+      <div class="sub">${c ? `branches ${c.branches.toFixed(0)}% · functions ${c.functions.toFixed(0)}%` : ''}</div>
+      <div class="meter"><i style="width:${c ? c.lines : 0}%"></i></div></div>
+    <div class="card"><div class="label">ขนาดแอป (gzip)</div>
+      <div class="big">${b ? kb(b.gzip) : '—'}<span class="unit">KB</span></div>
+      <div class="sub">${b ? `${kb(b.raw)} KB ก่อนบีบ · ฟอนต์ ${(b.fonts / 1048576).toFixed(1)} MB โหลดเฉพาะที่ใช้` : ''}</div></div>
+  </div></section>`))
+
+  main.append($(`<section><h2>Lighthouse · มือถือ</h2><div class="lh">
+    ${l ? ring(l.performance, 'Performance') + ring(l.accessibility, 'Accessibility') + ring(l.bestPractices, 'Best practices') + ring(l.seo, 'SEO')
+        : '<div class="card sub">ยังไม่มีผล Lighthouse</div>'}
+    <div class="card ring"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="24" fill="${installable ? '#4ade8022' : '#fb718522'}"/>
+      <text x="30" y="37" text-anchor="middle" font-size="22" fill="${installable ? 'var(--good)' : 'var(--bad)'}">${installable ? '✓' : '✗'}</text></svg>
+      <div><b>PWA</b><span class="sub">${installable ? 'ติดตั้งได้' : 'ยังติดตั้งไม่ได้'}</span></div></div>
+  </div></section>`))
+
+  const h = history || []
+  const charts = $(`<section><h2>ย้อนหลัง ${h.length} commit</h2><div class="charts"></div></section>`)
+  const box = charts.querySelector('.charts')
+  box.append(
+    chart('Coverage', h.filter((e) => e.coverage != null).map((e) => ({ ...e, v: e.coverage })), (v) => v.toFixed(1), '%'),
+    chart('จำนวนเทสต์', h.map((e) => ({ ...e, v: e.tests })), (v) => Math.round(v), 'tests'),
+    chart('ขนาดแอป (gzip)', h.filter((e) => e.gzip != null).map((e) => ({ ...e, v: e.gzip / 1024 })), (v) => v.toFixed(1), 'KB'),
+  )
+  main.append(charts)
+
+  main.append($(`<section><h2>รายงาน</h2><div class="links">
+    <a class="card link primary" href="app/"><span class="arrow">↗</span><b>เปิดแอปเวอร์ชันล่าสุด</b><span class="sub">HTTPS: เปิดบนมือถือแล้วกด “เพิ่มไปยังหน้าจอหลัก”</span></a>
+    <a class="card link" href="reports/vitest/"><span class="arrow">↗</span><b>Vitest report</b><span class="sub">ผลเทสต์ทีละไฟล์ ทีละเคส</span></a>
+    <a class="card link" href="reports/coverage/"><span class="arrow">↗</span><b>Coverage report</b><span class="sub">บรรทัดไหนยังไม่มีเทสต์</span></a>
+    <a class="card link" href="reports/lighthouse/"><span class="arrow">↗</span><b>Lighthouse report</b><span class="sub">รายละเอียดคะแนนแต่ละข้อ</span></a>
+  </div></section>`))
+
+  const rows = h.slice(-12).reverse().map((e) => `<tr>
+    <td><a href="https://github.com/sittipew101/Are/commit/${esc(e.sha)}"><code>${esc(e.sha.slice(0, 7))}</code></a></td>
+    <td>${ago(e.date)}</td><td>${e.passed}/${e.tests}</td>
+    <td>${e.coverage != null ? e.coverage.toFixed(1) + '%' : '—'}</td>
+    <td>${e.gzip != null ? kb(e.gzip) + ' KB' : '—'}</td>
+    <td>${e.lighthouse ? e.lighthouse.performance : '—'}</td></tr>`).join('')
+  main.append($(`<section><h2>Commit ล่าสุด</h2><div class="card table-card"><table>
+    <thead><tr><th>Commit</th><th>เวลา</th><th>เทสต์</th><th>Coverage</th><th>gzip</th><th>Perf</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></section>`))
+}
+load()
+</script>
+</body>
+</html>
