@@ -75,6 +75,8 @@ export const th = {
     typeTitle: 'พิมพ์คำอ่าน (โรมาจิหรือคานะ)',
     check: 'ตรวจ',
     nHint: "ถูกแล้ว! แต่ ん ที่ตามด้วยสระหรือ y ให้พิมพ์ n' หรือ nn (เช่น kin'youbi) ไม่งั้นจะกลายเป็น にょ",
+    listenTitle: 'ฟังแล้วเลือก',
+    listenAgain: 'ฟังอีกครั้ง',
     checkTitle: 'ทวนคำใหม่ของรอบนี้',
     speedTitle: 'รอบความเร็ว',
     secondsLeft: (s: number) => `${s} วิ`,

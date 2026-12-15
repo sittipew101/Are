@@ -2,7 +2,7 @@ import type { Difficulty } from './planner'
 import { shuffle } from './match'
 
 // check = untimed second retrieval of the session's new items (criterion of 2 correct, PEDAGOGY §2).
-export interface Round { game: 'flashcard' | 'match' | 'speed' | 'type'; itemIds: string[]; learn?: boolean; check?: boolean }
+export interface Round { game: 'flashcard' | 'match' | 'speed' | 'type' | 'listen'; itemIds: string[]; learn?: boolean; check?: boolean }
 
 const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
 
@@ -15,6 +15,7 @@ function distinct(ids: string[], spellingOf: (id: string) => string): [string[],
 
 export function buildRounds(
   q: { reviews: string[]; mistakes: string[]; newItems: string[]; typeable?: string[] }, difficulty: Difficulty, spellingOf: (id: string) => string = id => id,
+  canListen = false, // a ja-JP voice exists: every fourth review chunk is a listening round
 ): Round[] {
   const rounds: Round[] = []
   // Every third typeable review is typed (production, PEDAGOGY §5); typing is slow, so not all of them.
@@ -24,7 +25,7 @@ export function buildRounds(
   if (difficulty === 'easy') chunk(review, 10).forEach(itemIds => rounds.push({ game: 'flashcard', itemIds }))
   else
     chunk(review, 6).forEach((itemIds, i) => {
-      const game = i % 2 ? 'speed' : 'match'
+      const game = i % 4 === 3 && canListen ? 'listen' : i % 2 ? 'speed' : 'match'
       const [keep, rest] = game === 'match' ? distinct(itemIds, spellingOf) : [itemIds, []]
       if (keep.length >= 3) rounds.push({ game, itemIds: keep }); else rest.unshift(...keep)
       if (rest.length) rounds.push({ game: 'flashcard', itemIds: rest })

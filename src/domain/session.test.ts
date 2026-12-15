@@ -73,3 +73,11 @@ describe('buildRounds: type-the-reading rounds', () => {
     expect(buildRounds({ reviews, mistakes: [], newItems: [], typeable: reviews }, 'easy').some(x => x.game === 'type')).toBe(false)
   })
 })
+
+describe('buildRounds: listen-and-choose', () => {
+  it('every fourth review chunk is a listening round when a Japanese voice exists', () => {
+    const q = quest(24, 0, 0)
+    expect(buildRounds(q, 'normal', undefined, true).map(r => r.game)).toEqual(['match', 'speed', 'match', 'listen'])
+    expect(buildRounds(q, 'normal', undefined, false).map(r => r.game)).toEqual(['match', 'speed', 'match', 'speed'])
+  })
+})

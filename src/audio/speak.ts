@@ -16,3 +16,16 @@ function tts(text: string) {
   speechSynthesis.cancel()
   speechSynthesis.speak(u)
 }
+
+// Listening rounds need a ja-JP voice; voices often load after the page (voiceschanged).
+export function hasJapaneseVoice(timeoutMs = 1000): Promise<boolean> {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return Promise.resolve(false)
+  const has = () => speechSynthesis.getVoices().some(v => v.lang.startsWith('ja'))
+  if (has()) return Promise.resolve(true)
+  return new Promise(resolve => {
+    const done = (v: boolean) => { speechSynthesis.removeEventListener('voiceschanged', check); clearTimeout(t); resolve(v) }
+    const check = () => { if (has()) done(true) }
+    const t = setTimeout(() => done(has()), timeoutMs)
+    speechSynthesis.addEventListener('voiceschanged', check)
+  })
+}

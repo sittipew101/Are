@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { answerOf, homographsOf, poolFor, promptOf } from './prompt'
+import { answerOf, homographsOf, listenAnswer, listenPool, poolFor, promptOf } from './prompt'
 import type { ContentItem } from './types'
 
 const item = (o: Partial<ContentItem>): ContentItem =>
@@ -35,5 +35,22 @@ describe('poolFor', () => {
   it('draws distractors from the same item type only', () => {
     expect(poolFor([a, cat, dog, kj], cat)).toEqual(['แมว', 'dog'])
     expect(poolFor([a, cat, dog, kj], a)).toEqual(['a'])
+  })
+})
+
+describe('listenChoices (listen-and-choose)', () => {
+  const hi = (id: string, ja: string, romaji: string) => item({ id, type: 'kana', world: 1, japanese: ja, reading: ja, romaji, tags: ['hiragana'] })
+  const ji = hi('h-ji', 'じ', 'ji'), dji = hi('h-dji', 'ぢ', 'ji (di)'), wo = hi('h-wo', 'を', 'wo'), o = hi('h-o', 'お', 'o'), ki = hi('h-ki', 'き', 'ki'), sa = hi('h-sa', 'さ', 'sa')
+  const KA = item({ id: 'k-ka', type: 'kana', world: 1, japanese: 'カ', reading: 'カ', romaji: 'ka', tags: ['katakana'] })
+  it('kana: the answer is the glyph; distractors are the same script and never sound the same', () => {
+    expect(listenAnswer(ji)).toBe('じ')
+    expect(listenPool([ji, dji, ki, sa, KA], ji)).toEqual(['き', 'さ'])
+    expect(listenPool([wo, o, ki], o)).toEqual(['き'])
+  })
+  it('words: the answer is the meaning; homophones (はし 橋/箸) are left out', () => {
+    const bridge = item({ id: 'v-b', japanese: '橋', reading: 'はし', romaji: 'hashi', meaning_th: 'สะพาน' })
+    const chop = item({ id: 'v-c', japanese: '箸', reading: 'はし', romaji: 'hashi', meaning_th: 'ตะเกียบ' })
+    expect(listenAnswer(bridge)).toBe('สะพาน')
+    expect(listenPool([bridge, chop, cat, dog], bridge)).toEqual(['แมว', 'dog'])
   })
 })
