@@ -11,6 +11,12 @@ describe('buildRounds', () => {
     expect(rounds[1]).toMatchObject({ game: 'flashcard', learn: true, itemIds: ids('n', 5) })
     expect(rounds[2]).toMatchObject({ game: 'match', itemIds: ids('n', 5) })
   })
+  it('ends with an untimed check round of all new items, after the reviews (second retrieval)', () => {
+    const rounds = buildRounds(quest(6, 0, 7), 'normal')
+    expect(rounds.map(r => r.game)).toEqual(['match', 'flashcard', 'match', 'flashcard', 'speed'])
+    expect(rounds.at(-1)).toEqual({ game: 'speed', itemIds: ids('n', 7), check: true })
+    expect(buildRounds(quest(6, 0, 0), 'normal').some(r => r.check)).toBe(false)
+  })
   it('alternates match and speed for review chunks; tiny chunks become flashcards', () => {
     expect(buildRounds(quest(14, 0, 0), 'normal').map(r => r.game)).toEqual(['match', 'speed', 'flashcard'])
   })
@@ -43,10 +49,11 @@ describe('buildRounds: match boards never show two tiles that look the same', ()
     const r = buildRounds({ reviews: [], mistakes: [], newItems: ['v-mae', 'kj-前', 'v-ue', 'kj-上', 'v-x'] }, 'normal', spelling)
     expect(r[0]).toEqual({ game: 'flashcard', itemIds: ['v-mae', 'kj-前', 'v-ue', 'kj-上', 'v-x'], learn: true })
     expect(r[1]).toEqual({ game: 'match', itemIds: ['v-mae', 'v-ue', 'v-x'] })
+    expect(r[2]).toEqual({ game: 'speed', itemIds: ['v-mae', 'kj-前', 'v-ue', 'kj-上', 'v-x'], check: true })
   })
   it('drops the board when fewer than 3 distinct tiles remain', () => {
     const r = buildRounds({ reviews: [], mistakes: [], newItems: ['v-mae', 'kj-前', 'v-ue', 'kj-上'] }, 'normal', spelling)
-    expect(r.map(x => x.game)).toEqual(['flashcard'])
+    expect(r.map(x => x.game)).toEqual(['flashcard', 'speed'])
   })
   it('splits review matches the same way and falls back to a flashcard round', () => {
     const r = buildRounds({ reviews: ['v-mae', 'kj-前', 'v-ue', 'kj-上', 'v-x', 'v-y'], mistakes: [], newItems: [] }, 'normal', spelling)

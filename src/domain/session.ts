@@ -1,7 +1,8 @@
 import type { Difficulty } from './planner'
 import { shuffle } from './match'
 
-export interface Round { game: 'flashcard' | 'match' | 'speed'; itemIds: string[]; learn?: boolean }
+// check = untimed second retrieval of the session's new items (criterion of 2 correct, PEDAGOGY §2).
+export interface Round { game: 'flashcard' | 'match' | 'speed'; itemIds: string[]; learn?: boolean; check?: boolean }
 
 const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
 
@@ -30,6 +31,7 @@ export function buildRounds(
     const [keep] = distinct(itemIds, spellingOf)
     if (keep.length >= 3) rounds.push({ game: 'match', itemIds: keep })
   }
+  if (q.newItems.length) rounds.push({ game: 'speed', itemIds: q.newItems, check: true })
   return rounds
 }
 

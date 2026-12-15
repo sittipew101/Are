@@ -55,7 +55,8 @@ export async function getTodayQuest(now = new Date()): Promise<Quest> {
 
 // Item lists come from the frozen quest; feasibility is recomputed so plan changes show at once.
 const unanswered = async (q: Quest, day: string): Promise<Quest> => {
-  const done = new Set((await db.logs.where('day').equals(day).toArray()).map(l => l.itemId))
+  // A learn exposure alone doesn't count: the item still needs its first retrieval.
+  const done = new Set((await db.logs.where('day').equals(day).toArray()).filter(l => l.game !== 'learn').map(l => l.itemId))
   const keep = (ids: string[]) => ids.filter(id => !done.has(id))
   return { ...q, reviews: keep(q.reviews), mistakes: keep(q.mistakes), newItems: keep(q.newItems) }
 }

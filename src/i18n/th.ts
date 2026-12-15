@@ -64,6 +64,7 @@ export const th = {
     gotIt: 'จำแล้ว',
     newBadge: 'ตัวใหม่',
     matchTitle: 'จับคู่ให้ถูก',
+    checkTitle: 'ทวนคำใหม่ของรอบนี้',
     speedTitle: 'รอบความเร็ว',
     secondsLeft: (s: number) => `${s} วิ`,
     combo: (n: number) => `คอมโบ x${n}`,

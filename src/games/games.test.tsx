@@ -69,3 +69,10 @@ describe('SpeedRound with words', () => {
     await waitFor(() => expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'v-1', game: 'speed', correct: false })))
   })
 })
+
+describe('SpeedRound as the check round', () => {
+  it('has no timer when untimed', () => {
+    render(<SpeedRound items={[cat]} view={view()} timed={false} onAnswer={ok()} onDone={() => {}} />)
+    expect(screen.queryByText(/⏱/)).toBeNull()
+  })
+})

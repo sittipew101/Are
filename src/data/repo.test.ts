@@ -76,6 +76,16 @@ describe('quest completion is based on answered items (fix 4)', () => {
   })
 })
 
+describe('learn exposures (PEDAGOGY §2)', () => {
+  it('a taught but never retrieved item creates no card and stays in today\'s quest', async () => {
+    const q = await repo.getTodayQuest(now)
+    const id = q.newItems[0]
+    await repo.recordAnswer({ itemId: id, correct: true, rating: null, ms: 0, game: 'learn', xp: 0 }, now)
+    expect(await db.cards.get(id)).toBeUndefined()
+    expect((await repo.remainingQuest(now)).newItems).toContain(id)
+  })
+})
+
 describe('placement', () => {
   it('known items are introduced, not mastered, and get an early review spread over the next week (fix 3)', async () => {
     const results = ['h-a', 'h-ka', 'h-sa', 'h-ta'].map(itemId => ({ itemId, correct: true }))

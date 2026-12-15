@@ -23,7 +23,7 @@ export function Session({ quest, onExit }: Props) {
   const [combo, setCombo] = useState(0)
   const questDay = useRef(dayKey()) // the session's day, even if it crosses midnight
   const handler = useRef<ReturnType<typeof createAnswerHandler>>(null)
-  handler.current ??= createAnswerHandler(a => recordAnswer(a, new Date(), questDay.current))
+  handler.current ??= createAnswerHandler(a => recordAnswer(a, new Date(), questDay.current), new Set(quest.newItems))
   const stats = handler.current.stats
   const finished = useRef(false)
   // Your meaning fixes are the answers in match/speed games; load them before the first round.
@@ -94,7 +94,7 @@ export function Session({ quest, onExit }: Props) {
       </div>
       {current.game === 'flashcard' && <Flashcard key={key} items={items} view={view} learn={current.learn} onAnswer={onAnswer} onDone={onDone} />}
       {current.game === 'match' && <MatchPairs key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
-      {current.game === 'speed' && <SpeedRound key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'speed' && <SpeedRound key={key} items={items} view={view} timed={!current.check} onAnswer={onAnswer} onDone={onDone} />}
     </div>
   )
 }
