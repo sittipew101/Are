@@ -25,15 +25,16 @@ export function Home({ profile, onStart, onQuick, onSettings, onStats }: Props) 
     const refresh = () => setToday(dayKey())
     window.addEventListener('focus', refresh)
     document.addEventListener('visibilitychange', refresh)
-    return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh) }
+    const tick = setInterval(refresh, 60_000) // also a desktop tab that stays focused overnight
+    return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); clearInterval(tick) }
   }, [])
 
   useEffect(() => {
     let alive = true
     void (async () => {
-      setQuest(await sessionQuest())
-      setNextDue(await nextDueAt())
-      setDay(await db.days.get(today))
+      // Load first, then set together: no frame where the quest shows without today's record.
+      const [q, due, d] = [await sessionQuest(), await nextDueAt(), await db.days.get(today)]
+      setDay(d); setNextDue(due); setQuest(q)
       const cards = await db.cards.toArray()
       const byId = new Map(cards.map(c => [c.itemId, c]))
       const stats = new Map<number, WorldStat>()
@@ -145,7 +146,8 @@ export function Home({ profile, onStart, onQuick, onSettings, onStats }: Props) 
       )}
       {chestMsg && <div className="rounded-2xl bg-amber-100 p-3 text-center font-semibold text-amber-900">{chestMsg}</div>}
 
-      <button onClick={onQuick} className="h-12 rounded-2xl border-2 border-shu-200 bg-white font-semibold text-shu-700 active:scale-95">⚡ {th.home.quick}</button>
+      <button onClick={onQuick} disabled={!quest || quest.reviews.length + quest.mistakes.length === 0}
+        className="h-12 rounded-2xl border-2 border-shu-200 bg-white font-semibold text-shu-700 active:scale-95 disabled:opacity-40">⚡ {th.home.quick}</button>
 
       <section>
         <h2 className="mb-2 font-semibold text-slate-600">{th.home.worlds}</h2>

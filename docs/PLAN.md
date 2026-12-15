@@ -86,13 +86,13 @@ User data (Dexie `n5quest`):
 - Match pairs: pairs match by answer text (あ/ア share "a"); a wrong attempt is charged to the Japanese (prompt) tile.
 
 ## Phase 2 backlog (known minor issues from Phase 1)
-- Speed-round distractors come from all kana (e.g. "myo" vs く): prefer the same group and confusable pairs.
+- ~~Speed-round distractors come from all kana~~ done in 2c: same script and group.
 - `changePlan` races the Home refetch: old quest counts show until Home remounts.
-- "Continue quest" shows the whole day's estimated minutes, not what is left.
-- A quick session with nothing due opens an empty results screen: hide or disable the button.
-- Home can flash `todo === 0` between loading the quest and the day record.
-- Home's "today" refreshes on focus/visibility only: a desktop tab left focused overnight keeps yesterday until refocused.
-- No router: the phone back button leaves the app.
+- ~~"Continue quest" shows the whole day's minutes~~ obsolete since 2b-2: each session shows its own estimate.
+- ~~A quick session with nothing due opens an empty results screen~~ done in 2c: the button is disabled.
+- ~~Home can flash `todo === 0`~~ done in 2c: quest, next-due and day record are set together.
+- ~~Home's "today" refreshes on focus/visibility only~~ done in 2c: it also checks once a minute.
+- ~~The phone back button leaves the app~~ done in 2c: a screen stack with history entries.
 - ~~Extended katakana~~ done in 2a (11 items; ウォ left out, its romaji clashes with ヲ).
 - ~~Japanese font chunks cached on first use~~ done in 2b-1: fonts subset to the app's characters and precached.
 - Difficulty/unlock read only the latest 500 answers (`LOG_WINDOW`): switch to per-world indexed queries if needed.
