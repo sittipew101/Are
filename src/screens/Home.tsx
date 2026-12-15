@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { db, type DayRecord, type Profile } from '../data/db'
 import { changePlan, currentUnlockedWorlds, openTodayChest, remainingQuest } from '../data/repo'
-import { allItems } from '../content'
+import { allItems, levels } from '../content'
 import { WORLDS } from '../domain/syllabus'
 import { isMastered } from '../domain/srs'
-import { dayKey, daysBetween } from '../domain/dates'
+import { addDays, dayKey, daysBetween } from '../domain/dates'
 import { displayStreak, levelFromXp, xpForLevel } from '../domain/progress'
 import type { Quest } from '../domain/planner'
 import { th } from '../i18n/th'
@@ -46,6 +46,8 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
     })()
   }, [today, profile.targetDate, profile.minutesPerDay])
 
+  const jlpt = profile.level ?? 5 // active JLPT level
+  const maintenance = daysBetween(today, profile.targetDate) < 0 // past the ready date (live, not from the frozen plan)
   const level = levelFromXp(profile.xp)
   const lvlStart = xpForLevel(level)
   const lvlPct = ((profile.xp - lvlStart) / (xpForLevel(level + 1) - lvlStart)) * 100
@@ -74,9 +76,22 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
         <button aria-label={th.home.settings} onClick={onSettings} className="text-2xl">⚙️</button>
       </header>
 
-      <div className="text-xs text-slate-500">{th.home.daysLeft(Math.max(0, daysBetween(today, profile.targetDate)))}</div>
+      {maintenance ? (
+        <section className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm">
+          <div className="font-semibold text-emerald-800">🌿 {th.home.maintenanceTitle(jlpt)}</div>
+          <p className="mt-1 text-emerald-900">{th.home.maintenanceBody}</p>
+          {levels.includes(jlpt - 1) ? (
+            <button onClick={() => changePlan({ level: jlpt - 1, targetDate: addDays(today, 180) }).catch(saveFailed)}
+              className="mt-2 rounded-xl bg-emerald-600 px-3 py-2 font-semibold text-white">{th.home.startNext(jlpt - 1)}</button>
+          ) : (
+            <p className="mt-1 text-xs text-emerald-700">{th.home.nextComing(jlpt - 1)}</p>
+          )}
+        </section>
+      ) : (
+        <div className="text-xs text-slate-500">{th.home.daysLeft(Math.max(0, daysBetween(today, profile.targetDate)))}</div>
+      )}
 
-      {f && !f.ok && (
+      {f && !f.ok && !maintenance && (
         <section className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm">
           <div className="font-semibold text-amber-800">⚠️ {th.home.infeasibleTitle}</div>
           <p className="mt-1 text-amber-900">{th.home.infeasibleBody(Math.ceil(f.requiredPerDay), profile.minutesPerDay)}</p>

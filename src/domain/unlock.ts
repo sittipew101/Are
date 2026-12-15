@@ -13,9 +13,11 @@ export function unlockedWorlds(
   threshold: number,
 ): number[] {
   const out = [1]
+  let seen = false // leading worlds with no content (N4 has no kana world) don't gate the first real one
   for (let w = 1; w < 5; w++) {
     const own = items.filter(i => i.world === w)
-    if (!own.length) break
+    if (!own.length) { if (seen) break; out.push(w + 1); continue }
+    seen = true
     const introduced = own.filter(i => i.id in cards).length / own.length
     const recent = logs.filter(l => l.world === w).slice(-WINDOW)
     const acc = recent.length >= MIN_ANSWERS ? recent.filter(l => l.correct).length / recent.length : 0

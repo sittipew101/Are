@@ -16,6 +16,7 @@ export interface PlanInput {
   recentLogs: { correct: boolean }[]
   unlockedWorlds: number[]
   now: Date
+  level?: number // active JLPT level: new items come only from it; reviews cover every level (default 5)
 }
 
 export interface Quest {
@@ -23,6 +24,7 @@ export interface Quest {
   mistakes: string[]
   newItems: string[]
   typeable?: string[] // reviews that can be typed (kanji/words in Review state)
+  maintenance?: boolean // past the ready date: reviews only, no new-item pressure
   estMinutes: number
   difficulty: Difficulty
   feasibility: { ok: boolean; requiredPerDay: number; suggestedDate?: string }
@@ -54,6 +56,9 @@ export const pickMinutes = (required: number, options: number[]): number | null 
 
 export function planDay(p: PlanInput): Quest {
   const daysLeft = Math.max(1, daysBetween(p.today, p.targetDate))
+  const maintenance = daysBetween(p.today, p.targetDate) < 0
+  const level = p.level ?? 5
+  const levelItems = p.items.filter(i => i.jlpt_level === level)
   const budget = p.quick ? QUICK_MINUTES : p.minutesPerDay
   const difficulty = difficultyOf(p.recentLogs)
   const byId = new Map(p.items.map(i => [i.id, i]))
@@ -84,13 +89,13 @@ export function planDay(p: PlanInput): Quest {
   }
 
   // 3. New items, paced in minutes over the whole syllabus.
-  const remaining = remainingByWorld(p.items, id => id in p.cards)
+  const remaining = remainingByWorld(levelItems, id => id in p.cards, level === 5)
   const newItems: string[] = []
   let newMinutes = 0
-  if (!p.quick) {
+  if (!p.quick && !maintenance) {
     const remainingNewMin = WORLDS.reduce((s, w) => s + remaining.get(w.world)! * w.minNew, 0)
     const target = (remainingNewMin / daysLeft) * FACTOR[difficulty]
-    for (const it of p.items) {
+    for (const it of levelItems) {
       if (newMinutes >= target - EPS) break
       if (it.id in p.cards || !p.unlockedWorlds.includes(it.world)) continue
       const cost = worldInfo(it.world).minNew
@@ -103,11 +108,11 @@ export function planDay(p: PlanInput): Quest {
   // 4. Feasibility of finishing the whole syllabus by the target date.
   const load = remainingLoad(remaining)
   const requiredPerDay = load / daysLeft
-  const ok = requiredPerDay <= p.minutesPerDay + EPS
+  const ok = maintenance || requiredPerDay <= p.minutesPerDay + EPS
   const feasibility = ok
     ? { ok, requiredPerDay }
     : { ok, requiredPerDay, suggestedDate: addDays(p.today, Math.ceil(load / p.minutesPerDay)) }
 
   const typeable = reviews.filter(id => canType(byId.get(id)!, p.cards[id]))
-  return { reviews, mistakes, newItems, typeable, estMinutes: used + newMinutes, difficulty, feasibility }
+  return { reviews, mistakes, newItems, typeable, maintenance, estMinutes: used + newMinutes, difficulty, feasibility }
 }

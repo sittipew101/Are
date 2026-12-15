@@ -23,3 +23,18 @@ describe('Settings screen', () => {
     expect(screen.getByRole('button', { name: '15' }).getAttribute('aria-pressed')).toBe('false')
   })
 })
+
+describe('Settings: exam date', () => {
+  it('saves an optional exam date and can clear it', async () => {
+    const { db } = await import('../data/db')
+    const { createProfile, getProfile } = await import('../data/repo')
+    await Promise.all(db.tables.map(t => t.clear()))
+    await createProfile({ targetDate: '2027-01-15', minutesPerDay: 30, startLevel: 'zero' })
+    const { rerender } = render(<Settings profile={(await getProfile())!} onBack={() => {}} onSources={() => {}} />)
+    fireEvent.change(screen.getByLabelText(/วันสอบจริง/), { target: { value: '2027-07-04' } })
+    await vi.waitFor(async () => expect((await getProfile())!.examDate).toBe('2027-07-04'))
+    rerender(<Settings profile={(await getProfile())!} onBack={() => {}} onSources={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: /ไม่ระบุ/ }))
+    await vi.waitFor(async () => expect((await getProfile())!.examDate).toBeUndefined())
+  })
+})

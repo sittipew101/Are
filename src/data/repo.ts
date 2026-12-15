@@ -3,7 +3,7 @@ import { Rating, type Grade } from 'ts-fsrs'
 import { db, type DayRecord, type Profile, type Settings, type StartLevel } from './db'
 import { allItems, itemById } from '../content'
 import { addDays, dayKey, parseDay } from '../domain/dates'
-import { grade, newCard } from '../domain/srs'
+import { grade, intervalCap, newCard } from '../domain/srs'
 import { applyMistake } from '../domain/mistakes'
 import { planDay, type Quest } from '../domain/planner'
 import { unlockedWorlds } from '../domain/unlock'
@@ -39,7 +39,8 @@ async function planContext(now: Date) {
       today: dayKey(now), targetDate: profile.targetDate, minutesPerDay: profile.minutesPerDay,
       items: allItems, cards, mistakes: await db.mistakes.toArray(),
       recentLogs: logs.filter(l => l.game !== 'placement').slice(-50),
-      unlockedWorlds: unlockedWorlds(allItems, cards, logs, profile.settings.unlockThreshold), now,
+      unlockedWorlds: unlockedWorlds(allItems.filter(i => i.jlpt_level === (profile.level ?? 5)), cards, logs, profile.settings.unlockThreshold), now,
+      level: profile.level ?? 5,
     },
   }
 }
@@ -67,7 +68,7 @@ export async function remainingQuest(now = new Date()): Promise<Quest> {
 }
 
 // Changing target/minutes replans today only if nothing was answered yet.
-export async function changePlan(changes: { targetDate?: string; minutesPerDay?: number }, now = new Date()) {
+export async function changePlan(changes: { targetDate?: string; minutesPerDay?: number; examDate?: string; level?: number }, now = new Date()) {
   await updateProfile(changes)
   const day = await db.days.get(dayKey(now))
   if (day && !day.answers) await db.days.put({ ...day, quest: undefined })
@@ -88,13 +89,13 @@ export async function recordAnswer(a: AnswerInput, now = new Date(), day = dayKe
   const item = itemById.get(a.itemId)
   if (!item) return
   await db.transaction('rw', [db.cards, db.logs, db.mistakes, db.days, db.profile], async () => {
+    const profile = (await getProfile())!
     if (a.rating !== null) {
       const prev = await db.cards.get(a.itemId)
-      const card = grade(prev ?? newCard(now), a.rating, now)
+      const card = grade(prev ?? newCard(now), a.rating, now, intervalCap(day, profile.targetDate, profile.examDate))
       await db.cards.put({ ...card, itemId: a.itemId, introducedAt: prev?.introducedAt ?? now } as UserCard)
     }
     await db.logs.add({ itemId: a.itemId, world: item.world, correct: a.correct, rating: a.rating, ms: a.ms, game: a.game, at: now, day })
-    const profile = (await getProfile())!
     const m = applyMistake(await db.mistakes.get(a.itemId), a.correct, now, item.tags, profile.settings.mistakeClearN)
     if (m) await db.mistakes.put({ ...m, itemId: a.itemId })
     else await db.mistakes.delete(a.itemId)

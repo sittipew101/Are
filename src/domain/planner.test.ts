@@ -96,9 +96,10 @@ describe('feasibility', () => {
     expect(f.requiredPerDay).toBeGreaterThan(15)
     expect(f.suggestedDate! > '2027-02-15').toBe(true)
   })
-  it('treats a past target date as 1 day left and stays infeasible', () => {
+  it('a past ready date is maintenance (user decision 2026-12-15), not an infeasible warning', () => {
     const q = planDay(base({ targetDate: '2026-12-01' }))
-    expect(q.feasibility.ok).toBe(false)
+    expect(q.feasibility.ok).toBe(true)
+    expect(q.newItems).toEqual([])
     expect(q.estMinutes).toBeLessThanOrEqual(30)
   })
 })
@@ -107,6 +108,9 @@ describe('unlockedWorlds (A1)', () => {
   const items = [...kana(10, 1), ...kana(10, 2)]
   const intro = (n: number) => Object.fromEntries(items.slice(0, n).map(i => [i.id, card(i.id, now)]))
   const logs = (n: number, acc: number) => Array.from({ length: n }, (_, i) => ({ world: 1, correct: i < acc * n }))
+  it('a level with no kana world (N4) opens its first world with content', () => {
+    expect(unlockedWorlds(kana(5, 2), {}, [], 0.8)).toEqual([1, 2])
+  })
   it('world 1 is always unlocked', () => {
     expect(unlockedWorlds(items, {}, [], 0.8)).toEqual([1])
   })
@@ -157,5 +161,25 @@ describe('planDay: which reviews can be typed', () => {
     const q = planDay(base({ items, cards, unlockedWorlds: [1, 2] }))
     expect(q.reviews.sort()).toEqual(['v-a', 'v-b', 'w1-0'])
     expect(q.typeable).toEqual(['v-a'])
+  })
+})
+
+describe('planDay: after the ready date (maintenance) and levels as data', () => {
+  it('after the ready date: no new items, no feasibility warning, reviews continue', () => {
+    const items = kana(10)
+    const cards = { 'w1-0': card('w1-0', new Date('2026-12-14')) }
+    const q = planDay(base({ items, cards, targetDate: '2026-12-14' }))
+    expect(q.maintenance).toBe(true)
+    expect(q.newItems).toEqual([])
+    expect(q.feasibility.ok).toBe(true)
+    expect(q.reviews).toEqual(['w1-0'])
+  })
+  it('introduces new items only from the active level, and still reviews every level', () => {
+    const n5 = kana(3)
+    const n4: ContentItem[] = Array.from({ length: 3 }, (_, i) => ({ ...kana(1, 2)[0], id: `n4-${i}`, jlpt_level: 4 }))
+    const cards = { 'w1-0': card('w1-0', new Date('2026-12-14')) }
+    const q = planDay(base({ items: [...n5, ...n4], cards, level: 4, unlockedWorlds: [1, 2], targetDate: '2026-12-16' }))
+    expect(q.newItems).toEqual(['n4-0', 'n4-1', 'n4-2'])
+    expect(q.reviews).toEqual(['w1-0'])
   })
 })

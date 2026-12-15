@@ -76,6 +76,20 @@ describe('quest completion is based on answered items (fix 4)', () => {
   })
 })
 
+describe('interval cap from the ready date', () => {
+  it('a new item graded Easy is not scheduled past the ready date (4 days away)', async () => {
+    await repo.updateProfile({ targetDate: '2026-12-20' })
+    await repo.recordAnswer({ itemId: 'h-ka', correct: true, rating: Rating.Easy, ms: 900, game: 'flashcard', xp: 10 }, now)
+    expect((await db.cards.get('h-ka'))!.scheduled_days).toBeLessThanOrEqual(4)
+  })
+  it('with an exam date set further away, the exam date is the cap', async () => {
+    await repo.updateProfile({ targetDate: '2026-12-20', examDate: '2027-07-04' })
+    let t = now
+    for (let k = 0; k < 4; k++) { await repo.recordAnswer({ itemId: 'h-ka', correct: true, rating: Rating.Easy, ms: 900, game: 'flashcard', xp: 10 }, t); t = (await db.cards.get('h-ka'))!.due }
+    expect((await db.cards.get('h-ka'))!.scheduled_days).toBeGreaterThan(4)
+  })
+})
+
 describe('learn exposures (PEDAGOGY §2)', () => {
   it('a taught but never retrieved item creates no card and stays in today\'s quest', async () => {
     const q = await repo.getTodayQuest(now)

@@ -39,6 +39,15 @@ export function Settings({ profile, onBack, onSources }: { profile: Profile; onB
           onChange={e => { if (e.target.value > dayKey()) changePlan({ targetDate: e.target.value }).catch(saveFailed) }}
           className="rounded-lg border border-slate-300 px-2 py-1" />
       </label>
+      <div className="flex h-14 items-center justify-between gap-2 rounded-2xl bg-white px-4 shadow-sm">
+        <label htmlFor="exam-date">{th.settings.exam}</label>
+        <span className="flex items-center gap-2">
+          <input id="exam-date" type="date" min={dayKey()} value={profile.examDate ?? ''}
+            onChange={e => updateProfile({ examDate: e.target.value || undefined }).catch(saveFailed)}
+            className="rounded-lg border border-slate-300 px-2 py-1" />
+          {profile.examDate && <button onClick={() => updateProfile({ examDate: undefined }).catch(saveFailed)} className="text-xs text-slate-500 underline">{th.settings.examNone}</button>}
+        </span>
+      </div>
       <button onClick={onSources} className="flex h-14 items-center justify-between rounded-2xl bg-white px-4 shadow-sm">
         <span>{th.settings.sources}</span><span aria-hidden="true" className="text-slate-400">›</span>
       </button>

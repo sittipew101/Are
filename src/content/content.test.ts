@@ -129,3 +129,12 @@ describe('kana mnemonics', () => {
     expect(missing).toEqual([])
   })
 })
+
+describe('content index', () => {
+  it('loads every vocab*.json, easiest level first, and knows which levels exist', async () => {
+    const { allItems, levels } = await import('.')
+    expect(allItems.length).toBe(219 + 768)
+    expect(levels).toEqual([5])
+    expect(allItems.findIndex(i => i.type === 'vocab')).toBe(219)
+  })
+})

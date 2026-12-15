@@ -8,7 +8,9 @@ export type StartLevel = 'zero' | 'kana' | 'some'
 
 export interface Profile extends StreakState {
   id: 'me'
-  targetDate: string
+  targetDate: string // the ready date: be N5-ready by then (UI: วันที่พร้อมสอบ)
+  examDate?: string // optional real exam date; caps intervals instead of the ready date while ahead
+  level?: number // active JLPT level (default 5); new items come only from it
   minutesPerDay: number
   startLevel: StartLevel
   settings: Settings

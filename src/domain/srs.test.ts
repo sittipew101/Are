@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Rating, State } from 'ts-fsrs'
-import { newCard, grade, isMastered } from './srs'
+import { newCard, grade, intervalCap, isMastered, MIN_CAP_DAYS } from './srs'
 import { implicitRating } from './grading'
 import { applyMistake } from './mistakes'
 
@@ -49,5 +49,29 @@ describe('mistake bank', () => {
     m = applyMistake(m, true, now, tags, 3)!
     m = applyMistake(m, true, now, tags, 3)!
     expect(applyMistake(m, true, now, tags, 3)).toBeNull()
+  })
+})
+
+describe('interval cap (ready date / exam date)', () => {
+  const today = '2026-12-15'
+  it('caps by the exam date if it is still ahead, else the ready date, else not at all', () => {
+    expect(intervalCap(today, '2027-01-15')).toBe(31)
+    expect(intervalCap(today, '2027-01-15', '2027-07-04')).toBe(201)
+    expect(intervalCap(today, '2027-01-15', '2026-12-01')).toBe(31) // exam passed → ready date
+    expect(intervalCap(today, '2026-12-14')).toBeUndefined() // ready date passed, no exam: maintenance, no cap
+  })
+  it('never goes below 3 days, even on the day itself (never "everything due daily")', () => {
+    expect(intervalCap(today, '2026-12-15')).toBe(MIN_CAP_DAYS)
+    expect(intervalCap(today, '2026-12-16')).toBe(MIN_CAP_DAYS)
+    expect(MIN_CAP_DAYS).toBeGreaterThanOrEqual(3)
+  })
+  it('grade respects the cap even for a mature card graded Easy, and is uncapped without one', () => {
+    const at = new Date('2026-12-15T09:00:00')
+    let c = newCard(at), t = at
+    for (let k = 0; k < 6; k++) { c = grade(c, Rating.Easy, t); t = c.due }
+    const capped = grade(c, Rating.Easy, t, 3), free = grade(c, Rating.Easy, t)
+    expect(capped.scheduled_days).toBeLessThanOrEqual(3)
+    expect(capped.scheduled_days).toBeGreaterThanOrEqual(1)
+    expect(free.scheduled_days).toBeGreaterThan(30)
   })
 })
