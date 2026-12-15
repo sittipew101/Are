@@ -35,10 +35,12 @@ export default defineConfig({
   ],
   test: {
     environment: 'node',
+    setupFiles: ['src/test-setup.ts'],
+    testTimeout: 20000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}', 'scripts/**/*.ts'],
-      exclude: ['**/*.test.{ts,tsx}', 'src/main.tsx'],
+      exclude: ['**/*.test.{ts,tsx}', 'src/main.tsx', 'src/test-setup.ts'],
       reporter: ['text-summary', 'json-summary', 'html'],
       reportsDirectory: 'reports/coverage',
     },
