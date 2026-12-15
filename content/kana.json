@@ -1,0 +1,3148 @@
+[
+ {
+  "id": "h-a",
+  "type": "kana",
+  "world": 1,
+  "japanese": "あ",
+  "reading": "あ",
+  "romaji": "a",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-i",
+  "type": "kana",
+  "world": 1,
+  "japanese": "い",
+  "reading": "い",
+  "romaji": "i",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-u",
+  "type": "kana",
+  "world": 1,
+  "japanese": "う",
+  "reading": "う",
+  "romaji": "u",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-e",
+  "type": "kana",
+  "world": 1,
+  "japanese": "え",
+  "reading": "え",
+  "romaji": "e",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-o",
+  "type": "kana",
+  "world": 1,
+  "japanese": "お",
+  "reading": "お",
+  "romaji": "o",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ka",
+  "type": "kana",
+  "world": 1,
+  "japanese": "か",
+  "reading": "か",
+  "romaji": "ka",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ki",
+  "type": "kana",
+  "world": 1,
+  "japanese": "き",
+  "reading": "き",
+  "romaji": "ki",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-k",
+   "confusable:き/さ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ku",
+  "type": "kana",
+  "world": 1,
+  "japanese": "く",
+  "reading": "く",
+  "romaji": "ku",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ke",
+  "type": "kana",
+  "world": 1,
+  "japanese": "け",
+  "reading": "け",
+  "romaji": "ke",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ko",
+  "type": "kana",
+  "world": 1,
+  "japanese": "こ",
+  "reading": "こ",
+  "romaji": "ko",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-sa",
+  "type": "kana",
+  "world": 1,
+  "japanese": "さ",
+  "reading": "さ",
+  "romaji": "sa",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-s",
+   "confusable:さ/ち",
+   "confusable:き/さ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-shi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "し",
+  "reading": "し",
+  "romaji": "shi",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-su",
+  "type": "kana",
+  "world": 1,
+  "japanese": "す",
+  "reading": "す",
+  "romaji": "su",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-se",
+  "type": "kana",
+  "world": 1,
+  "japanese": "せ",
+  "reading": "せ",
+  "romaji": "se",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-so",
+  "type": "kana",
+  "world": 1,
+  "japanese": "そ",
+  "reading": "そ",
+  "romaji": "so",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ta",
+  "type": "kana",
+  "world": 1,
+  "japanese": "た",
+  "reading": "た",
+  "romaji": "ta",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-chi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ち",
+  "reading": "ち",
+  "romaji": "chi",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-t",
+   "confusable:さ/ち"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-tsu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "つ",
+  "reading": "つ",
+  "romaji": "tsu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-te",
+  "type": "kana",
+  "world": 1,
+  "japanese": "て",
+  "reading": "て",
+  "romaji": "te",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-to",
+  "type": "kana",
+  "world": 1,
+  "japanese": "と",
+  "reading": "と",
+  "romaji": "to",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-na",
+  "type": "kana",
+  "world": 1,
+  "japanese": "な",
+  "reading": "な",
+  "romaji": "na",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ni",
+  "type": "kana",
+  "world": 1,
+  "japanese": "に",
+  "reading": "に",
+  "romaji": "ni",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-nu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぬ",
+  "reading": "ぬ",
+  "romaji": "nu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-n",
+   "confusable:ぬ/め"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ne",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ね",
+  "reading": "ね",
+  "romaji": "ne",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-n",
+   "confusable:ね/れ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-no",
+  "type": "kana",
+  "world": 1,
+  "japanese": "の",
+  "reading": "の",
+  "romaji": "no",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ha",
+  "type": "kana",
+  "world": 1,
+  "japanese": "は",
+  "reading": "は",
+  "romaji": "ha",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-h",
+   "confusable:は/ほ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-hi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ひ",
+  "reading": "ひ",
+  "romaji": "hi",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-fu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ふ",
+  "reading": "ふ",
+  "romaji": "fu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-he",
+  "type": "kana",
+  "world": 1,
+  "japanese": "へ",
+  "reading": "へ",
+  "romaji": "he",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ho",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ほ",
+  "reading": "ほ",
+  "romaji": "ho",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-h",
+   "confusable:は/ほ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ma",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ま",
+  "reading": "ま",
+  "romaji": "ma",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-mi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "み",
+  "reading": "み",
+  "romaji": "mi",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-mu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "む",
+  "reading": "む",
+  "romaji": "mu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-me",
+  "type": "kana",
+  "world": 1,
+  "japanese": "め",
+  "reading": "め",
+  "romaji": "me",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-m",
+   "confusable:ぬ/め"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-mo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "も",
+  "reading": "も",
+  "romaji": "mo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "や",
+  "reading": "や",
+  "romaji": "ya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-y"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-yu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ゆ",
+  "reading": "ゆ",
+  "romaji": "yu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-y"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-yo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "よ",
+  "reading": "よ",
+  "romaji": "yo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-y"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ra",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ら",
+  "reading": "ら",
+  "romaji": "ra",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ri",
+  "type": "kana",
+  "world": 1,
+  "japanese": "り",
+  "reading": "り",
+  "romaji": "ri",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ru",
+  "type": "kana",
+  "world": 1,
+  "japanese": "る",
+  "reading": "る",
+  "romaji": "ru",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-r",
+   "confusable:る/ろ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-re",
+  "type": "kana",
+  "world": 1,
+  "japanese": "れ",
+  "reading": "れ",
+  "romaji": "re",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-r",
+   "confusable:れ/わ",
+   "confusable:ね/れ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ro",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ろ",
+  "reading": "ろ",
+  "romaji": "ro",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-r",
+   "confusable:る/ろ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-wa",
+  "type": "kana",
+  "world": 1,
+  "japanese": "わ",
+  "reading": "わ",
+  "romaji": "wa",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-w",
+   "confusable:れ/わ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-wo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "を",
+  "reading": "を",
+  "romaji": "wo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-w"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-n",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ん",
+  "reading": "ん",
+  "romaji": "n",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "basic",
+   "row-nn"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ga",
+  "type": "kana",
+  "world": 1,
+  "japanese": "が",
+  "reading": "が",
+  "romaji": "ga",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-gi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぎ",
+  "reading": "ぎ",
+  "romaji": "gi",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-gu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぐ",
+  "reading": "ぐ",
+  "romaji": "gu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ge",
+  "type": "kana",
+  "world": 1,
+  "japanese": "げ",
+  "reading": "げ",
+  "romaji": "ge",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-go",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ご",
+  "reading": "ご",
+  "romaji": "go",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-za",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ざ",
+  "reading": "ざ",
+  "romaji": "za",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ji",
+  "type": "kana",
+  "world": 1,
+  "japanese": "じ",
+  "reading": "じ",
+  "romaji": "ji",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-zu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ず",
+  "reading": "ず",
+  "romaji": "zu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ze",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぜ",
+  "reading": "ぜ",
+  "romaji": "ze",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-zo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぞ",
+  "reading": "ぞ",
+  "romaji": "zo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-da",
+  "type": "kana",
+  "world": 1,
+  "japanese": "だ",
+  "reading": "だ",
+  "romaji": "da",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ji2",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぢ",
+  "reading": "ぢ",
+  "romaji": "ji (di)",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-zu2",
+  "type": "kana",
+  "world": 1,
+  "japanese": "づ",
+  "reading": "づ",
+  "romaji": "zu (du)",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-de",
+  "type": "kana",
+  "world": 1,
+  "japanese": "で",
+  "reading": "で",
+  "romaji": "de",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-do",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ど",
+  "reading": "ど",
+  "romaji": "do",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ba",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ば",
+  "reading": "ば",
+  "romaji": "ba",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-bi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "び",
+  "reading": "び",
+  "romaji": "bi",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-bu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぶ",
+  "reading": "ぶ",
+  "romaji": "bu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-be",
+  "type": "kana",
+  "world": 1,
+  "japanese": "べ",
+  "reading": "べ",
+  "romaji": "be",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-bo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぼ",
+  "reading": "ぼ",
+  "romaji": "bo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-pa",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぱ",
+  "reading": "ぱ",
+  "romaji": "pa",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-pi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぴ",
+  "reading": "ぴ",
+  "romaji": "pi",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-pu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぷ",
+  "reading": "ぷ",
+  "romaji": "pu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-pe",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぺ",
+  "reading": "ぺ",
+  "romaji": "pe",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-po",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぽ",
+  "reading": "ぽ",
+  "romaji": "po",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-kya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "きゃ",
+  "reading": "きゃ",
+  "romaji": "kya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-kyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "きゅ",
+  "reading": "きゅ",
+  "romaji": "kyu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-kyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "きょ",
+  "reading": "きょ",
+  "romaji": "kyo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-sha",
+  "type": "kana",
+  "world": 1,
+  "japanese": "しゃ",
+  "reading": "しゃ",
+  "romaji": "sha",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-sh"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-shu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "しゅ",
+  "reading": "しゅ",
+  "romaji": "shu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-sh"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-sho",
+  "type": "kana",
+  "world": 1,
+  "japanese": "しょ",
+  "reading": "しょ",
+  "romaji": "sho",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-sh"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-cha",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ちゃ",
+  "reading": "ちゃ",
+  "romaji": "cha",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-ch"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-chu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ちゅ",
+  "reading": "ちゅ",
+  "romaji": "chu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-ch"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-cho",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ちょ",
+  "reading": "ちょ",
+  "romaji": "cho",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-ch"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-nya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "にゃ",
+  "reading": "にゃ",
+  "romaji": "nya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-nyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "にゅ",
+  "reading": "にゅ",
+  "romaji": "nyu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-nyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "にょ",
+  "reading": "にょ",
+  "romaji": "nyo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-hya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ひゃ",
+  "reading": "ひゃ",
+  "romaji": "hya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-hyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ひゅ",
+  "reading": "ひゅ",
+  "romaji": "hyu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-hyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ひょ",
+  "reading": "ひょ",
+  "romaji": "hyo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-mya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "みゃ",
+  "reading": "みゃ",
+  "romaji": "mya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-myu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "みゅ",
+  "reading": "みゅ",
+  "romaji": "myu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-myo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "みょ",
+  "reading": "みょ",
+  "romaji": "myo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-rya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "りゃ",
+  "reading": "りゃ",
+  "romaji": "rya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ryu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "りゅ",
+  "reading": "りゅ",
+  "romaji": "ryu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ryo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "りょ",
+  "reading": "りょ",
+  "romaji": "ryo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-gya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぎゃ",
+  "reading": "ぎゃ",
+  "romaji": "gya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-gyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぎゅ",
+  "reading": "ぎゅ",
+  "romaji": "gyu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-gyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぎょ",
+  "reading": "ぎょ",
+  "romaji": "gyo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ja",
+  "type": "kana",
+  "world": 1,
+  "japanese": "じゃ",
+  "reading": "じゃ",
+  "romaji": "ja",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-j"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-ju",
+  "type": "kana",
+  "world": 1,
+  "japanese": "じゅ",
+  "reading": "じゅ",
+  "romaji": "ju",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-j"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-jo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "じょ",
+  "reading": "じょ",
+  "romaji": "jo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-j"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-bya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "びゃ",
+  "reading": "びゃ",
+  "romaji": "bya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-byu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "びゅ",
+  "reading": "びゅ",
+  "romaji": "byu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-byo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "びょ",
+  "reading": "びょ",
+  "romaji": "byo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-pya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぴゃ",
+  "reading": "ぴゃ",
+  "romaji": "pya",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-pyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぴゅ",
+  "reading": "ぴゅ",
+  "romaji": "pyu",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "h-pyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ぴょ",
+  "reading": "ぴょ",
+  "romaji": "pyo",
+  "meaning_en": "",
+  "tags": [
+   "hiragana",
+   "yoon",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-a",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ア",
+  "reading": "ア",
+  "romaji": "a",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-i",
+  "type": "kana",
+  "world": 1,
+  "japanese": "イ",
+  "reading": "イ",
+  "romaji": "i",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-u",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ウ",
+  "reading": "ウ",
+  "romaji": "u",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-a",
+   "confusable:ウ/ワ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-e",
+  "type": "kana",
+  "world": 1,
+  "japanese": "エ",
+  "reading": "エ",
+  "romaji": "e",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-o",
+  "type": "kana",
+  "world": 1,
+  "japanese": "オ",
+  "reading": "オ",
+  "romaji": "o",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-a"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ka",
+  "type": "kana",
+  "world": 1,
+  "japanese": "カ",
+  "reading": "カ",
+  "romaji": "ka",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ki",
+  "type": "kana",
+  "world": 1,
+  "japanese": "キ",
+  "reading": "キ",
+  "romaji": "ki",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ku",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ク",
+  "reading": "ク",
+  "romaji": "ku",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-k",
+   "confusable:ク/ケ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ke",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ケ",
+  "reading": "ケ",
+  "romaji": "ke",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-k",
+   "confusable:ク/ケ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ko",
+  "type": "kana",
+  "world": 1,
+  "japanese": "コ",
+  "reading": "コ",
+  "romaji": "ko",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-sa",
+  "type": "kana",
+  "world": 1,
+  "japanese": "サ",
+  "reading": "サ",
+  "romaji": "sa",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-shi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "シ",
+  "reading": "シ",
+  "romaji": "shi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-s",
+   "confusable:シ/ツ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-su",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ス",
+  "reading": "ス",
+  "romaji": "su",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-se",
+  "type": "kana",
+  "world": 1,
+  "japanese": "セ",
+  "reading": "セ",
+  "romaji": "se",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-so",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ソ",
+  "reading": "ソ",
+  "romaji": "so",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-s",
+   "confusable:ソ/ン"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ta",
+  "type": "kana",
+  "world": 1,
+  "japanese": "タ",
+  "reading": "タ",
+  "romaji": "ta",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-chi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "チ",
+  "reading": "チ",
+  "romaji": "chi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-tsu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ツ",
+  "reading": "ツ",
+  "romaji": "tsu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-t",
+   "confusable:シ/ツ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-te",
+  "type": "kana",
+  "world": 1,
+  "japanese": "テ",
+  "reading": "テ",
+  "romaji": "te",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-to",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ト",
+  "reading": "ト",
+  "romaji": "to",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-na",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ナ",
+  "reading": "ナ",
+  "romaji": "na",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-n",
+   "confusable:ナ/メ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ni",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ニ",
+  "reading": "ニ",
+  "romaji": "ni",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-nu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヌ",
+  "reading": "ヌ",
+  "romaji": "nu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ne",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ネ",
+  "reading": "ネ",
+  "romaji": "ne",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-no",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ノ",
+  "reading": "ノ",
+  "romaji": "no",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-n",
+   "confusable:ノ/メ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ha",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ハ",
+  "reading": "ハ",
+  "romaji": "ha",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-hi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヒ",
+  "reading": "ヒ",
+  "romaji": "hi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-fu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "フ",
+  "reading": "フ",
+  "romaji": "fu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-he",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヘ",
+  "reading": "ヘ",
+  "romaji": "he",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ho",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ホ",
+  "reading": "ホ",
+  "romaji": "ho",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ma",
+  "type": "kana",
+  "world": 1,
+  "japanese": "マ",
+  "reading": "マ",
+  "romaji": "ma",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-mi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ミ",
+  "reading": "ミ",
+  "romaji": "mi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-mu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ム",
+  "reading": "ム",
+  "romaji": "mu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-me",
+  "type": "kana",
+  "world": 1,
+  "japanese": "メ",
+  "reading": "メ",
+  "romaji": "me",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-m",
+   "confusable:ノ/メ",
+   "confusable:ナ/メ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-mo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "モ",
+  "reading": "モ",
+  "romaji": "mo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヤ",
+  "reading": "ヤ",
+  "romaji": "ya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-y"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-yu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ユ",
+  "reading": "ユ",
+  "romaji": "yu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-y"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-yo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヨ",
+  "reading": "ヨ",
+  "romaji": "yo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-y"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ra",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ラ",
+  "reading": "ラ",
+  "romaji": "ra",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ri",
+  "type": "kana",
+  "world": 1,
+  "japanese": "リ",
+  "reading": "リ",
+  "romaji": "ri",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ru",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ル",
+  "reading": "ル",
+  "romaji": "ru",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-re",
+  "type": "kana",
+  "world": 1,
+  "japanese": "レ",
+  "reading": "レ",
+  "romaji": "re",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ro",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ロ",
+  "reading": "ロ",
+  "romaji": "ro",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-wa",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ワ",
+  "reading": "ワ",
+  "romaji": "wa",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-w",
+   "confusable:ウ/ワ"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-wo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヲ",
+  "reading": "ヲ",
+  "romaji": "wo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-w"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-n",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ン",
+  "reading": "ン",
+  "romaji": "n",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "basic",
+   "row-nn",
+   "confusable:ソ/ン"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ga",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ガ",
+  "reading": "ガ",
+  "romaji": "ga",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-gi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ギ",
+  "reading": "ギ",
+  "romaji": "gi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-gu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "グ",
+  "reading": "グ",
+  "romaji": "gu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ge",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ゲ",
+  "reading": "ゲ",
+  "romaji": "ge",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-go",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ゴ",
+  "reading": "ゴ",
+  "romaji": "go",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-za",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ザ",
+  "reading": "ザ",
+  "romaji": "za",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ji",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ジ",
+  "reading": "ジ",
+  "romaji": "ji",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-zu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ズ",
+  "reading": "ズ",
+  "romaji": "zu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ze",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ゼ",
+  "reading": "ゼ",
+  "romaji": "ze",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-zo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ゾ",
+  "reading": "ゾ",
+  "romaji": "zo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-z"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-da",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ダ",
+  "reading": "ダ",
+  "romaji": "da",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ji2",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヂ",
+  "reading": "ヂ",
+  "romaji": "ji (di)",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-zu2",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヅ",
+  "reading": "ヅ",
+  "romaji": "zu (du)",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-de",
+  "type": "kana",
+  "world": 1,
+  "japanese": "デ",
+  "reading": "デ",
+  "romaji": "de",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-do",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ド",
+  "reading": "ド",
+  "romaji": "do",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ba",
+  "type": "kana",
+  "world": 1,
+  "japanese": "バ",
+  "reading": "バ",
+  "romaji": "ba",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-bi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ビ",
+  "reading": "ビ",
+  "romaji": "bi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-bu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ブ",
+  "reading": "ブ",
+  "romaji": "bu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-be",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ベ",
+  "reading": "ベ",
+  "romaji": "be",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-bo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ボ",
+  "reading": "ボ",
+  "romaji": "bo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-pa",
+  "type": "kana",
+  "world": 1,
+  "japanese": "パ",
+  "reading": "パ",
+  "romaji": "pa",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-pi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ピ",
+  "reading": "ピ",
+  "romaji": "pi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-pu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "プ",
+  "reading": "プ",
+  "romaji": "pu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-pe",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ペ",
+  "reading": "ペ",
+  "romaji": "pe",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-po",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ポ",
+  "reading": "ポ",
+  "romaji": "po",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "dakuten",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-kya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "キャ",
+  "reading": "キャ",
+  "romaji": "kya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-kyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "キュ",
+  "reading": "キュ",
+  "romaji": "kyu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-kyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "キョ",
+  "reading": "キョ",
+  "romaji": "kyo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-k"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-sha",
+  "type": "kana",
+  "world": 1,
+  "japanese": "シャ",
+  "reading": "シャ",
+  "romaji": "sha",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-sh"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-shu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "シュ",
+  "reading": "シュ",
+  "romaji": "shu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-sh"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-sho",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ショ",
+  "reading": "ショ",
+  "romaji": "sho",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-sh"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-cha",
+  "type": "kana",
+  "world": 1,
+  "japanese": "チャ",
+  "reading": "チャ",
+  "romaji": "cha",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-ch"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-chu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "チュ",
+  "reading": "チュ",
+  "romaji": "chu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-ch"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-cho",
+  "type": "kana",
+  "world": 1,
+  "japanese": "チョ",
+  "reading": "チョ",
+  "romaji": "cho",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-ch"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-nya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ニャ",
+  "reading": "ニャ",
+  "romaji": "nya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-nyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ニュ",
+  "reading": "ニュ",
+  "romaji": "nyu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-nyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ニョ",
+  "reading": "ニョ",
+  "romaji": "nyo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-n"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-hya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヒャ",
+  "reading": "ヒャ",
+  "romaji": "hya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-hyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヒュ",
+  "reading": "ヒュ",
+  "romaji": "hyu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-hyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ヒョ",
+  "reading": "ヒョ",
+  "romaji": "hyo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-h"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-mya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ミャ",
+  "reading": "ミャ",
+  "romaji": "mya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-myu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ミュ",
+  "reading": "ミュ",
+  "romaji": "myu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-myo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ミョ",
+  "reading": "ミョ",
+  "romaji": "myo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-m"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-rya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "リャ",
+  "reading": "リャ",
+  "romaji": "rya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ryu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "リュ",
+  "reading": "リュ",
+  "romaji": "ryu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ryo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "リョ",
+  "reading": "リョ",
+  "romaji": "ryo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-r"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-gya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ギャ",
+  "reading": "ギャ",
+  "romaji": "gya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-gyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ギュ",
+  "reading": "ギュ",
+  "romaji": "gyu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-gyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ギョ",
+  "reading": "ギョ",
+  "romaji": "gyo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-g"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ja",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ジャ",
+  "reading": "ジャ",
+  "romaji": "ja",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-j"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-ju",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ジュ",
+  "reading": "ジュ",
+  "romaji": "ju",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-j"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-jo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ジョ",
+  "reading": "ジョ",
+  "romaji": "jo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-j"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-bya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ビャ",
+  "reading": "ビャ",
+  "romaji": "bya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-byu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ビュ",
+  "reading": "ビュ",
+  "romaji": "byu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-byo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ビョ",
+  "reading": "ビョ",
+  "romaji": "byo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-b"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-pya",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ピャ",
+  "reading": "ピャ",
+  "romaji": "pya",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-pyu",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ピュ",
+  "reading": "ピュ",
+  "romaji": "pyu",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "k-pyo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ピョ",
+  "reading": "ピョ",
+  "romaji": "pyo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "yoon",
+   "row-p"
+  ],
+  "jlpt_level": 5
+ }
+]
