@@ -25,28 +25,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>21/21</span>
+                <span class='fraction'>35/35</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">90% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>9/10</span>
+                <span class='fraction'>17/17</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>7/7</span>
+                <span class='fraction'>9/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>14/14</span>
+                <span class='fraction'>22/22</span>
             </div>
         
             
@@ -91,33 +91,61 @@
 <a name='L26'></a><a href='#L26'>26</a>
 <a name='L27'></a><a href='#L27'>27</a>
 <a name='L28'></a><a href='#L28'>28</a>
-<a name='L29'></a><a href='#L29'>29</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">38x</span>
+<span class="cline-any cline-yes">8x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">46x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">122x</span>
-<span class="cline-any cline-yes">21x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">126x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">64x</span>
+<span class="cline-any cline-yes">22x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { Difficulty } from './planner'
 import { shuffle } from './match'
@@ -126,16 +154,30 @@ export interface Round { game: 'flashcard' | 'match' | 'speed'; itemIds: string[
 &nbsp;
 const chunk = &lt;T,&gt;(xs: T[], n: number) =&gt; Array.from({ length: Math.ceil(xs.length / n) }, (_, i) =&gt; xs.slice(i * n, i * n + n))
 &nbsp;
-export function buildRounds(q: { reviews: string[]; mistakes: string[]; newItems: string[] }, difficulty: Difficulty): Round[] {
+// First item of each spelling, and the rest: a match board must not show two tiles that look the same (word 前 / kanji 前).
+function distinct(ids: string[], spellingOf: (id: string) =&gt; string): [string[], string[]] {
+  const seen = new Set&lt;string&gt;(), keep: string[] = [], rest: string[] = []
+  for (const id of ids) (seen.has(spellingOf(id)) ? rest : keep).push(id), seen.add(spellingOf(id))
+  return [keep, rest]
+}
+&nbsp;
+export function buildRounds(
+  q: { reviews: string[]; mistakes: string[]; newItems: string[] }, difficulty: Difficulty, spellingOf: (id: string) =&gt; string = id =&gt; id,
+): Round[] {
   const rounds: Round[] = []
   const review = [...q.reviews, ...q.mistakes]
   if (difficulty === 'easy') chunk(review, 10).forEach(itemIds =&gt; rounds.push({ game: 'flashcard', itemIds }))
   else
-    chunk(review, 6).forEach((itemIds, i) =&gt;
-      rounds.push({ game: itemIds.length &lt; 3 ? 'flashcard' : i % 2 ? 'speed' : 'match', itemIds }))
+    chunk(review, 6).forEach((itemIds, i) =&gt; {
+      const game = i % 2 ? 'speed' : 'match'
+      const [keep, rest] = game === 'match' ? distinct(itemIds, spellingOf) : [itemIds, []]
+      if (keep.length &gt;= 3) rounds.push({ game, itemIds: keep }); else rest.unshift(...keep)
+      if (rest.length) rounds.push({ game: 'flashcard', itemIds: rest })
+    })
   for (const itemIds of chunk(q.newItems, 5)) {
     rounds.push({ game: 'flashcard', itemIds, learn: true })
-    <span class="missing-if-branch" title="else path not taken" >E</span>if (itemIds.length &gt;= 3) rounds.push({ game: 'match', itemIds })
+    const [keep] = distinct(itemIds, spellingOf)
+    if (keep.length &gt;= 3) rounds.push({ game: 'match', itemIds: keep })
   }
   return rounds
 }
@@ -154,7 +196,7 @@ export function makeChoices(answer: string, pool: string[], rand: () =&gt; numbe
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T09:13:37.864Z
+                at 2026-12-15T09:38:15.684Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

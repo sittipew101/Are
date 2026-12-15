@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">90.9% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/2</span>
+                <span class='fraction'>10/11</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">83.33% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/10</span>
+                <span class='fraction'>15/18</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/1</span>
+                <span class='fraction'>3/3</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/2</span>
+                <span class='fraction'>7/7</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -81,18 +81,30 @@
 <a name='L16'></a><a href='#L16'>16</a>
 <a name='L17'></a><a href='#L17'>17</a>
 <a name='L18'></a><a href='#L18'>18</a>
-<a name='L19'></a><a href='#L19'>19</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -100,19 +112,25 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useSettings } from './settings'
+import type { Ruby } from '../domain/types'
 &nbsp;
-interface Props { ja: string; reading?: string; romaji?: string; className?: string; forceRomaji?: boolean }
+interface Props {
+  ja: string; reading?: string; ruby?: Ruby; romaji?: string
+  className?: string; forceRomaji?: boolean; forceFurigana?: boolean
+}
 &nbsp;
-// Japanese text honoring the furigana/romaji toggles. Furigana shows only when the reading differs (kanji).
-export function <span class="fstat-no" title="function not covered" >JpText(</span>{ ja, reading, romaji, className = <span class="branch-0 cbranch-no" title="branch not covered" >'',</span> forceRomaji }: Props) {
-  const { furigana, romaji: showRomaji } = <span class="cstat-no" title="statement not covered" >useSettings()</span>
-<span class="cstat-no" title="statement not covered" >  return (</span>
+// Japanese text honoring the furigana/romaji toggles. Per-kanji furigana when ruby segments exist
+// (built at build time); otherwise one reading over the whole word when it differs (kanji).
+export function JpText({ ja, reading, ruby, romaji, className = '', forceRomaji, forceFurigana }: Props) {
+  const { furigana, romaji: showRomaji } = useSettings()
+  const withReading = furigana || forceFurigana
+  const rt = (r: string) =&gt; &lt;rt className="text-[0.4em]"&gt;{r}&lt;/rt&gt;
+  let body: React.ReactNode = &lt;span&gt;{ja}&lt;/span&gt;
+  if (withReading &amp;&amp; ruby) body = &lt;span&gt;{ruby.map(([t, r], n) =&gt; (r ? &lt;ruby key={n}&gt;{t}{rt(r)}&lt;/ruby&gt; : &lt;span key={n}&gt;{t}&lt;/span&gt;))}&lt;/span&gt;
+  else <span class="missing-if-branch" title="if path not taken" >I</span>if (withReading &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >reading </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >reading !== ja)</span> <span class="cstat-no" title="statement not covered" >body = &lt;ruby&gt;{ja}{rt(reading)}&lt;/ruby&gt;</span>
+  return (
     &lt;span lang="ja" className={`inline-flex flex-col items-center font-jp leading-tight ${className}`}&gt;
-      {furigana &amp;&amp; reading &amp;&amp; reading !== ja ? (
-        &lt;ruby&gt;{ja}&lt;rt className="text-[0.4em]"&gt;{reading}&lt;/rt&gt;&lt;/ruby&gt;
-      ) : (
-        &lt;span&gt;{ja}&lt;/span&gt;
-      )}
+      {body}
       {(showRomaji || forceRomaji) &amp;&amp; romaji &amp;&amp; &lt;span lang="en" className="text-[0.35em] font-sans text-slate-500"&gt;{romaji}&lt;/span&gt;}
     &lt;/span&gt;
   )
@@ -124,7 +142,7 @@ export function <span class="fstat-no" title="function not covered" >JpText(</sp
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T09:13:37.864Z
+                at 2026-12-15T09:38:15.684Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

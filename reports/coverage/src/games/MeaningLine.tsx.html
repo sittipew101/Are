@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">35% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/20</span>
+                <span class='fraction'>7/20</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">61.11% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/18</span>
+                <span class='fraction'>11/18</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">33.33% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/6</span>
+                <span class='fraction'>2/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">60% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/10</span>
+                <span class='fraction'>6/10</span>
             </div>
         
             
@@ -108,12 +108,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -142,23 +142,23 @@ import { saveFailed } from '../ui/toast'
 import type { ContentItem } from '../domain/types'
 &nbsp;
 // (A4) Thai meaning with "unverified" badge and an inline fix form; user fixes override the draft.
-export function <span class="fstat-no" title="function not covered" >MeaningLine(</span>{ item }: { item: ContentItem }) {
-  const fix = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >useLiveQuery(() =&gt; <span class="cstat-no" title="statement not covered" >d</span>b.meaningFixes.get(item.id),</span> [item.id])</span>
-  const [editing, setEditing] = <span class="cstat-no" title="statement not covered" >useState(false)</span>
-  const [text, setText] = <span class="cstat-no" title="statement not covered" >useState('')</span>
-  const meaning = <span class="cstat-no" title="statement not covered" >fix?.meaning_th ?? item.meaning_th</span>
-<span class="cstat-no" title="statement not covered" >  if (!meaning &amp;&amp; !item.meaning_en) <span class="cstat-no" title="statement not covered" >return null</span></span>
-<span class="cstat-no" title="statement not covered" >  return (</span>
+export function MeaningLine({ item }: { item: ContentItem }) {
+  const fix = useLiveQuery(() =&gt; db.meaningFixes.get(item.id), [item.id])
+  const [editing, setEditing] = useState(false)
+  const [text, setText] = useState('')
+  const meaning = fix?.meaning_th ?? item.meaning_th
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (!meaning &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!item.meaning_en)</span> <span class="cstat-no" title="statement not covered" >return null</span>
+  return (
     &lt;div className="mt-3 text-center text-sm"&gt;
-      &lt;div className="text-lg"&gt;{meaning || item.meaning_en}&lt;/div&gt;
-      {!fix &amp;&amp; item.th_unverified &amp;&amp; &lt;div className="text-xs text-amber-600"&gt;{th.game.unverified}&lt;/div&gt;}
+      &lt;div className="text-lg"&gt;{meaning || <span class="branch-1 cbranch-no" title="branch not covered" >item.meaning_en}&lt;/div&gt;</span>
+      {!fix &amp;&amp; item.th_unverified &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >&lt;div className="text-xs text-amber-600"&gt;{th.game.unverified}&lt;/div&gt;}</span>
       {meaning &amp;&amp; !editing &amp;&amp; (
         &lt;button className="mt-1 text-xs text-slate-500 underline" <span class="fstat-no" title="function not covered" >onClick={e</span> =&gt; { <span class="cstat-no" title="statement not covered" >e.stopPropagation(); <span class="cstat-no" title="statement not covered" >s</span>etText(meaning); <span class="cstat-no" title="statement not covered" >s</span>etEditing(true) }</span>}&gt;
           {th.game.reportWrong}
         &lt;/button&gt;
       )}
       {editing &amp;&amp; (
-        &lt;form className="mt-2 flex gap-2" <span class="fstat-no" title="function not covered" >onClick={e</span> =&gt; <span class="cstat-no" title="statement not covered" >e.stopPropagation()}</span>
+<span class="branch-1 cbranch-no" title="branch not covered" >        &lt;form className="mt-2 flex gap-2" <span class="fstat-no" title="function not covered" >onClick={e</span> =&gt; <span class="cstat-no" title="statement not covered" >e.stopPropagation()}</span></span>
           onSubmit={<span class="fstat-no" title="function not covered" >async e</span> =&gt; { <span class="cstat-no" title="statement not covered" >e.preventDefault(); <span class="cstat-no" title="statement not covered" >i</span>f (text.trim()) { <span class="cstat-no" title="statement not covered" >try { <span class="cstat-no" title="statement not covered" >await saveMeaningFix(item.id, text.trim()) }</span> catch (err) { <span class="cstat-no" title="statement not covered" >saveFailed(err); <span class="cstat-no" title="statement not covered" >r</span>eturn }</span> }</span> <span class="cstat-no" title="statement not covered" >s</span>etEditing(false) }</span>}&gt;
           &lt;input autoFocus value={text} <span class="fstat-no" title="function not covered" >onChange={e</span> =&gt; <span class="cstat-no" title="statement not covered" >setText(e.target.value)} p</span>laceholder={th.game.fixPlaceholder}
             className="flex-1 rounded-lg border border-slate-300 px-2 py-1" /&gt;
@@ -175,7 +175,7 @@ export function <span class="fstat-no" title="function not covered" >MeaningLine
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T09:13:37.864Z
+                at 2026-12-15T09:38:15.684Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

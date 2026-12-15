@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">80% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/30</span>
+                <span class='fraction'>24/30</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">79.16% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/18</span>
+                <span class='fraction'>19/24</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">90.9% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/11</span>
+                <span class='fraction'>10/11</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/18</span>
+                <span class='fraction'>18/18</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -116,34 +116,34 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">48x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">30x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -162,39 +162,39 @@ import { newBoard, pick } from '../domain/match'
 import { th } from '../i18n/th'
 import type { GameProps } from './types'
 &nbsp;
-export function <span class="fstat-no" title="function not covered" >MatchPairs(</span>{ items, onAnswer, onDone }: GameProps) {
-  const [board, setBoard] = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >useState(() =&gt; <span class="cstat-no" title="statement not covered" >n</span>ewBoard(items.<span class="fstat-no" title="function not covered" >map(i</span> =&gt; (<span class="cstat-no" title="statement not covered" >{ itemId: i.id, prompt: i.japanese, answer: i.romaji })</span>)))</span></span>
-  const [shake, setShake] = <span class="cstat-no" title="statement not covered" >useState&lt;string | null&gt;(null)</span>
-  const cols = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >useMemo(() =&gt; (<span class="cstat-no" title="statement not covered" >[</span>'q', 'a'] as const).<span class="fstat-no" title="function not covered" >map(s</span>ide =&gt; <span class="cstat-no" title="statement not covered" >board.tiles.<span class="fstat-no" title="function not covered" >filter(t</span> =&gt; <span class="cstat-no" title="statement not covered" >t.side === side)</span>)</span>,</span> [board])</span>
+export function MatchPairs({ items, view, onAnswer, onDone }: GameProps) {
+  const [board, setBoard] = useState(() =&gt; newBoard(items.map(i =&gt; ({ itemId: i.id, prompt: view.prompt(i), answer: view.answer(i) }))))
+  const [shake, setShake] = useState&lt;string | null&gt;(null)
+  const cols = useMemo(() =&gt; (['q', 'a'] as const).map(side =&gt; board.tiles.filter(t =&gt; t.side === side)), [board])
 &nbsp;
-  const [busy, setBusy] = <span class="cstat-no" title="statement not covered" >useState(false)</span>
-  const tap = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (id: string) =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    if (busy) <span class="cstat-no" title="statement not covered" >return</span></span>
-    const r = <span class="cstat-no" title="statement not covered" >pick(board, id)</span>
-<span class="cstat-no" title="statement not covered" >    if (r.wrong) { <span class="cstat-no" title="statement not covered" >setShake(id); <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >s</span>etTimeout(()</span> =&gt; <span class="cstat-no" title="statement not covered" >setShake(null),</span> 500) }</span></span>
-<span class="cstat-no" title="statement not covered" >    if (r.event) {</span>
+  const [busy, setBusy] = useState(false)
+  const tap = async (id: string) =&gt; {
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (busy) <span class="cstat-no" title="statement not covered" >return</span>
+    const r = pick(board, id)
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (r.wrong) { <span class="cstat-no" title="statement not covered" >setShake(id); <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >s</span>etTimeout(()</span> =&gt; <span class="cstat-no" title="statement not covered" >setShake(null),</span> 500) }</span>
+    if (r.event) {
       // Match pairs grade at most Good (A3): ms 0 → implicit Good. Keep the old board if the save failed.
-<span class="cstat-no" title="statement not covered" >      setBusy(true)</span>
-      const ok = <span class="cstat-no" title="statement not covered" >await onAnswer({ itemId: r.event.itemId, game: 'match', correct: r.event.correct, ms: 0 })</span>
-<span class="cstat-no" title="statement not covered" >      setBusy(false)</span>
-<span class="cstat-no" title="statement not covered" >      if (!ok) <span class="cstat-no" title="statement not covered" >return</span></span>
+      setBusy(true)
+      const ok = await onAnswer({ itemId: r.event.itemId, game: 'match', correct: r.event.correct, ms: 0 })
+      setBusy(false)
+      <span class="missing-if-branch" title="if path not taken" >I</span>if (!ok) <span class="cstat-no" title="statement not covered" >return</span>
     }
-<span class="cstat-no" title="statement not covered" >    setBoard(r.board)</span>
-<span class="cstat-no" title="statement not covered" >    if (r.board.done) <span class="cstat-no" title="statement not covered" >setTimeout(onDone, 400)</span></span>
+    setBoard(r.board)
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (r.board.done) <span class="cstat-no" title="statement not covered" >setTimeout(onDone, 400)</span>
   }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  return (</span>
+  return (
     &lt;div className="flex flex-1 flex-col gap-4"&gt;
       &lt;h2 className="text-center font-semibold text-slate-600"&gt;{th.game.matchTitle}&lt;/h2&gt;
       &lt;div className="grid grid-cols-2 gap-3"&gt;
-        {cols.<span class="fstat-no" title="function not covered" >map((t</span>iles, c) =&gt; (
-<span class="cstat-no" title="statement not covered" >          &lt;div key={c} className="flex flex-col gap-3"&gt;</span>
-            {tiles.<span class="fstat-no" title="function not covered" >map(t</span> =&gt; (
-<span class="cstat-no" title="statement not covered" >              &lt;button key={t.id} disabled={t.matched} <span class="fstat-no" title="function not covered" >onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" >tap(t.id)}</span></span>
-                className={`h-16 rounded-2xl border-2 text-2xl font-semibold transition active:scale-95
-                  ${t.side === 'q' ? 'font-jp text-3xl' : ''}
+        {cols.map((tiles, c) =&gt; (
+          &lt;div key={c} className="flex flex-col gap-3"&gt;
+            {tiles.map(t =&gt; (
+              &lt;button key={t.id} lang={t.side === 'q' ? 'ja' : undefined} disabled={t.matched} onClick={() =&gt; tap(t.id)}
+                className={`min-h-16 rounded-2xl border-2 px-2 font-semibold leading-snug transition active:scale-95
+                  ${t.side === 'q' ? `font-jp ${t.text.length &lt;= 2 ? 'text-3xl' : 'text-xl'}` : t.text.length &lt;= 4 ? 'text-2xl' : 'text-base'}
                   ${t.matched ? 'border-transparent bg-emerald-100 text-emerald-400' : board.selected === t.id ? 'border-shu-500 bg-shu-50' : 'border-slate-200 bg-white'}
-                  ${shake === t.id ? 'shake border-rose-400' : ''}`}&gt;
+                  ${shake === t.id ? <span class="branch-0 cbranch-no" title="branch not covered" >'shake border-rose-400' </span>: ''}`}&gt;
                 {t.text}
               &lt;/button&gt;
             ))}
@@ -211,7 +211,7 @@ export function <span class="fstat-no" title="function not covered" >MatchPairs(
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T09:13:37.864Z
+                at 2026-12-15T09:38:15.684Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
