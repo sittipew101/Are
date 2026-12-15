@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 const DIR = '.cache/content'
-const N5_CSV = 'https://raw.githubusercontent.com/stephenmk/yomitan-jlpt-vocab/main/original_data/n5.csv'
+const LISTS = ['n5', 'n4'].map(l => [l, `https://raw.githubusercontent.com/stephenmk/yomitan-jlpt-vocab/main/original_data/${l}.csv`])
 const RELEASE = 'https://api.github.com/repos/scriptin/jmdict-simplified/releases/latest'
 
 mkdirSync(DIR, { recursive: true })
@@ -12,7 +12,7 @@ const get = async (url: string) => {
   if (!res.ok) throw new Error(`${res.status} ${url}`)
   return res
 }
-writeFileSync(`${DIR}/n5.csv`, await (await get(N5_CSV)).text())
+for (const [l, url] of LISTS) writeFileSync(`${DIR}/${l}.csv`, await (await get(url)).text())
 const release = (await (await get(RELEASE)).json()) as { tag_name: string; assets: { name: string; browser_download_url: string }[] }
 for (const prefix of ['jmdict-examples-eng-', 'kanjidic2-en-']) {
   const asset = release.assets.find(a => a.name.startsWith(prefix) && a.name.endsWith('.json.tgz'))

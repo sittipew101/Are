@@ -69,3 +69,33 @@ describe('SpeedRound with words', () => {
     await waitFor(() => expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'v-1', game: 'speed', correct: false })))
   })
 })
+
+describe('SpeedRound as the check round', () => {
+  it('has no timer when untimed', () => {
+    render(<SpeedRound items={[cat]} view={view()} timed={false} onAnswer={ok()} onDone={() => {}} />)
+    expect(screen.queryByText(/⏱/)).toBeNull()
+  })
+})
+
+describe('feedback on errors', () => {
+  const ka = { ...cat, id: 'h-ka', type: 'kana' as const, world: 1, japanese: 'か', reading: 'か', romaji: 'ka', meaning_th: undefined, examples: undefined, ruby: undefined }
+  const kanaView = view({ answer: i => i.romaji, pool: () => ['ka', 'sa', 'ta', 'na'] })
+  it('speed round: a wrong pick shows the right answer and the mnemonic, and waits for "ถัดไป"', async () => {
+    const onDone = vi.fn()
+    render(<SpeedRound items={[ka]} view={kanaView} onAnswer={ok()} onDone={onDone} />)
+    fireEvent.click(screen.getByRole('button', { name: 'sa' }))
+    const panel = await screen.findByRole('status')
+    expect(panel.textContent).toContain('ka')
+    expect(await screen.findByText(/อีกา/)).toBeTruthy()
+    await new Promise(r => setTimeout(r, 1300))
+    expect(onDone).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'ถัดไป' }))
+    expect(onDone).toHaveBeenCalled()
+  })
+  it('match pairs: a wrong pair highlights the tile it should have been matched with', async () => {
+    render(<MatchPairs items={[cat, dog, bird]} view={view()} onAnswer={ok()} onDone={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: '猫' }))
+    fireEvent.click(screen.getByRole('button', { name: 'หมา' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'แมว' }).dataset.hint).toBe('true'))
+  })
+})

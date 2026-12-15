@@ -35,3 +35,41 @@ describe('answer handler (fix 2: failed write must not advance)', () => {
     expect(h.stats.combo).toBe(0)
   })
 })
+
+describe('answer handler: first grade from the first retrieval, criterion of 2 (PEDAGOGY §2)', () => {
+  const run = async (newIds: string[], answers: Parameters<ReturnType<typeof createAnswerHandler>['handle']>[0][]) => {
+    const saved: AnswerInput[] = []
+    const h = createAnswerHandler(async a => { saved.push(a) }, new Set(newIds))
+    for (const a of answers) await h.handle(a)
+    return saved.map(s => s.rating)
+  }
+  it('a learn exposure is never graded and does not use up the first grade', async () => {
+    expect(await run(['n'], [
+      { itemId: 'n', game: 'learn', correct: true, ms: 0, explicitRating: Rating.Good },
+      { itemId: 'n', game: 'match', correct: true, ms: 0 },
+    ])).toEqual([null, Rating.Good])
+  })
+  it('a new item is graded twice (match, then the check round), never a third time', async () => {
+    expect(await run(['n'], [
+      { itemId: 'n', game: 'match', correct: true, ms: 0 },
+      { itemId: 'n', game: 'speed', correct: false, ms: 900 },
+      { itemId: 'n', game: 'speed', correct: true, ms: 900 },
+    ])).toEqual([Rating.Good, Rating.Again, null])
+  })
+  it('a review item is still graded once', async () => {
+    expect(await run(['n'], [
+      { itemId: 'r', game: 'match', correct: true, ms: 0 },
+      { itemId: 'r', game: 'speed', correct: true, ms: 900 },
+    ])).toEqual([Rating.Good, null])
+  })
+})
+
+describe('answer handler: typing takes longer', () => {
+  it('a correct typed answer within 8 s is Good, not Hard', async () => {
+    const saved: AnswerInput[] = []
+    const h = createAnswerHandler(async a => { saved.push(a) })
+    await h.handle({ itemId: 'a', game: 'type', correct: true, ms: 6000 })
+    await h.handle({ itemId: 'b', game: 'type', correct: true, ms: 9000 })
+    expect(saved.map(s => s.rating)).toEqual([Rating.Good, Rating.Hard])
+  })
+})

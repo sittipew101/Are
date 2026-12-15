@@ -4,6 +4,8 @@ import kana from '../../content/kana.json'
 import vocab from '../../content/vocab.json'
 import drafts from '../../content/th-drafts.json'
 import type { ContentItem } from '../domain/types'
+import { mnemonicOf } from '../domain/mnemonic'
+import { kanaItems, kanaMnemonics } from '.'
 
 const items = kana as ContentItem[]
 const world2 = vocab as ContentItem[]
@@ -118,5 +120,21 @@ describe('furigana: a known word in any example reads as itself', () => {
         if (r !== null && r !== toHiragana(w.reading)) wrong.push(`${w.japanese}=${r} in ${e.ja}`)
       }
     expect(wrong).toEqual([])
+  })
+})
+
+describe('kana mnemonics', () => {
+  it('every kana has a Thai mnemonic (hand-written or composed)', () => {
+    const missing = kanaItems.filter(k => !mnemonicOf(k, kanaMnemonics)).map(k => k.japanese)
+    expect(missing).toEqual([])
+  })
+})
+
+describe('content index', () => {
+  it('loads every vocab*.json, easiest level first, and knows which levels exist', async () => {
+    const { allItems, levels } = await import('.')
+    expect(allItems.length).toBe(219 + 768)
+    expect(levels).toEqual([5])
+    expect(allItems.findIndex(i => i.type === 'vocab')).toBe(219)
   })
 })

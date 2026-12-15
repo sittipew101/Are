@@ -18,7 +18,7 @@ export interface ContentItem {
   meaning_th?: string
   th_unverified?: boolean
   tags: string[]
-  jlpt_level: 5
+  jlpt_level: number // 5 = N5, 4 = N4 …: a new level is new content data
   examples?: Example[]
   ruby?: Ruby // per-kanji furigana for japanese
   alt_readings?: string[] // other accepted readings (type-the-reading)
@@ -37,7 +37,7 @@ export interface Mistake {
 }
 
 // learn = first exposure ('got it'); placement = onboarding test. Neither counts as a scored answer.
-export type Game = 'learn' | 'flashcard' | 'match' | 'speed' | 'placement'
+export type Game = 'learn' | 'flashcard' | 'match' | 'speed' | 'type' | 'listen' | 'placement'
 
 export interface AnswerLog {
   id?: number

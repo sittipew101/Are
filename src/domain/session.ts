@@ -1,7 +1,8 @@
 import type { Difficulty } from './planner'
 import { shuffle } from './match'
 
-export interface Round { game: 'flashcard' | 'match' | 'speed'; itemIds: string[]; learn?: boolean }
+// check = untimed second retrieval of the session's new items (criterion of 2 correct, PEDAGOGY §2).
+export interface Round { game: 'flashcard' | 'match' | 'speed' | 'type' | 'listen'; itemIds: string[]; learn?: boolean; check?: boolean }
 
 const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
 
@@ -13,23 +14,33 @@ function distinct(ids: string[], spellingOf: (id: string) => string): [string[],
 }
 
 export function buildRounds(
-  q: { reviews: string[]; mistakes: string[]; newItems: string[] }, difficulty: Difficulty, spellingOf: (id: string) => string = id => id,
+  q: { reviews: string[]; mistakes: string[]; newItems: string[]; typeable?: string[] }, difficulty: Difficulty, spellingOf: (id: string) => string = id => id,
+  canListen = false, // a ja-JP voice exists: every fourth review chunk is a listening round
 ): Round[] {
-  const rounds: Round[] = []
-  const review = [...q.reviews, ...q.mistakes]
-  if (difficulty === 'easy') chunk(review, 10).forEach(itemIds => rounds.push({ game: 'flashcard', itemIds }))
+  const reviewRounds: Round[] = []
+  // Every third typeable review is typed (production, PEDAGOGY §5); typing is slow, so not all of them.
+  const typeable = new Set(difficulty === 'easy' ? [] : q.typeable)
+  const typed = q.reviews.filter(id => typeable.has(id)).filter((_, k) => k % 3 === 0)
+  const review = [...q.reviews.filter(id => !typed.includes(id)), ...q.mistakes]
+  if (difficulty === 'easy') chunk(review, 10).forEach(itemIds => reviewRounds.push({ game: 'flashcard', itemIds }))
   else
     chunk(review, 6).forEach((itemIds, i) => {
-      const game = i % 2 ? 'speed' : 'match'
+      const game = i % 4 === 3 && canListen ? 'listen' : i % 2 ? 'speed' : 'match'
       const [keep, rest] = game === 'match' ? distinct(itemIds, spellingOf) : [itemIds, []]
-      if (keep.length >= 3) rounds.push({ game, itemIds: keep }); else rest.unshift(...keep)
-      if (rest.length) rounds.push({ game: 'flashcard', itemIds: rest })
+      if (keep.length >= 3) reviewRounds.push({ game, itemIds: keep }); else rest.unshift(...keep)
+      if (rest.length) reviewRounds.push({ game: 'flashcard', itemIds: rest })
     })
+  chunk(typed, 5).forEach(itemIds => reviewRounds.push({ game: 'type', itemIds }))
+  const newRounds: Round[] = []
   for (const itemIds of chunk(q.newItems, 5)) {
-    rounds.push({ game: 'flashcard', itemIds, learn: true })
+    newRounds.push({ game: 'flashcard', itemIds, learn: true })
     const [keep] = distinct(itemIds, spellingOf)
-    if (keep.length >= 3) rounds.push({ game: 'match', itemIds: keep })
+    if (keep.length >= 3) newRounds.push({ game: 'match', itemIds: keep })
   }
+  // New items sit between the two halves of the reviews, so other items separate their match from the check round.
+  const half = Math.floor(reviewRounds.length / 2)
+  const rounds = [...reviewRounds.slice(0, half), ...newRounds, ...reviewRounds.slice(half)]
+  if (q.newItems.length) rounds.push({ game: 'speed', itemIds: q.newItems, check: true })
   return rounds
 }
 

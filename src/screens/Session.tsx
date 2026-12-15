@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { allItems, homographs, itemById } from '../content'
 import { db } from '../data/db'
-import { answerOf, isHomograph, poolFor, promptOf } from '../domain/prompt'
+import { answerOf, isHomograph, listenAnswer, listenPool, poolFor, promptOf } from '../domain/prompt'
 import { buildRounds } from '../domain/session'
 import { createAnswerHandler } from './answerHandler'
 import { saveFailed, showToast } from '../ui/toast'
@@ -11,19 +11,27 @@ import { dayKey } from '../domain/dates'
 import { Flashcard } from '../games/Flashcard'
 import { MatchPairs } from '../games/MatchPairs'
 import { SpeedRound } from '../games/SpeedRound'
+import { TypeReading } from '../games/TypeReading'
+import { ListenChoose } from '../games/ListenChoose'
+import { hasJapaneseVoice } from '../audio/speak'
 import type { Answer, ItemView } from '../games/types'
+import type { ContentItem } from '../domain/types'
 import { th } from '../i18n/th'
 
 interface Props { quest: Quest; onExit: () => void }
 
 
 export function Session({ quest, onExit }: Props) {
-  const rounds = useMemo(() => buildRounds(quest, quest.difficulty, id => itemById.get(id)?.japanese ?? id), [quest])
+  // Decided once before the first round, so the rounds never change mid-session.
+  const [canListen, setCanListen] = useState<boolean>()
+  useEffect(() => { void hasJapaneseVoice().then(setCanListen) }, [])
+  const rounds = useMemo(() => buildRounds(quest, quest.difficulty, id => itemById.get(id)?.japanese ?? id, !!canListen), [quest, canListen])
   const [round, setRound] = useState(0)
   const [combo, setCombo] = useState(0)
   const questDay = useRef(dayKey()) // the session's day, even if it crosses midnight
+  const startedAt = useRef(Date.now())
   const handler = useRef<ReturnType<typeof createAnswerHandler>>(null)
-  handler.current ??= createAnswerHandler(a => recordAnswer(a, new Date(), questDay.current))
+  handler.current ??= createAnswerHandler(a => recordAnswer(a, new Date(), questDay.current), new Set(quest.newItems))
   const stats = handler.current.stats
   const finished = useRef(false)
   // Your meaning fixes are the answers in match/speed games; load them before the first round.
@@ -41,12 +49,16 @@ export function Session({ quest, onExit }: Props) {
       showReading: i => isHomograph(i, homographs),
     }
   }, [fixRows])
+  const listen = useMemo(() => {
+    const fixes = new Map((fixRows ?? []).map(f => [f.itemId, f.meaning_th]))
+    return { answer: (i: ContentItem) => listenAnswer(i, fixes), pool: (i: ContentItem) => listenPool(allItems, i, fixes) }
+  }, [fixRows])
 
   // Quest completion is decided from saved answers (repo), not from reaching the end of the rounds.
   const finish = useCallback(() => {
     if (finished.current) return
     finished.current = true
-    if (stats.answers > 0) finishSession(questDay.current).catch(saveFailed)
+    if (stats.answers > 0) finishSession(questDay.current, (Date.now() - startedAt.current) / 60000).catch(saveFailed)
   }, [stats])
 
   const onAnswer = useCallback(async (a: Answer) => {
@@ -55,6 +67,9 @@ export function Session({ quest, onExit }: Props) {
     else setCombo(handler.current!.stats.combo)
     return ok
   }, [])
+
+  // Closing or swiping the app away still counts the session's minutes.
+  useEffect(() => { window.addEventListener('pagehide', finish); return () => window.removeEventListener('pagehide', finish) }, [finish])
 
   // Idempotent per round: a game may call onDone twice (e.g. timer + last answer).
   const next = useCallback((from: number) => setRound(r => (r === from ? r + 1 : r)), [])
@@ -78,7 +93,7 @@ export function Session({ quest, onExit }: Props) {
     )
   }
 
-  if (!view) return null
+  if (!view || canListen === undefined) return null
   const items = current.itemIds.map(id => itemById.get(id)!).filter(Boolean)
   const key = `${round}-${current.game}`
   return (
@@ -94,7 +109,9 @@ export function Session({ quest, onExit }: Props) {
       </div>
       {current.game === 'flashcard' && <Flashcard key={key} items={items} view={view} learn={current.learn} onAnswer={onAnswer} onDone={onDone} />}
       {current.game === 'match' && <MatchPairs key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
-      {current.game === 'speed' && <SpeedRound key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'listen' && <ListenChoose key={key} items={items} view={view} listenAnswer={listen.answer} listenPool={listen.pool} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'type' && <TypeReading key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'speed' && <SpeedRound key={key} items={items} view={view} timed={!current.check} onAnswer={onAnswer} onDone={onDone} />}
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { toHiragana } from 'wanakana'
 import type { ContentItem } from './types'
 
 // Your own meaning fixes (A4), by item id.
@@ -23,3 +24,14 @@ export const promptOf = (i: ContentItem, h: Set<string>) => (isHomograph(i, h) ?
 // Distractors come from the same item type (kana romaji, word meanings, kanji meanings).
 export const poolFor = (items: ContentItem[], i: ContentItem, fixes: Fixes = NONE) =>
   items.filter(x => x.type === i.type).map(x => answerOf(x, fixes))
+
+// Listen-and-choose: hear the item, pick the kana (kana items) or the meaning (words, kanji).
+export const listenAnswer = (i: ContentItem, fixes: Fixes = NONE) => (i.type === 'kana' ? i.japanese : answerOf(i, fixes))
+
+// How it sounds: ぢ/じ, づ/ず and を/お are pronounced alike.
+const sound = (i: ContentItem) => toHiragana(i.reading).replace(/ぢ/g, 'じ').replace(/づ/g, 'ず').replace(/を/g, 'お')
+const script = (i: ContentItem) => i.tags.find(t => t === 'hiragana' || t === 'katakana')
+
+// Distractors that can't sound the same as the item (no homophones), same type and, for kana, same script.
+export const listenPool = (items: ContentItem[], i: ContentItem, fixes: Fixes = NONE) =>
+  items.filter(x => x.type === i.type && script(x) === script(i) && sound(x) !== sound(i)).map(x => listenAnswer(x, fixes))

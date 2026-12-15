@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { planDay, pickMinutes, requiredMinutesPerDay, type PlanInput } from './planner'
+import { planDay, planSession, pickMinutes, requiredMinutesPerDay, type PlanInput } from './planner'
 import { unlockedWorlds } from './unlock'
 import { newCard } from './srs'
 import type { ContentItem, UserCard } from './types'
@@ -96,9 +96,10 @@ describe('feasibility', () => {
     expect(f.requiredPerDay).toBeGreaterThan(15)
     expect(f.suggestedDate! > '2027-02-15').toBe(true)
   })
-  it('treats a past target date as 1 day left and stays infeasible', () => {
+  it('a past ready date is maintenance (user decision 2026-12-15), not an infeasible warning', () => {
     const q = planDay(base({ targetDate: '2026-12-01' }))
-    expect(q.feasibility.ok).toBe(false)
+    expect(q.feasibility.ok).toBe(true)
+    expect(q.newItems).toEqual([])
     expect(q.estMinutes).toBeLessThanOrEqual(30)
   })
 })
@@ -107,6 +108,9 @@ describe('unlockedWorlds (A1)', () => {
   const items = [...kana(10, 1), ...kana(10, 2)]
   const intro = (n: number) => Object.fromEntries(items.slice(0, n).map(i => [i.id, card(i.id, now)]))
   const logs = (n: number, acc: number) => Array.from({ length: n }, (_, i) => ({ world: 1, correct: i < acc * n }))
+  it('a level with no kana world (N4) opens its first world with content', () => {
+    expect(unlockedWorlds(kana(5, 2), {}, [], 0.8)).toEqual([1, 2])
+  })
   it('world 1 is always unlocked', () => {
     expect(unlockedWorlds(items, {}, [], 0.8)).toEqual([1])
   })
@@ -141,5 +145,64 @@ describe('onboarding defaults (fix 1)', () => {
   })
   it('returns null when even the largest option is not enough', () => {
     expect(pickMinutes(999, OPTIONS)).toBeNull()
+  })
+})
+
+describe('planDay: which reviews can be typed', () => {
+  it('lists due reviews that are kanji/words in Review state (type-the-reading)', () => {
+    const word = (id: string): ContentItem => ({ id, type: 'vocab', world: 2, japanese: '切手', reading: 'きって', romaji: 'kitte', meaning_en: '', tags: [], jlpt_level: 5 })
+    const items = [word('v-a'), word('v-b'), ...kana(1)]
+    const past = new Date('2026-12-14')
+    const cards = {
+      'v-a': { ...card('v-a', past), state: 2 }, // Review
+      'v-b': card('v-b', past), // New/Learning
+      'w1-0': { ...card('w1-0', past), state: 2 },
+    } as Record<string, UserCard>
+    const q = planDay(base({ items, cards, unlockedWorlds: [1, 2] }))
+    expect(q.reviews.sort()).toEqual(['v-a', 'v-b', 'w1-0'])
+    expect(q.typeable).toEqual(['v-a'])
+  })
+})
+
+describe('planDay: after the ready date (maintenance) and levels as data', () => {
+  it('after the ready date: no new items, no feasibility warning, reviews continue', () => {
+    const items = kana(10)
+    const cards = { 'w1-0': card('w1-0', new Date('2026-12-14')) }
+    const q = planDay(base({ items, cards, targetDate: '2026-12-14' }))
+    expect(q.maintenance).toBe(true)
+    expect(q.newItems).toEqual([])
+    expect(q.feasibility.ok).toBe(true)
+    expect(q.reviews).toEqual(['w1-0'])
+  })
+  it('introduces new items only from the active level, and still reviews every level', () => {
+    const n5 = kana(3)
+    const n4: ContentItem[] = Array.from({ length: 3 }, (_, i) => ({ ...kana(1, 2)[0], id: `n4-${i}`, jlpt_level: 4 }))
+    const cards = { 'w1-0': card('w1-0', new Date('2026-12-14')) }
+    const q = planDay(base({ items: [...n5, ...n4], cards, level: 4, unlockedWorlds: [1, 2], targetDate: '2026-12-16' }))
+    expect(q.newItems).toEqual(['n4-0', 'n4-1', 'n4-2'])
+    expect(q.reviews).toEqual(['w1-0'])
+  })
+})
+
+describe('planSession (several sessions a day)', () => {
+  const items = kana(40)
+  it("takes reviews due now, then today's new items not yet introduced, within one session's minutes", () => {
+    const cards = { 'w1-0': card('w1-0', new Date(now.getTime() - 60_000)), 'w1-5': card('w1-5', new Date(now.getTime() + 3600_000)) }
+    const s = planSession(base({ items, cards }), 5, ['w1-1', 'w1-5', 'w1-6', 'w1-7'])
+    expect(s.reviews).toEqual(['w1-0']) // w1-5 is in a learning step, due in an hour
+    expect(s.newItems).toEqual(['w1-1', 'w1-6', 'w1-7']) // w1-5 already introduced
+    expect(s.estMinutes).toBeLessThanOrEqual(5)
+  })
+  it('an item missed earlier today comes back in a later session once its learning step is due', () => {
+    const missed = { 'w1-3': card('w1-3', new Date(now.getTime() + 10 * 60_000)) }
+    expect(planSession(base({ items, cards: missed }), 50, []).reviews).toEqual([])
+    const later = new Date(now.getTime() + 15 * 60_000)
+    expect(planSession(base({ items, cards: missed, now: later }), 50, []).reviews).toEqual(['w1-3'])
+  })
+  it('fits one session: a big backlog is split across sessions', () => {
+    const cards = Object.fromEntries(items.map(i => [i.id, card(i.id, new Date(now.getTime() - 1000))]))
+    const s = planSession(base({ items, cards }), 2, [])
+    expect(s.reviews.length).toBeLessThan(40)
+    expect(s.estMinutes).toBeLessThanOrEqual(2)
   })
 })

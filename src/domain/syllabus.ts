@@ -17,12 +17,12 @@ export const REVIEWS_PER_ITEM = 6
 
 export const worldInfo = (w: number) => WORLDS[w - 1]
 
-// Unintroduced count per world: real content if present, else the estimate.
-export function remainingByWorld(items: ContentItem[], introduced: (id: string) => boolean): Map<number, number> {
+// Unintroduced count per world: real content if present, else the N5 estimate (estimates = false for other levels).
+export function remainingByWorld(items: ContentItem[], introduced: (id: string) => boolean, estimates = true): Map<number, number> {
   const out = new Map<number, number>()
   for (const w of WORLDS) {
     const own = items.filter(i => i.world === w.world)
-    out.set(w.world, own.length ? own.filter(i => !introduced(i.id)).length : w.estimatedCount)
+    out.set(w.world, own.length ? own.filter(i => !introduced(i.id)).length : estimates ? w.estimatedCount : 0)
   }
   return out
 }
