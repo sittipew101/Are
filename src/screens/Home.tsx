@@ -10,10 +10,10 @@ import type { Quest } from '../domain/planner'
 import { th } from '../i18n/th'
 import { saveFailed } from '../ui/toast'
 
-interface Props { profile: Profile; onStart: (q: Quest) => void; onQuick: () => void; onSettings: () => void }
+interface Props { profile: Profile; onStart: (q: Quest) => void; onQuick: () => void; onSettings: () => void; onStats?: () => void }
 interface WorldStat { introduced: number; mastered: number; total: number }
 
-export function Home({ profile, onStart, onQuick, onSettings }: Props) {
+export function Home({ profile, onStart, onQuick, onSettings, onStats }: Props) {
   const [quest, setQuest] = useState<Quest | null>(null)
   const [day, setDay] = useState<DayRecord | undefined>()
   const [worlds, setWorlds] = useState<{ unlocked: number[]; stats: Map<number, WorldStat> } | null>(null)
@@ -77,7 +77,10 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
           <div className="text-lg font-bold text-orange-500">🔥 {displayStreak(profile, today)}</div>
         </div>
         <div className="text-center" title={th.home.freezes}><div className="text-lg font-bold text-sky-500">❄️ {profile.freezes}</div></div>
-        <button aria-label={th.home.settings} onClick={onSettings} className="text-2xl">⚙️</button>
+        <div className="flex gap-3">
+          {onStats && <button aria-label={th.stats.open} onClick={onStats} className="text-2xl">📊</button>}
+          <button aria-label={th.home.settings} onClick={onSettings} className="text-2xl">⚙️</button>
+        </div>
       </header>
 
       {maintenance ? (
