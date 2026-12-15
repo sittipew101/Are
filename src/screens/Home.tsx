@@ -8,8 +8,9 @@ import { dayKey, daysBetween } from '../domain/dates'
 import { displayStreak, levelFromXp, xpForLevel } from '../domain/progress'
 import type { Quest } from '../domain/planner'
 import { th } from '../i18n/th'
+import { saveFailed } from '../ui/toast'
 
-interface Props { profile: Profile; onStart: (q: Quest, quick: boolean) => void; onQuick: () => void; onSettings: () => void }
+interface Props { profile: Profile; onStart: (q: Quest) => void; onQuick: () => void; onSettings: () => void }
 interface WorldStat { introduced: number; mastered: number; total: number }
 
 export function Home({ profile, onStart, onQuick, onSettings }: Props) {
@@ -52,7 +53,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
   const f = quest?.feasibility
 
   const chest = async () => {
-    const r = await openTodayChest()
+    const r = await openTodayChest().catch(saveFailed)
     if (r) setChestMsg(r.freeze ? th.home.chestFreeze : th.home.chestXp(r.xp))
     setDay(await db.days.get(today))
   }
@@ -82,7 +83,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
           {f.suggestedDate && (
             <div className="mt-2 flex items-center justify-between gap-2">
               <span>{th.home.suggest(f.suggestedDate)}</span>
-              <button onClick={() => changePlan({ targetDate: f.suggestedDate! })} className="rounded-xl bg-amber-500 px-3 py-2 font-semibold text-white">
+              <button onClick={() => changePlan({ targetDate: f.suggestedDate! }).catch(saveFailed)} className="rounded-xl bg-amber-500 px-3 py-2 font-semibold text-white">
                 {th.home.useSuggested}
               </button>
             </div>
@@ -102,7 +103,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
             {day?.questDone || (todo === 0 && day?.quest) ? (
               <div className="mt-4 text-center font-semibold">{day?.questDone ? th.home.questDone : th.home.nothingToday}</div>
             ) : (
-              <button onClick={() => onStart(quest, false)} className="mt-4 h-14 w-full rounded-2xl bg-shu-500 text-lg font-bold text-white active:scale-95">
+              <button onClick={() => onStart(quest)} className="mt-4 h-14 w-full rounded-2xl bg-shu-500 text-lg font-bold text-white active:scale-95">
                 {day?.answers ? th.home.continueQuest : th.home.startQuest} · ~{Math.max(1, Math.round(quest.estMinutes))} {th.home.minutes}
               </button>
             )}

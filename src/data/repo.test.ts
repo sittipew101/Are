@@ -3,6 +3,8 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { Rating } from 'ts-fsrs'
 import { db } from './db'
 import * as repo from './repo'
+import { isMastered } from '../domain/srs'
+import { dayKey } from '../domain/dates'
 
 const now = new Date('2026-12-15T17:30:00Z') // 00:30 Dec 16 in Bangkok
 
@@ -46,18 +48,44 @@ describe('today quest', () => {
   })
 })
 
+const answerAll = async (ids: string[], at = now, day?: string) => {
+  for (const itemId of ids) await repo.recordAnswer({ itemId, correct: true, rating: Rating.Good, ms: 900, game: 'speed', xp: 10 }, at, day)
+}
+const all = (q: { reviews: string[]; mistakes: string[]; newItems: string[] }) => [...q.reviews, ...q.mistakes, ...q.newItems]
+
 describe('finishSession + chest', () => {
   it('updates the streak on the local day and allows one chest after the quest', async () => {
     expect(await repo.openTodayChest(now, () => 0.5)).toBeNull() // quest not done
-    await repo.recordAnswer({ itemId: 'h-a', correct: true, rating: Rating.Good, ms: 900, game: 'speed', xp: 10 }, now)
-    await repo.finishSession('2026-12-16', true)
+    await answerAll(all(await repo.getTodayQuest(now)))
+    await repo.finishSession('2026-12-16')
     expect(await repo.getProfile()).toMatchObject({ streak: 1, lastActiveDay: '2026-12-16' })
     expect(await repo.openTodayChest(now, () => 0.5)).toEqual({ xp: 35, freeze: false })
     expect(await repo.openTodayChest(now, () => 0.5)).toBeNull()
   })
 })
 
+describe('quest completion is based on answered items (fix 4)', () => {
+  it('a session that leaves quest items unanswered (speed-round timeout) does not complete the quest', async () => {
+    const ids = all(await repo.getTodayQuest(now))
+    await answerAll(ids.slice(0, -1))
+    await repo.finishSession('2026-12-16')
+    expect((await db.days.get('2026-12-16'))!.questDone).toBe(false)
+    await answerAll(ids.slice(-1))
+    await repo.finishSession('2026-12-16')
+    expect((await db.days.get('2026-12-16'))!.questDone).toBe(true)
+  })
+})
+
 describe('placement', () => {
+  it('known items are introduced, not mastered, and get an early review spread over the next week (fix 3)', async () => {
+    const results = ['h-a', 'h-ka', 'h-sa', 'h-ta'].map(itemId => ({ itemId, correct: true }))
+    await repo.savePlacement(results, now)
+    const cards = await db.cards.toArray()
+    expect(cards.some(isMastered)).toBe(false)
+    const days = new Set(cards.map(c => dayKey(c.due)))
+    expect([...days].every(d => d >= '2026-12-17' && d <= '2026-12-23')).toBe(true) // tomorrow … +7
+    expect(days.size).toBe(7)
+  })
   it('correct answers become known cards scheduled in the future; wrong ones stay new', async () => {
     await repo.savePlacement([{ itemId: 'h-a', correct: true }, { itemId: 'h-i', correct: false }], now)
     expect((await db.cards.get('h-a'))!.due.getTime()).toBeGreaterThan(now.getTime())
@@ -94,7 +122,10 @@ describe('changePlan', () => {
 
 describe('review fixes', () => {
   it('a quest finished after midnight marks the quest’s own day done, not the next day', async () => {
-    await repo.finishSession('2026-12-15', true) // quest started on Dec 15, finished 00:30 Dec 16
+    const dec15 = new Date('2026-12-15T15:00:00Z') // 22:00 Dec 15 Bangkok
+    const ids = all(await repo.getTodayQuest(dec15))
+    await answerAll(ids, now, '2026-12-15') // answered at 00:30 Dec 16, session started Dec 15
+    await repo.finishSession('2026-12-15')
     expect((await db.days.get('2026-12-15'))?.questDone).toBe(true)
     expect((await db.days.get('2026-12-16'))?.questDone).toBeFalsy()
   })

@@ -3,6 +3,8 @@ import { allItems, itemById } from '../content'
 import { addDays, dayKey } from '../domain/dates'
 import { samplePlacement } from '../domain/placement'
 import { makeChoices } from '../domain/session'
+import { pickMinutes, requiredMinutesPerDay } from '../domain/planner'
+import { saveFailed } from '../ui/toast'
 import { createProfile, savePlacement } from '../data/repo'
 import type { StartLevel } from '../data/db'
 import { ChoiceGrid } from '../ui/ChoiceGrid'
@@ -16,13 +18,18 @@ export function Onboarding() {
   const today = dayKey()
   const [step, setStep] = useState<Step>('welcome')
   const [targetDate, setTargetDate] = useState(addDays(today, 180))
-  const [minutes, setMinutes] = useState(20)
+  const [minutes, setMinutes] = useState(30)
+  // Minutes/day needed for a fresh start to reach the chosen date; the default is the smallest option that covers it.
+  const required = Math.ceil(requiredMinutesPerDay(allItems, () => false, today, targetDate))
+  const toMinutes = () => { setMinutes(pickMinutes(required, MINUTES) ?? MINUTES[MINUTES.length - 1]); setStep('minutes') }
   const [level, setLevel] = useState<StartLevel>('zero')
 
   const finish = async (results: { itemId: string; correct: boolean }[] = []) => {
     // Placement first: profile creation flips App to Home.
-    if (results.length) await savePlacement(results)
-    await createProfile({ targetDate, minutesPerDay: minutes, startLevel: level })
+    try {
+      if (results.length) await savePlacement(results)
+      await createProfile({ targetDate, minutesPerDay: minutes, startLevel: level })
+    } catch (e) { saveFailed(e) }
   }
 
   const card = (title: string, body: React.ReactNode, action: React.ReactNode) => (
@@ -51,17 +58,23 @@ export function Onboarding() {
             className="h-14 w-full rounded-2xl border-2 border-slate-200 bg-white px-4 text-lg" />
           <p className="mt-2 text-sm text-slate-500">{th.onboarding.targetHint}</p>
         </>,
-        primary(th.next, () => setStep('minutes'), !targetDate || targetDate <= today))
+        primary(th.next, toMinutes, !targetDate || targetDate <= today))
     case 'minutes':
       return card(th.onboarding.minutesTitle,
-        <div className="grid grid-cols-3 gap-3">
-          {MINUTES.map(m => (
-            <button key={m} onClick={() => setMinutes(m)}
-              className={`h-16 rounded-2xl border-2 text-lg font-semibold ${m === minutes ? 'border-shu-500 bg-shu-50 text-shu-700' : 'border-slate-200 bg-white'}`}>
-              {m} {th.onboarding.minutesUnit}
-            </button>
-          ))}
-        </div>,
+        <>
+          <p className="mb-3 text-sm text-slate-600">
+            {required > MINUTES[MINUTES.length - 1] ? th.onboarding.tooShort : th.onboarding.minutesNeeded(required)}
+          </p>
+          <div className="grid grid-cols-3 gap-3">
+            {MINUTES.map(m => (
+              <button key={m} onClick={() => setMinutes(m)}
+                className={`flex h-16 flex-col items-center justify-center rounded-2xl border-2 text-lg font-semibold ${m === minutes ? 'border-shu-500 bg-shu-50 text-shu-700' : 'border-slate-200 bg-white'}`}>
+                {m} {th.onboarding.minutesUnit}
+                {m < required && <span className="text-[11px] font-normal text-slate-400">{th.onboarding.belowNeeded}</span>}
+              </button>
+            ))}
+          </div>
+        </>,
         primary(th.next, () => setStep('level')))
     case 'level':
       return card(th.onboarding.levelTitle,

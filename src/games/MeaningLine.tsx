@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../data/db'
 import { saveMeaningFix } from '../data/repo'
 import { th } from '../i18n/th'
+import { saveFailed } from '../ui/toast'
 import type { ContentItem } from '../domain/types'
 
 // (A4) Thai meaning with "unverified" badge and an inline fix form; user fixes override the draft.
@@ -23,7 +24,7 @@ export function MeaningLine({ item }: { item: ContentItem }) {
       )}
       {editing && (
         <form className="mt-2 flex gap-2" onClick={e => e.stopPropagation()}
-          onSubmit={async e => { e.preventDefault(); if (text.trim()) await saveMeaningFix(item.id, text.trim()); setEditing(false) }}>
+          onSubmit={async e => { e.preventDefault(); if (text.trim()) { try { await saveMeaningFix(item.id, text.trim()) } catch (err) { saveFailed(err); return } } setEditing(false) }}>
           <input autoFocus value={text} onChange={e => setText(e.target.value)} placeholder={th.game.fixPlaceholder}
             className="flex-1 rounded-lg border border-slate-300 px-2 py-1" />
           <button className="rounded-lg bg-shu-600 px-3 text-white">{th.save}</button>

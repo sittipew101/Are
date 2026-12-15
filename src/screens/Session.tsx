@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { allItems, itemById } from '../content'
-import { buildRounds, firstGrade } from '../domain/session'
-import { implicitRating } from '../domain/grading'
-import { xpForAnswer } from '../domain/progress'
+import { buildRounds } from '../domain/session'
+import { createAnswerHandler } from './answerHandler'
+import { saveFailed, showToast } from '../ui/toast'
 import type { Quest } from '../domain/planner'
 import { finishSession, recordAnswer } from '../data/repo'
 import { dayKey } from '../domain/dates'
@@ -12,46 +12,42 @@ import { SpeedRound } from '../games/SpeedRound'
 import type { Answer } from '../games/types'
 import { th } from '../i18n/th'
 
-interface Props { quest: Quest; quick: boolean; onExit: () => void }
+interface Props { quest: Quest; onExit: () => void }
 
 const romajiPool = allItems.filter(i => i.type === 'kana').map(i => i.romaji)
 
-export function Session({ quest, quick, onExit }: Props) {
+export function Session({ quest, onExit }: Props) {
   const rounds = useMemo(() => buildRounds(quest, quest.difficulty), [quest])
   const [round, setRound] = useState(0)
   const [combo, setCombo] = useState(0)
-  const stats = useRef({ xp: 0, answers: 0, correct: 0, maxCombo: 0 })
-  const graded = useRef(new Set<string>())
+  const questDay = useRef(dayKey()) // the session's day, even if it crosses midnight
+  const handler = useRef<ReturnType<typeof createAnswerHandler>>(null)
+  handler.current ??= createAnswerHandler(a => recordAnswer(a, new Date(), questDay.current))
+  const stats = handler.current.stats
   const finished = useRef(false)
-  const comboRef = useRef(0)
-  const questDay = useRef(dayKey()) // the quest's own day, even if the session crosses midnight
 
-  const finish = useCallback((questDone: boolean) => {
+  // Quest completion is decided from saved answers (repo), not from reaching the end of the rounds.
+  const finish = useCallback(() => {
     if (finished.current) return
     finished.current = true
-    if (stats.current.answers > 0 || questDone) void finishSession(questDay.current, questDone)
-  }, [])
+    if (stats.answers > 0) finishSession(questDay.current).catch(saveFailed)
+  }, [stats])
 
-  const onAnswer = useCallback((a: Answer) => {
-    const graded1 = firstGrade(graded.current, a.itemId)
-    const rating = graded1 ? (a.explicitRating ?? implicitRating(a.correct, a.ms)) : null
-    const nextCombo = a.correct ? comboRef.current + 1 : 0
-    const xp = xpForAnswer(a.correct, comboRef.current)
-    comboRef.current = nextCombo
-    setCombo(nextCombo)
-    const s = stats.current
-    Object.assign(s, { xp: s.xp + xp, answers: s.answers + 1, correct: s.correct + (a.correct ? 1 : 0), maxCombo: Math.max(s.maxCombo, nextCombo) })
-    void recordAnswer({ itemId: a.itemId, correct: a.correct, rating, ms: a.ms, game: a.game, xp })
+  const onAnswer = useCallback(async (a: Answer) => {
+    const ok = await handler.current!.handle(a)
+    if (!ok) showToast(th.errors.saveFailed)
+    else setCombo(handler.current!.stats.combo)
+    return ok
   }, [])
 
   // Idempotent per round: a game may call onDone twice (e.g. timer + last answer).
   const next = useCallback((from: number) => setRound(r => (r === from ? r + 1 : r)), [])
   const current = rounds[round]
   const onDone = useCallback(() => next(round), [next, round])
-  useEffect(() => { if (!current) finish(!quick) }, [current, finish, quick])
+  useEffect(() => { if (!current) finish() }, [current, finish])
 
   if (!current) {
-    const s = stats.current
+    const s = stats
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
         <div className="text-6xl">🎉</div>
@@ -71,7 +67,7 @@ export function Session({ quest, quick, onExit }: Props) {
   return (
     <div className="flex flex-1 flex-col gap-4">
       <div className="flex items-center gap-3">
-        <button onClick={() => { finish(false); onExit() }} className="text-sm text-slate-500">✕ {th.game.exit}</button>
+        <button onClick={() => { finish(); onExit() }} className="text-sm text-slate-500">✕ {th.game.exit}</button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
           <div className="h-full bg-shu-500 transition-all" style={{ width: `${(round / rounds.length) * 100}%` }} />
         </div>

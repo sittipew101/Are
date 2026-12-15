@@ -67,5 +67,29 @@ User data (Dexie `n5quest`):
 - **P4**: reading, listening, Boss mock tests, Readiness Score.
 - Later: handwriting, shadowing, story mode, AI tutor.
 
+## Phase 1 decisions (made during the build)
+- Today's quest is planned once per local day and frozen; extra practice goes through the quick session.
+- A session's answers all belong to the day it started (a session crossing midnight stays on one day).
+- The quest is done only when every quest item was actually answered (a timed-out speed round leaves items open).
+- Streak updates on every saved answer, so closing the app mid-session still counts the day.
+- Placement: 4 items × 6 kana groups; ≥75% in a group marks the whole group *introduced* (not mastered) with a first review spread over the next 7 days.
+- Learn exposures ("got it" on new items) and placement answers don't count toward difficulty or unlock accuracy.
+- Onboarding pre-selects the smallest minutes/day that makes the chosen date feasible; smaller options are labelled.
+- A failed IndexedDB write shows a Thai toast and the game does not advance.
+- Match pairs: pairs match by answer text (あ/ア share "a"); a wrong attempt is charged to the Japanese (prompt) tile.
+
+## Phase 2 backlog (known minor issues from Phase 1)
+- Speed-round distractors come from all kana (e.g. "myo" vs く): prefer the same group and confusable pairs.
+- `changePlan` races the Home refetch: old quest counts show until Home remounts.
+- "Continue quest" shows the whole day's estimated minutes, not what is left.
+- A quick session with nothing due opens an empty results screen: hide or disable the button.
+- Home can flash `todo === 0` between loading the quest and the day record.
+- Home's "today" refreshes on focus/visibility only: a desktop tab left focused overnight keeps yesterday until refocused.
+- No router: the phone back button leaves the app.
+- Extended katakana (ファ, ティ, ウィ …) not included: add with vocab that needs them.
+- Japanese font chunks are cached on first use: a glyph never seen online falls back to the system font offline.
+- Difficulty/unlock read only the latest 500 answers (`LOG_WINDOW`): switch to per-world indexed queries if needed.
+- PWA install not yet tested on a real phone.
+
 ## Licenses
 JMdict CC BY-SA 4.0 (share-alike on generated vocab JSON) · Tatoeba CC BY 2.0 FR (credit sentence IDs) · KanjiVG CC BY-SA 3.0 · N5 list: to verify before use (no official list since 2010).

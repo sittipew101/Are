@@ -22,8 +22,13 @@ export function Flashcard({ items, onAnswer, onDone, learn }: GameProps & { lear
 
   useEffect(() => { shownAt.current = Date.now(); if (learn && item) speak(item) }, [i, learn, item])
 
-  const rate = (r: Grade) => {
-    onAnswer({ itemId: item.id, game: learn ? 'learn' : 'flashcard', correct: r !== Rating.Again, ms: Date.now() - shownAt.current, explicitRating: r })
+  const [busy, setBusy] = useState(false)
+  const rate = async (r: Grade) => {
+    if (busy) return
+    setBusy(true)
+    const ok = await onAnswer({ itemId: item.id, game: learn ? 'learn' : 'flashcard', correct: r !== Rating.Again, ms: Date.now() - shownAt.current, explicitRating: r })
+    setBusy(false)
+    if (!ok) return
     if (i + 1 >= items.length) onDone()
     else { setRevealed(!!learn); setI(i + 1) } // reset in the same render so the next answer never flashes
   }

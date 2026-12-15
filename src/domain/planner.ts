@@ -38,6 +38,18 @@ export function difficultyOf(logs: { correct: boolean }[]): Difficulty {
   return acc < 0.7 ? 'easy' : acc > 0.9 ? 'hard' : 'normal'
 }
 
+const remainingLoad = (remaining: Map<number, number>) =>
+  WORLDS.reduce((s, w) => s + remaining.get(w.world)! * (w.minNew + REVIEWS_PER_ITEM * w.minReview), 0)
+
+// Minutes/day needed to finish the whole syllabus by targetDate (same formula as the feasibility check).
+export function requiredMinutesPerDay(items: ContentItem[], introduced: (id: string) => boolean, today: string, targetDate: string): number {
+  return remainingLoad(remainingByWorld(items, introduced)) / Math.max(1, daysBetween(today, targetDate))
+}
+
+// Smallest option that covers the requirement, or null if none does.
+export const pickMinutes = (required: number, options: number[]): number | null =>
+  options.find(m => m + EPS >= required) ?? null
+
 export function planDay(p: PlanInput): Quest {
   const daysLeft = Math.max(1, daysBetween(p.today, p.targetDate))
   const budget = p.quick ? QUICK_MINUTES : p.minutesPerDay
@@ -87,7 +99,7 @@ export function planDay(p: PlanInput): Quest {
   }
 
   // 4. Feasibility of finishing the whole syllabus by the target date.
-  const load = WORLDS.reduce((s, w) => s + remaining.get(w.world)! * (w.minNew + REVIEWS_PER_ITEM * w.minReview), 0)
+  const load = remainingLoad(remaining)
   const requiredPerDay = load / daysLeft
   const ok = requiredPerDay <= p.minutesPerDay + EPS
   const feasibility = ok

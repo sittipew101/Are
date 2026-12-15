@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { planDay, type PlanInput } from './planner'
+import { planDay, pickMinutes, requiredMinutesPerDay, type PlanInput } from './planner'
 import { unlockedWorlds } from './unlock'
 import { newCard } from './srs'
 import type { ContentItem, UserCard } from './types'
@@ -123,5 +123,23 @@ describe('unlockedWorlds (A1)', () => {
   it('only the last 50 answers of the world count', () => {
     const old = Array.from({ length: 100 }, () => ({ world: 1, correct: false }))
     expect(unlockedWorlds(items, intro(10), [...old, ...logs(50, 0.9)], 0.8)).toEqual([1, 2])
+  })
+})
+
+describe('onboarding defaults (fix 1)', () => {
+  const OPTIONS = [10, 15, 20, 30, 45, 60]
+  it('picks the smallest option that makes a fresh start feasible', () => {
+    const req = requiredMinutesPerDay(kana(208), () => false, '2026-12-15', '2027-06-13') // 180 days
+    expect(pickMinutes(req, OPTIONS)).toBe(30)
+  })
+  it('the picked default never shows the warning on day one', () => {
+    for (const target of ['2027-03-15', '2027-06-13', '2027-12-15', '2028-06-15']) {
+      const m = pickMinutes(requiredMinutesPerDay(kana(208), () => false, '2026-12-15', target), OPTIONS)
+      if (m === null) continue
+      expect(planDay(base({ targetDate: target, minutesPerDay: m })).feasibility.ok).toBe(true)
+    }
+  })
+  it('returns null when even the largest option is not enough', () => {
+    expect(pickMinutes(999, OPTIONS)).toBeNull()
   })
 })

@@ -19,10 +19,11 @@ To install on a phone: serve `dist/` over HTTPS (e.g. any static host), open it,
 
 ## Phase 1 status (MVP)
 
-- Onboarding: target date, minutes/day, level, optional kana placement test (skips groups you already know)
+- Onboarding: target date, minutes/day (pre-selected so the date is reachable), level, optional kana placement test (known groups are introduced and get an early review instead of being taught again)
 - Daily quest generator: due reviews (catch-up capped at 70% of your time) + Mistake Bank + new items paced over the whole N5 syllabus; feasibility warning with a suggested date; quick 5-minute mode
 - FSRS scheduling (ts-fsrs); games: flashcards (Again/Hard/Good/Easy), match pairs, speed round
 - XP, levels, combo, daily streak with freezes, daily chest; no hearts — wrong answers never block play
+- If saving to the device fails, a Thai error message appears and the game waits instead of moving on
 - Kana world: 104 hiragana + 104 katakana (basic, dakuten, yoon)
 
 ## Layout

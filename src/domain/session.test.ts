@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildRounds, makeChoices, firstGrade } from './session'
+import { buildRounds, makeChoices } from './session'
 
 const ids = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i}`)
 const quest = (r: number, m: number, n: number) => ({ reviews: ids('r', r), mistakes: ids('m', m), newItems: ids('n', n) })
@@ -34,12 +34,5 @@ describe('makeChoices', () => {
   })
   it('works with a small pool', () => {
     expect(makeChoices('a', ['a', 'i'], Math.random).sort()).toEqual(['a', 'i'])
-  })
-})
-
-describe('firstGrade (only first answer per item per session updates FSRS)', () => {
-  it('returns true once per item', () => {
-    const seen = new Set<string>()
-    expect([firstGrade(seen, 'x'), firstGrade(seen, 'x'), firstGrade(seen, 'y')]).toEqual([true, false, true])
   })
 })

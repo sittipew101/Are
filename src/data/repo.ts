@@ -2,7 +2,7 @@
 import { Rating, type Grade } from 'ts-fsrs'
 import { db, type DayRecord, type Profile, type Settings, type StartLevel } from './db'
 import { allItems, itemById } from '../content'
-import { dayKey } from '../domain/dates'
+import { addDays, dayKey, parseDay } from '../domain/dates'
 import { grade, newCard } from '../domain/srs'
 import { applyMistake } from '../domain/mistakes'
 import { planDay, type Quest } from '../domain/planner'
@@ -54,12 +54,15 @@ export async function getTodayQuest(now = new Date()): Promise<Quest> {
 }
 
 // Item lists come from the frozen quest; feasibility is recomputed so plan changes show at once.
-export async function remainingQuest(now = new Date()): Promise<Quest> {
-  const q = await getTodayQuest(now)
-  const done = new Set((await db.logs.where('day').equals(dayKey(now)).toArray()).map(l => l.itemId))
+const unanswered = async (q: Quest, day: string): Promise<Quest> => {
+  const done = new Set((await db.logs.where('day').equals(day).toArray()).map(l => l.itemId))
   const keep = (ids: string[]) => ids.filter(id => !done.has(id))
-  const { feasibility } = planDay((await planContext(now)).input)
-  return { ...q, reviews: keep(q.reviews), mistakes: keep(q.mistakes), newItems: keep(q.newItems), feasibility }
+  return { ...q, reviews: keep(q.reviews), mistakes: keep(q.mistakes), newItems: keep(q.newItems) }
+}
+
+export async function remainingQuest(now = new Date()): Promise<Quest> {
+  const q = await unanswered(await getTodayQuest(now), dayKey(now))
+  return { ...q, feasibility: planDay((await planContext(now)).input).feasibility }
 }
 
 // Changing target/minutes replans today only if nothing was answered yet.
@@ -79,10 +82,10 @@ export async function currentUnlockedWorlds(): Promise<number[]> {
 
 export interface AnswerInput { itemId: string; correct: boolean; rating: Grade | null; ms: number; game: Game; xp: number }
 
-export async function recordAnswer(a: AnswerInput, now = new Date()) {
+// day = the session's day (captured at session start), so a session crossing midnight stays on one day.
+export async function recordAnswer(a: AnswerInput, now = new Date(), day = dayKey(now)) {
   const item = itemById.get(a.itemId)
   if (!item) return
-  const day = dayKey(now)
   await db.transaction('rw', [db.cards, db.logs, db.mistakes, db.days, db.profile], async () => {
     if (a.rating !== null) {
       const prev = await db.cards.get(a.itemId)
@@ -102,12 +105,14 @@ export async function recordAnswer(a: AnswerInput, now = new Date()) {
   })
 }
 
-// questDay = the day the session's quest belongs to (captured at session start), so finishing after midnight
-// doesn't mark the next day's quest done.
-export async function finishSession(questDay: string, questDone: boolean) {
-  await db.transaction('rw', [db.days], async () => {
+// The quest is done only when every one of its items was actually answered on questDay
+// (a timed-out speed round leaves items open). questDay = the session's start day.
+export async function finishSession(questDay: string) {
+  await db.transaction('rw', [db.days, db.logs], async () => {
     const d = await getDay(questDay)
-    await db.days.put({ ...d, sessions: d.sessions + 1, questDone: d.questDone || questDone })
+    const left = d.quest ? await unanswered(d.quest, questDay) : null
+    const done = !!left && left.reviews.length + left.mistakes.length + left.newItems.length === 0
+    await db.days.put({ ...d, sessions: d.sessions + 1, questDone: d.questDone || done })
   })
 }
 
@@ -123,16 +128,18 @@ export async function openTodayChest(now = new Date(), rand: () => number = Math
   })
 }
 
-// Known items get an Easy first review so FSRS schedules them far out; unknown ones stay new.
+// Known items are introduced (Good, not Easy → not "mastered") with a first review spread over the next 7 days
+// so they get confirmed early without landing on one day.
 export async function savePlacement(results: { itemId: string; correct: boolean }[], now = new Date()) {
   const day = dayKey(now)
   const known = knownItems(allItems, results)
   await db.transaction('rw', [db.cards, db.logs], async () => {
-    for (const id of known) await db.cards.put({ ...grade(newCard(now), Rating.Easy, now), itemId: id, introducedAt: now } as UserCard)
+    for (const [i, id] of known.entries())
+      await db.cards.put({ ...grade(newCard(now), Rating.Good, now), due: parseDay(addDays(day, 1 + (i % 7))), itemId: id, introducedAt: now } as UserCard)
     for (const r of results) {
       const item = itemById.get(r.itemId)
       if (!item) continue
-      await db.logs.add({ itemId: r.itemId, world: item.world, correct: r.correct, rating: r.correct ? Rating.Easy : null, ms: 0, game: 'placement', at: now, day })
+      await db.logs.add({ itemId: r.itemId, world: item.world, correct: r.correct, rating: r.correct ? Rating.Good : null, ms: 0, game: 'placement', at: now, day })
     }
   })
 }

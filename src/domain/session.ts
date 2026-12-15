@@ -26,10 +26,3 @@ export function makeChoices(answer: string, pool: string[], rand: () => number):
   while (picked.length < 3 && others.length) picked.push(others.splice(Math.floor(rand() * others.length), 1)[0])
   return shuffle([answer, ...picked], rand)
 }
-
-// Only the first graded answer per item per session updates FSRS.
-export function firstGrade(seen: Set<string>, itemId: string): boolean {
-  if (seen.has(itemId)) return false
-  seen.add(itemId)
-  return true
-}

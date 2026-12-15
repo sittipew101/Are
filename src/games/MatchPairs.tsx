@@ -8,12 +8,19 @@ export function MatchPairs({ items, onAnswer, onDone }: GameProps) {
   const [shake, setShake] = useState<string | null>(null)
   const cols = useMemo(() => (['q', 'a'] as const).map(side => board.tiles.filter(t => t.side === side)), [board])
 
-  const tap = (id: string) => {
+  const [busy, setBusy] = useState(false)
+  const tap = async (id: string) => {
+    if (busy) return
     const r = pick(board, id)
-    setBoard(r.board)
     if (r.wrong) { setShake(id); setTimeout(() => setShake(null), 500) }
-    // Match pairs grade at most Good (A3): ms 0 → implicit Good.
-    if (r.event) onAnswer({ itemId: r.event.itemId, game: 'match', correct: r.event.correct, ms: 0 })
+    if (r.event) {
+      // Match pairs grade at most Good (A3): ms 0 → implicit Good. Keep the old board if the save failed.
+      setBusy(true)
+      const ok = await onAnswer({ itemId: r.event.itemId, game: 'match', correct: r.event.correct, ms: 0 })
+      setBusy(false)
+      if (!ok) return
+    }
+    setBoard(r.board)
     if (r.board.done) setTimeout(onDone, 400)
   }
 

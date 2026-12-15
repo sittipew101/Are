@@ -22,8 +22,13 @@ export function SpeedRound({ items, pool, onAnswer, onDone }: GameProps & { pool
     return () => clearTimeout(t)
   }, [left, onDone])
 
-  const choose = (o: string) => {
-    onAnswer({ itemId: item.id, game: 'speed', correct: o === item.romaji, ms: Date.now() - shownAt.current })
+  const [busy, setBusy] = useState(false)
+  const choose = async (o: string) => {
+    if (busy) return
+    setBusy(true)
+    const ok = await onAnswer({ itemId: item.id, game: 'speed', correct: o === item.romaji, ms: Date.now() - shownAt.current })
+    setBusy(false)
+    if (!ok) return
     setReveal({ answer: item.romaji, picked: o })
     setTimeout(() => {
       if (i + 1 >= items.length) return onDone()
