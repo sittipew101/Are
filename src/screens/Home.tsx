@@ -29,6 +29,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
   }, [])
 
   useEffect(() => {
+    let alive = true
     void (async () => {
       setQuest(await sessionQuest())
       setNextDue(await nextDueAt())
@@ -45,7 +46,8 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
         })
       }
       setWorlds({ unlocked: await currentUnlockedWorlds(), stats })
-    })()
+    })().catch(e => { if (alive) throw e }) // after unmount (e.g. a reset deleted the profile mid-load) the result is unwanted
+    return () => { alive = false }
   }, [today, profile.targetDate, profile.minutesPerDay])
 
   const jlpt = profile.level ?? 5 // active JLPT level
