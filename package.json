@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "TZ=Asia/Bangkok vitest run",
-    "build:kana": "node scripts/build-kana.ts"
+    "build:kana": "node scripts/build-kana.ts",
+    "typecheck": "tsc -b",
+    "test:ci": "TZ=Asia/Bangkok vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml --reporter=html --outputFile.html=reports/vitest/index.html"
   },
   "dependencies": {
     "@fontsource/noto-sans-jp": "^5.3.2",
@@ -25,6 +27,8 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/ui": "^4.1.12",
     "fake-indexeddb": "^6.2.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",

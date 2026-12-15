@@ -1,5 +1,8 @@
 # N5 Quest
 
+[![CI](https://github.com/sittipew101/Are/actions/workflows/ci.yml/badge.svg?branch=main)](https://sittipew101.github.io/Are/)
+[![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fsittipew101.github.io%2FAre%2Fdata%2Fcoverage-badge.json)](https://sittipew101.github.io/Are/)
+
 A gamified JLPT N5 study PWA for Thai learners: kana → vocab → grammar → reading → listening, with daily quests that adapt to your deadline. Thai UI, local-only data (IndexedDB), works offline.
 
 - Spec: [docs/SPEC.md](docs/SPEC.md) · Approved design: [docs/PLAN.md](docs/PLAN.md)
@@ -10,12 +13,20 @@ A gamified JLPT N5 study PWA for Thai learners: kana → vocab → grammar → r
 npm install
 npm run dev        # http://localhost:5173
 npm test           # Vitest, runs under TZ=Asia/Bangkok
+npm run test:ci    # + v8 coverage, JUnit and HTML reports into reports/
+npm run typecheck
 npm run build      # type-check + production build into dist/ (PWA)
 npm run preview    # serve dist/ locally
 npm run build:kana # regenerate content/kana.json
 ```
 
 To install on a phone: serve `dist/` over HTTPS (e.g. any static host), open it, then "Add to Home Screen".
+
+## CI and dashboard
+
+`.github/workflows/ci.yml` runs on every PR into `main` and every push to `main`: typecheck, lint (when a `lint` script exists), Vitest with v8 coverage, Vite build, then Lighthouse CI on the built app. PRs get a per-file test check run and two comments (coverage diff, bundle-size diff) that update in place; each run has a step summary.
+
+Pushes to `main` publish the [dashboard](https://sittipew101.github.io/Are/) to the `gh-pages` branch: status cards, history charts (`data/history.json`), the Vitest/coverage/Lighthouse reports and the latest green build at [`/app/`](https://sittipew101.github.io/Are/app/), which installs as a PWA over HTTPS. The page source is `dashboard/index.html`; the report logic is `scripts/ci/` (tested in `metrics.test.ts`).
 
 ## Phase 1 status (MVP)
 

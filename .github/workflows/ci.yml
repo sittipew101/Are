@@ -1,0 +1,214 @@
+# CI for every PR into main and every push to main.
+# build → (lighthouse, test-report) → summary (step summary + PR comments) → deploy (push to main only:
+# dashboard, reports and the latest app go to the gh-pages branch, served by GitHub Pages).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A new push to a PR cancels its older run. Runs on main queue instead, so every
+# commit lands in the dashboard history and a deploy is never cut off halfway.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  build:
+    name: typecheck · test · build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint --if-present
+      - name: Test (Vitest + v8 coverage)
+        run: npm run test:ci
+      - name: Build
+        if: ${{ !cancelled() }}
+        run: npx vite build
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: reports
+          path: reports/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: dist
+          path: dist/
+          retention-days: 14
+
+  lighthouse:
+    name: lighthouse
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Lighthouse CI (3 runs, median kept)
+        run: npx --yes @lhci/cli@0.17.x autorun
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: reports/lighthouse/
+          retention-days: 14
+
+  test-report:
+    name: test report
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: reports
+          path: reports
+      - uses: dorny/test-reporter@v2
+        with:
+          name: Vitest results
+          path: reports/junit.xml
+          reporter: java-junit
+
+  summary:
+    name: summary
+    needs: [build, lighthouse]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: reports
+          path: reports
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: dist
+          path: dist
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: lighthouse
+          path: reports/lighthouse
+      - name: Baseline from main (gh-pages)
+        run: |
+          mkdir -p reports
+          if git fetch --depth=1 origin gh-pages 2>/dev/null; then
+            git show FETCH_HEAD:data/latest.json > reports/base.json 2>/dev/null || rm -f reports/base.json
+          fi
+      - name: Build report
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CI_STATUS: ${{ needs.build.result == 'success' && needs.lighthouse.result == 'success' && 'success' || 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/ci/ci.ts report
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metrics
+          path: |
+            reports/metrics.json
+            reports/*.md
+          retention-days: 14
+      - name: Comment coverage + bundle diff on the PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs')
+            const { owner, repo } = context.repo
+            const issue_number = context.issue.number
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number })
+            for (const file of ['reports/comment-coverage.md', 'reports/comment-bundle.md']) {
+              const body = fs.readFileSync(file, 'utf8')
+              const marker = body.split('\n')[0]
+              const old = comments.find((c) => c.body.startsWith(marker))
+              if (old) await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body })
+              else await github.rest.issues.createComment({ owner, repo, issue_number, body })
+            }
+
+  deploy:
+    name: deploy dashboard
+    needs: [build, summary]
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.summary.result == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: reports
+          path: reports
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: dist
+          path: dist
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: lighthouse
+          path: reports/lighthouse
+      - uses: actions/download-artifact@v4
+        with:
+          name: metrics
+          path: reports
+      - name: Check out gh-pages
+        run: |
+          if git fetch --depth=1 origin gh-pages; then
+            git worktree add -B gh-pages site FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages site
+          fi
+      - name: Assemble site
+        run: node scripts/ci/ci.ts site site
+      - name: Push gh-pages
+        working-directory: site
+        run: |
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "dashboard: ${GITHUB_SHA::7}"
+          git push origin gh-pages
+          echo "Dashboard: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
