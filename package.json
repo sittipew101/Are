@@ -12,11 +12,10 @@
     "typecheck": "tsc -b",
     "test:ci": "TZ=Asia/Bangkok vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml --reporter=html --outputFile.html=reports/vitest/index.html",
     "content:fetch": "node scripts/import/fetch.ts",
-    "content:build": "node scripts/import/build.ts"
+    "content:build": "node scripts/import/build.ts",
+    "fonts": "node scripts/fonts/subset.ts"
   },
   "dependencies": {
-    "@fontsource/noto-sans-jp": "^5.3.2",
-    "@fontsource/noto-sans-thai": "^5.3.1",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "react": "^19.3.1",
@@ -31,6 +30,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/subset-font": "^2.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^4.1.12",
     "@vitest/ui": "^4.1.12",

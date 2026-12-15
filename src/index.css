@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Noto Sans JP / Thai (OFL 1.1, see src/fonts/OFL.txt), subset to the characters the app uses: `npm run fonts`. */
+@font-face { font-family: "Noto Sans JP"; font-weight: 400; font-display: swap; src: url("./fonts/jp-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans JP"; font-weight: 700; font-display: swap; src: url("./fonts/jp-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Thai"; font-weight: 400; font-display: swap; src: url("./fonts/thai-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Thai"; font-weight: 600; font-display: swap; src: url("./fonts/thai-600.woff2") format("woff2"); }
+
 @theme {
   --font-sans: "Noto Sans Thai", "Noto Sans JP", system-ui, sans-serif;
   --font-jp: "Noto Sans JP", "Hiragino Sans", sans-serif;

@@ -18,7 +18,8 @@ npm run typecheck
 npm run build      # type-check + production build into dist/ (PWA)
 npm run preview    # serve dist/ locally
 npm run build:kana # regenerate content/kana.json
-npm run content:fetch && npm run content:build  # rebuild content/vocab.json from JMdict/KANJIDIC2/N5 list
+npm run content:fetch && npm run content:build  # rebuild content/vocab.json from JMdict/KANJIDIC2/N5 list (+ furigana)
+npm run fonts      # re-subset src/fonts/*.woff2 after adding content or UI text (a test fails if a character is missing)
 ```
 
 To install on a phone: serve `dist/` over HTTPS (e.g. any static host), open it, then "Add to Home Screen".
@@ -58,6 +59,8 @@ src/screens/   Onboarding, Home, Session, Settings
 | [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (EDRDG), via [jmdict-simplified](https://github.com/scriptin/jmdict-simplified) | CC BY-SA 4.0 ([licence](https://www.edrdg.org/edrdg/licence.html)) | readings, part of speech, kanji on/kun readings and meanings, the 103 old-level-4 kanji |
 | [Tatoeba](https://tatoeba.org) (Tanaka Corpus, inside jmdict-examples) | CC BY 2.0 FR, per sentence | one example per word; `source: tatoeba:<id>` → `https://tatoeba.org/sentences/<id>` shows the author |
 | [KanjiVG](https://kanjivg.tagaini.net) | CC BY-SA 3.0 | stroke order (postponed) |
+| [kuromoji.js](https://github.com/takuyaa/kuromoji.js) + IPADIC | Apache-2.0 / IPADIC licence | build-time furigana for examples (dev dependency, not shipped) |
+| [Noto Sans JP / Thai](https://fonts.google.com/noto) | SIL OFL 1.1 (`src/fonts/OFL.txt`) | subset fonts, ~0.4 MB, precached |
 
 `content/vocab.json` (world 2) is therefore **CC BY-SA 4.0**; details in `content/SOURCES.md`. The app credits all sources on Settings → แหล่งข้อมูลและสัญญาอนุญาต, as the EDRDG licence requires. To update to the latest dictionary release: `npm run content:fetch && npm run content:build` (downloads into the gitignored `.cache/content/`).
 
