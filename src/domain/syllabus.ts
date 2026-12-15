@@ -5,8 +5,8 @@ export interface WorldInfo { world: number; name: string; minNew: number; minRev
 // Minutes per item are estimates; estimatedCount is used until a world's content exists,
 // so the planner paces against the WHOLE N5 syllabus from day one.
 export const WORLDS: WorldInfo[] = [
-  { world: 1, name: 'คานะ', minNew: 0.5, minReview: 0.15, estimatedCount: 208 },
-  { world: 2, name: 'คำศัพท์ + คันจิ', minNew: 1, minReview: 0.25, estimatedCount: 900 },
+  { world: 1, name: 'คานะ', minNew: 0.5, minReview: 0.15, estimatedCount: 219 },
+  { world: 2, name: 'คำศัพท์ + คันจิ', minNew: 1, minReview: 0.25, estimatedCount: 770 },
   { world: 3, name: 'ไวยากรณ์', minNew: 3, minReview: 0.5, estimatedCount: 80 },
   { world: 4, name: 'การอ่าน', minNew: 5, minReview: 2, estimatedCount: 40 },
   { world: 5, name: 'การฟัง', minNew: 4, minReview: 1.5, estimatedCount: 40 },

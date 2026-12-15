@@ -1,4 +1,4 @@
-// Builds content/kana.json (hiragana + katakana: basic, dakuten, yoon = 104 each).
+// Builds content/kana.json (hiragana + katakana: basic, dakuten, yoon = 104 each; + extended katakana for loanwords).
 import { writeFileSync } from 'node:fs'
 
 type Row = [row: string, kana: string, romaji: string[]]
@@ -54,6 +54,16 @@ const items = (['hiragana', 'katakana'] as const).flatMap(script =>
     }
   }),
 )
+
+// Loanword katakana (N5 uses ティ フィ フォ). ウォ is left out: its romaji "wo" would clash with ヲ in match pairs.
+const EXTENDED: [string, string][] = [
+  ['ファ', 'fa'], ['フィ', 'fi'], ['フェ', 'fe'], ['フォ', 'fo'], ['ティ', 'ti'], ['ディ', 'di'],
+  ['ウィ', 'wi'], ['ウェ', 'we'], ['シェ', 'she'], ['ジェ', 'je'], ['チェ', 'che'],
+]
+items.push(...EXTENDED.map(([japanese, romaji]) => ({
+  id: `kx-${romaji}`, type: 'kana', world: 1, japanese, reading: japanese, romaji,
+  meaning_en: '', tags: ['katakana', 'extended', `row-${romaji[0]}`], jlpt_level: 5,
+})))
 
 writeFileSync(new URL('../content/kana.json', import.meta.url), JSON.stringify(items, null, 1) + '\n')
 console.log(`wrote ${items.length} kana`)

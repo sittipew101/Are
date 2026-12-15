@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { allItems, itemById } from '../content'
 import { addDays, dayKey } from '../domain/dates'
-import { samplePlacement } from '../domain/placement'
+import { placementSize, samplePlacement } from '../domain/placement'
 import { makeChoices } from '../domain/session'
 import { pickMinutes, requiredMinutesPerDay } from '../domain/planner'
 import { saveFailed } from '../ui/toast'
@@ -12,6 +12,8 @@ import { JpText } from '../ui/JpText'
 import { th } from '../i18n/th'
 
 export const MINUTES = [10, 15, 20, 30, 45, 60]
+const PER_GROUP = 4
+
 type Step = 'welcome' | 'target' | 'minutes' | 'level' | 'placementIntro' | 'placement'
 
 export function Onboarding() {
@@ -89,7 +91,7 @@ export function Onboarding() {
         primary(th.next, () => (level === 'zero' ? void finish() : setStep('placementIntro'))))
     case 'placementIntro':
       return card(th.onboarding.placementTitle,
-        <p className="text-slate-600">{th.onboarding.placementBody}</p>,
+        <p className="text-slate-600">{th.onboarding.placementBody(placementSize(allItems, PER_GROUP))}</p>,
         <div className="flex flex-col gap-3">
           {primary(th.onboarding.placementStart, () => setStep('placement'))}
           <button onClick={() => void finish()} className="h-12 text-slate-500">{th.onboarding.placementSkip}</button>
@@ -100,7 +102,7 @@ export function Onboarding() {
 }
 
 function Placement({ onDone }: { onDone: (r: { itemId: string; correct: boolean }[]) => void }) {
-  const ids = useMemo(() => samplePlacement(allItems, 4, Math.random), [])
+  const ids = useMemo(() => samplePlacement(allItems, PER_GROUP, Math.random), [])
   const pool = useMemo(() => allItems.map(i => i.romaji), [])
   const [i, setI] = useState(0)
   const [results, setResults] = useState<{ itemId: string; correct: boolean }[]>([])

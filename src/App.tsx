@@ -8,8 +8,9 @@ import { Onboarding } from './screens/Onboarding'
 import { Home } from './screens/Home'
 import { Session } from './screens/Session'
 import { Settings } from './screens/Settings'
+import { Sources } from './screens/Sources'
 
-type Screen = { name: 'home' } | { name: 'settings' } | { name: 'session'; quest: Quest }
+type Screen = { name: 'home' } | { name: 'settings' } | { name: 'sources' } | { name: 'session'; quest: Quest }
 
 // shortcut: screen state instead of a router (no deep links / browser back); add a router if screens grow.
 export default function App() {
@@ -21,7 +22,8 @@ export default function App() {
   if (profile === null) body = <Onboarding />
   else if (profile) {
     if (screen.name === 'session') body = <Session quest={screen.quest} onExit={home} />
-    else if (screen.name === 'settings') body = <Settings profile={profile} onBack={home} />
+    else if (screen.name === 'settings') body = <Settings profile={profile} onBack={home} onSources={() => setScreen({ name: 'sources' })} />
+    else if (screen.name === 'sources') body = <Sources onBack={() => setScreen({ name: 'settings' })} />
     else
       body = (
         <Home profile={profile}

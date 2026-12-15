@@ -6,7 +6,7 @@ import { th } from '../i18n/th'
 import { MINUTES } from './Onboarding'
 import { saveFailed } from '../ui/toast'
 
-export function Settings({ profile, onBack }: { profile: Profile; onBack: () => void }) {
+export function Settings({ profile, onBack, onSources }: { profile: Profile; onBack: () => void; onSources: () => void }) {
   const toggle = (k: 'furigana' | 'romaji') => updateProfile({ settings: { ...profile.settings, [k]: !profile.settings[k] } }).catch(saveFailed)
   const reset = async () => {
     if (!confirm(th.settings.resetConfirm)) return
@@ -26,7 +26,7 @@ export function Settings({ profile, onBack }: { profile: Profile; onBack: () => 
         <div className="mb-2">{th.settings.minutes}</div>
         <div className="grid grid-cols-6 gap-2">
           {MINUTES.map(m => (
-            <button key={m} onClick={() => changePlan({ minutesPerDay: m }).catch(saveFailed)}
+            <button key={m} aria-pressed={m === profile.minutesPerDay} onClick={() => changePlan({ minutesPerDay: m }).catch(saveFailed)}
               className={`h-11 rounded-xl border-2 font-semibold ${m === profile.minutesPerDay ? 'border-shu-500 bg-shu-50 text-shu-700' : 'border-slate-200'}`}>
               {m}
             </button>
@@ -39,6 +39,9 @@ export function Settings({ profile, onBack }: { profile: Profile; onBack: () => 
           onChange={e => { if (e.target.value > dayKey()) changePlan({ targetDate: e.target.value }).catch(saveFailed) }}
           className="rounded-lg border border-slate-300 px-2 py-1" />
       </label>
+      <button onClick={onSources} className="flex h-14 items-center justify-between rounded-2xl bg-white px-4 shadow-sm">
+        <span>{th.settings.sources}</span><span aria-hidden="true" className="text-slate-400">›</span>
+      </button>
       <button onClick={reset} className="mt-8 h-12 rounded-2xl border-2 border-rose-200 text-rose-600">{th.settings.reset}</button>
     </div>
   )

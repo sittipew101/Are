@@ -3144,5 +3144,170 @@
    "row-p"
   ],
   "jlpt_level": 5
+ },
+ {
+  "id": "kx-fa",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ファ",
+  "reading": "ファ",
+  "romaji": "fa",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-f"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-fi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "フィ",
+  "reading": "フィ",
+  "romaji": "fi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-f"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-fe",
+  "type": "kana",
+  "world": 1,
+  "japanese": "フェ",
+  "reading": "フェ",
+  "romaji": "fe",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-f"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-fo",
+  "type": "kana",
+  "world": 1,
+  "japanese": "フォ",
+  "reading": "フォ",
+  "romaji": "fo",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-f"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-ti",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ティ",
+  "reading": "ティ",
+  "romaji": "ti",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-t"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-di",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ディ",
+  "reading": "ディ",
+  "romaji": "di",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-d"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-wi",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ウィ",
+  "reading": "ウィ",
+  "romaji": "wi",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-w"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-we",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ウェ",
+  "reading": "ウェ",
+  "romaji": "we",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-w"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-she",
+  "type": "kana",
+  "world": 1,
+  "japanese": "シェ",
+  "reading": "シェ",
+  "romaji": "she",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-s"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-je",
+  "type": "kana",
+  "world": 1,
+  "japanese": "ジェ",
+  "reading": "ジェ",
+  "romaji": "je",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-j"
+  ],
+  "jlpt_level": 5
+ },
+ {
+  "id": "kx-che",
+  "type": "kana",
+  "world": 1,
+  "japanese": "チェ",
+  "reading": "チェ",
+  "romaji": "che",
+  "meaning_en": "",
+  "tags": [
+   "katakana",
+   "extended",
+   "row-c"
+  ],
+  "jlpt_level": 5
  }
 ]
