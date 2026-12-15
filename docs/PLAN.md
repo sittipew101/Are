@@ -72,7 +72,7 @@ User data (Dexie `n5quest`):
 - A session's answers all belong to the day it started (a session crossing midnight stays on one day).
 - The quest is done only when every quest item was actually answered (a timed-out speed round leaves items open).
 - Streak updates on every saved answer, so closing the app mid-session still counts the day.
-- Placement: 4 items × 6 kana groups; ≥75% in a group marks the whole group *introduced* (not mastered) with a first review spread over the next 7 days.
+- Placement: 4 items × 7 kana groups (since 2a: + extended katakana); ≥75% in a group marks the whole group *introduced* (not mastered) with a first review spread over the next 7 days.
 - Learn exposures ("got it" on new items) and placement answers don't count toward difficulty or unlock accuracy.
 - Onboarding pre-selects the smallest minutes/day that makes the chosen date feasible; smaller options are labelled.
 - A failed IndexedDB write shows a Thai toast and the game does not advance.
@@ -86,7 +86,7 @@ User data (Dexie `n5quest`):
 - Home can flash `todo === 0` between loading the quest and the day record.
 - Home's "today" refreshes on focus/visibility only: a desktop tab left focused overnight keeps yesterday until refocused.
 - No router: the phone back button leaves the app.
-- Extended katakana (ファ, ティ, ウィ …) not included: add with vocab that needs them.
+- ~~Extended katakana~~ done in 2a (11 items; ウォ left out, its romaji clashes with ヲ).
 - Japanese font chunks are cached on first use: a glyph never seen online falls back to the system font offline.
 - Difficulty/unlock read only the latest 500 answers (`LOG_WINDOW`): switch to per-world indexed queries if needed.
 - PWA install not yet tested on a real phone.

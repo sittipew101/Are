@@ -6,11 +6,11 @@ import { samplePlacement, knownItems, groupOf } from './placement'
 const items = kana as ContentItem[]
 
 describe('placement', () => {
-  it('samples 4 items from each of the 6 kana groups', () => {
+  it('samples 4 items from each of the 7 kana groups (incl. extended katakana)', () => {
     const s = samplePlacement(items, 4, Math.random)
-    expect(s).toHaveLength(24)
+    expect(s).toHaveLength(28)
     const groups = new Set(s.map(id => groupOf(items.find(i => i.id === id)!)))
-    expect(groups.size).toBe(6)
+    expect(groups.size).toBe(7)
   })
   it('a group with ≥75% correct marks the whole group known, except items answered wrong', () => {
     const hb = items.filter(i => groupOf(i) === 'hiragana/basic')
