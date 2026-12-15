@@ -72,3 +72,21 @@ describe('placement by group', () => {
     expect(await db.cards.count()).toBe(46) // all hiragana/basic
   })
 })
+
+describe('changePlan', () => {
+  it('replans today when nothing was answered yet, and feasibility is fresh', async () => {
+    await repo.changePlan({ targetDate: '2027-01-15', minutesPerDay: 10 }, now)
+    const tight = await repo.getTodayQuest(now)
+    expect(tight.feasibility.ok).toBe(false)
+    await repo.changePlan({ targetDate: tight.feasibility.suggestedDate! }, now)
+    expect((await repo.getTodayQuest(now)).feasibility.ok).toBe(true)
+  })
+  it('keeps today’s quest once answering started, but feasibility is still recomputed', async () => {
+    const q = await repo.getTodayQuest(now)
+    await repo.recordAnswer({ itemId: q.newItems[0], correct: true, rating: Rating.Good, ms: 900, game: 'flashcard', xp: 10 }, now)
+    await repo.changePlan({ targetDate: '2027-01-15', minutesPerDay: 10 }, now)
+    const r = await repo.remainingQuest(now)
+    expect(r.newItems).toEqual(q.newItems.slice(1))
+    expect(r.feasibility.ok).toBe(false)
+  })
+})

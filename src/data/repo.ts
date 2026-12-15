@@ -53,11 +53,20 @@ export async function getTodayQuest(now = new Date()): Promise<Quest> {
   return quest
 }
 
+// Item lists come from the frozen quest; feasibility is recomputed so plan changes show at once.
 export async function remainingQuest(now = new Date()): Promise<Quest> {
   const q = await getTodayQuest(now)
   const done = new Set((await db.logs.where('day').equals(dayKey(now)).toArray()).map(l => l.itemId))
   const keep = (ids: string[]) => ids.filter(id => !done.has(id))
-  return { ...q, reviews: keep(q.reviews), mistakes: keep(q.mistakes), newItems: keep(q.newItems) }
+  const { feasibility } = planDay((await planContext(now)).input)
+  return { ...q, reviews: keep(q.reviews), mistakes: keep(q.mistakes), newItems: keep(q.newItems), feasibility }
+}
+
+// Changing target/minutes replans today only if nothing was answered yet.
+export async function changePlan(changes: { targetDate?: string; minutesPerDay?: number }, now = new Date()) {
+  await updateProfile(changes)
+  const day = await db.days.get(dayKey(now))
+  if (day && !day.answers) await db.days.put({ ...day, quest: undefined })
 }
 
 export async function quickQuest(now = new Date()): Promise<Quest> {

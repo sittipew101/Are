@@ -27,7 +27,15 @@ export default defineConfig({
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'], maximumFileSizeToCacheInBytes: 3_000_000 },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        // Noto Sans JP ships ~100 unicode-range chunks; cache only the ones a page actually uses.
+        runtimeCaching: [{
+          urlPattern: ({ url }) => url.pathname.endsWith('.woff2'),
+          handler: 'CacheFirst',
+          options: { cacheName: 'fonts', expiration: { maxEntries: 200 } },
+        }],
+      },
     }),
   ],
   test: { environment: 'node' },
