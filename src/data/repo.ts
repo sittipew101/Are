@@ -145,4 +145,5 @@ export async function savePlacement(results: { itemId: string; correct: boolean 
   })
 }
 
+export const saveMnemonic = (itemId: string, text: string) => db.mnemonics.put({ itemId, text, at: new Date() })
 export const saveMeaningFix = (itemId: string, meaning_th: string) => db.meaningFixes.put({ itemId, meaning_th, at: new Date() })
