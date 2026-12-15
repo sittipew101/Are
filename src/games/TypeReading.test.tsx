@@ -46,6 +46,19 @@ describe('TypeReading', () => {
     expect((await screen.findByRole('status')).textContent).toContain('きって')
     expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ correct: false }))
   })
+  it('keeps the keyboard up: the input has focus again for the next word', async () => {
+    render(<TypeReading items={[stamp, fri]} view={view} onAnswer={vi.fn(async () => true)} onDone={() => {}} />)
+    type('kitte')
+    await waitFor(() => expect(screen.getByText('金曜日')).toBeTruthy(), { timeout: 2000 })
+    expect(document.activeElement).toBe(screen.getByRole('textbox'))
+  })
+  it('Safari: the Enter that confirms an IME conversion (keyCode 229) does not submit', () => {
+    const onAnswer = vi.fn(async () => true)
+    render(<TypeReading items={[stamp]} view={view} onAnswer={onAnswer} onDone={() => {}} />)
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'きって' } })
+    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter', keyCode: 229 })
+    expect(onAnswer).not.toHaveBeenCalled()
+  })
   it('Enter while the IME is composing does not submit', () => {
     const onAnswer = vi.fn(async () => true)
     render(<TypeReading items={[stamp]} view={view} onAnswer={onAnswer} onDone={() => {}} />)

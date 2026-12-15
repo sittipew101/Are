@@ -17,7 +17,7 @@ const pool = () => ['แมว', 'หมา', 'นก', 'ปลา']
 describe('ListenChoose', () => {
   it('plays the word without showing it, and replays on demand', () => {
     render(<ListenChoose items={[cat]} view={view} listenPool={pool} listenAnswer={i => i.meaning_th!} onAnswer={vi.fn(async () => true)} onDone={() => {}} />)
-    expect(speak).toHaveBeenCalledWith(cat)
+    expect(speak).toHaveBeenCalledWith(expect.objectContaining({ japanese: 'ねこ' })) // the reading: 上 is うえ, not じょう
     expect(screen.queryByText('猫')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: /ฟังอีกครั้ง/ }))
     expect(speak).toHaveBeenCalledTimes(2)

@@ -40,10 +40,10 @@ export function TypeReading({ items, view, onAnswer, onDone }: GameProps) {
         <Feedback item={item} answer={item.reading} onNext={next} />
       ) : (
         <>
-          <input autoFocus lang="ja" value={text} disabled={!!result} aria-label={th.game.typeTitle}
+          <input key={i} autoFocus lang="ja" value={text} readOnly={!!result} aria-label={th.game.typeTitle}
             autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false}
             onChange={e => setText(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) void submit(text) }}
+            onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) void submit(text) }} // 229: Safari's IME-confirm Enter
             className={`h-14 rounded-2xl border-2 bg-white px-4 text-center text-2xl ${result?.ok ? 'border-emerald-500' : 'border-slate-200'}`} />
           <div lang="ja" className="min-h-8 text-center font-jp text-2xl text-slate-600">{text && previewKana(text, item)}</div>
           {result?.hint && <div className="rounded-2xl bg-amber-50 p-3 text-center text-sm text-amber-900">{th.game.nHint}</div>}

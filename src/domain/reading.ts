@@ -19,10 +19,11 @@ export const canType = (item: ContentItem, card: Pick<Card, 'state'> | undefined
 // Typed romaji or IME kana vs every valid reading. Long vowels and っ must be typed as written (toui ≠ とおい).
 // n before a vowel or y is ambiguous in romaji: n' and nn are right; a single n is accepted with a hint.
 export function checkReading(input: string, item: ContentItem): { ok: boolean; hint?: 'n' } {
-  const typed = input.trim().toLowerCase().replace(/\s+/g, '')
+  const typed = input.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '') // NFKC: full-width romaji
   if (!typed) return { ok: false }
   const valid = new Set([item.reading, ...(item.alt_readings ?? [])].map(norm))
-  if (valid.has(norm(typed)) || valid.has(norm(typed.replace(/nn(?=[aiueoy])/g, "n'")))) return { ok: true }
+  // nn = ん anywhere (IME habit): honn, sennsei, kinnyoubi.
+  if ([typed, typed.replace(/nn(?=[aiueoy])/g, "n'"), typed.replace(/nn/g, "n'")].some(t => valid.has(norm(t)))) return { ok: true }
   if (valid.has(norm(typed.replace(/n(?=[aiueoy])/g, "n'")))) return { ok: true, hint: 'n' }
   return { ok: false }
 }

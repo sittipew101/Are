@@ -40,6 +40,12 @@ describe('checkReading (PEDAGOGY §10.6 edge cases)', () => {
     expect(ok('ko-hi-', coffee).ok && ok('koohii', coffee).ok).toBe(true)
     expect(ok('kohi', coffee).ok).toBe(false)
   })
+  it('nn for every ん (IME habit) and full-width romaji are accepted', () => {
+    expect(ok('honn', item('本', 'ほん')).ok).toBe(true)
+    expect(ok('sennsei', item('先生', 'せんせい')).ok).toBe(true)
+    expect(ok('shinnbunn', item('新聞', 'しんぶん')).ok).toBe(true)
+    expect(ok('ｋｉｎｙｏｕｂｉ', item('金曜日', 'きんようび'))).toEqual({ ok: true, hint: 'n' })
+  })
   it('an empty answer is wrong', () => {
     expect(ok('  ', item('切手', 'きって')).ok).toBe(false)
   })

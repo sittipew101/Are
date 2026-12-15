@@ -110,6 +110,10 @@ describe('sessions (several a day)', () => {
     expect((await db.days.get('2026-12-16'))!.minutes).toBe(67.5)
     expect((await db.days.get('2026-12-16'))!.questDone).toBe(true)
   })
+  it('a session never plans more than what is left of a small daily budget', async () => {
+    await repo.updateProfile({ minutesPerDay: 10, sessionMinutes: 50 })
+    expect((await repo.sessionQuest(now)).estMinutes).toBeLessThanOrEqual(10)
+  })
   it("each session takes today's new items not yet introduced, and brings back what was missed once it is due", async () => {
     await repo.updateProfile({ sessionMinutes: 50 })
     const day = await repo.getTodayQuest(now)

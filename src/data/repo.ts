@@ -78,7 +78,11 @@ export const nextDueAt = async (now = new Date()) => (await db.cards.where('due'
 export async function sessionQuest(now = new Date()): Promise<Quest> {
   const day = await getTodayQuest(now)
   const { profile, input } = await planContext(now)
-  return planSession(input, profile.sessionMinutes ?? SESSION_MINUTES, day.newItems)
+  // Until the day is done a session fits what is left of the daily minutes; after that, a full extra session.
+  const studied = (await db.days.get(dayKey(now)))?.minutes ?? 0
+  const session = profile.sessionMinutes ?? SESSION_MINUTES
+  const left = profile.minutesPerDay - studied
+  return planSession(input, left > 0 ? Math.min(session, left) : session, day.newItems)
 }
 
 export async function quickQuest(now = new Date()): Promise<Quest> {

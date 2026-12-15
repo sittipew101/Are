@@ -78,3 +78,22 @@
 - The cap is applied on the day of the ready date (0 days left gives the 3-day floor) and after it (no cap).
 - Type-the-reading with IME composition: Enter during composition must not submit.
 - An item graded Again in the check round must not be graded a third time in the same session.
+
+## Review fixes and rulings
+- **Fixed (Important):**
+  - TypeReading keeps focus for the next word (keyed input, readOnly instead of disabled).
+  - "nn" is accepted for every ん (honn, sennsei), and full-width romaji is accepted (NFKC).
+  - Safari's IME-confirm Enter (keyCode 229) doesn't submit.
+  - Listen rounds speak the reading (上 うえ, 一日 ついたち), not the spelling.
+  - New-item rounds sit between the two halves of the reviews, so their match and check rounds are separated.
+  - The シ/ツ mnemonics now describe the stroke layout correctly; エ, チ, わ and カ are reworded.
+- **Fixed (Minor):**
+  - "Every third typeable" now counts among typeable reviews.
+  - A session fits what is left of the daily minutes.
+  - Swiping the app away still counts the session (pagehide).
+  - "Come back at" shows the date when it isn't today.
+- **Ruling:** the focus and small-budget tests passed before their fixes (jsdom keeps focus on disabled inputs; a fresh profile has no reviews), so those two fixes are verified by reading, not by a failing test.
+- **Deferred:**
+  - placement due dates aren't capped by a ready date less than 7 days away
+  - `relatedWords` will mix levels once N4 exists
+  - a blank screen of up to 1 s while the voice check runs

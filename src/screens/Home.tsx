@@ -127,7 +127,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
               </button>
             ) : (
               <div className="mt-4 text-center font-semibold">
-                {day?.questDone ? th.home.questDone : nextDue ? th.home.nothingNow(nextDue.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })) : th.home.nothingToday}
+                {day?.questDone ? th.home.questDone : nextDue ? th.home.nothingNow(nextDue.toLocaleString('th-TH', dayKey(nextDue) === today ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) : th.home.nothingToday}
               </div>
             )}
             {!!day?.sessions && !day.questDone && todo > 0 && <p className="mt-3 text-xs opacity-80">☕ {th.home.breakHint}</p>}

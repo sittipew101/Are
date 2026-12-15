@@ -68,6 +68,9 @@ export function Session({ quest, onExit }: Props) {
     return ok
   }, [])
 
+  // Closing or swiping the app away still counts the session's minutes.
+  useEffect(() => { window.addEventListener('pagehide', finish); return () => window.removeEventListener('pagehide', finish) }, [finish])
+
   // Idempotent per round: a game may call onDone twice (e.g. timer + last answer).
   const next = useCallback((from: number) => setRound(r => (r === from ? r + 1 : r)), [])
   const current = rounds[round]
