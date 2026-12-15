@@ -42,3 +42,18 @@ describe('Home: several sessions a day', () => {
     await screen.findByRole('button', { name: /เริ่มเซสชัน/ })
   })
 })
+
+describe('Home: data removed while loading (reset in Settings)', () => {
+  it('does not throw after the profile is gone', async () => {
+    const errors: unknown[] = []
+    const onRejection = (e: unknown) => errors.push(e)
+    process.on('unhandledRejection', onRejection)
+    await createProfile({ targetDate: addDays(dayKey(), 30), minutesPerDay: 30, startLevel: 'zero' })
+    const { unmount } = render(<Home profile={(await getProfile())!} onStart={() => {}} onQuick={() => {}} onSettings={() => {}} />)
+    await db.profile.clear()
+    unmount()
+    await new Promise(r => setTimeout(r, 300))
+    process.off('unhandledRejection', onRejection)
+    expect(errors).toEqual([])
+  })
+})
