@@ -1,4 +1,5 @@
 // The only module that touches storage. Swap its internals for a backend later; keep the signatures.
+import { calibrate } from '../domain/calibrate'
 import { Rating, type Grade } from 'ts-fsrs'
 import { db, type DayRecord, type Profile, type Settings, type StartLevel } from './db'
 import { allItems, itemById } from '../content'
@@ -41,6 +42,7 @@ async function planContext(now: Date) {
       recentLogs: logs.filter(l => l.game !== 'placement').slice(-50),
       unlockedWorlds: unlockedWorlds(allItems.filter(i => i.jlpt_level === (profile.level ?? 5)), cards, logs, profile.settings.unlockThreshold), now,
       level: profile.level ?? 5,
+      worlds: calibrate(logs.filter(l => l.game !== 'placement')),
     },
   }
 }

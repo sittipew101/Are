@@ -166,7 +166,7 @@ jobs:
   deploy:
     name: deploy dashboard
     needs: [build, summary]
-    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.summary.result == 'success' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.result == 'success' && needs.summary.result == 'success' }}
     runs-on: ubuntu-latest
     concurrency:
       group: gh-pages

@@ -1,5 +1,5 @@
 import { addDays, daysBetween } from './dates'
-import { REVIEWS_PER_ITEM, remainingByWorld, worldInfo, WORLDS } from './syllabus'
+import { remainingByWorld, skillMinutes, WORLDS, type WorldInfo } from './syllabus'
 import type { ContentItem, Mistake, UserCard } from './types'
 import { canType } from './reading'
 
@@ -17,7 +17,10 @@ export interface PlanInput {
   unlockedWorlds: number[]
   now: Date
   level?: number // active JLPT level: new items come only from it; reviews cover every level (default 5)
+  worlds?: WorldInfo[] // minutes per item, calibrated from your answer times (default: the estimates)
 }
+
+const infoOf = (p: PlanInput, world: number) => (p.worlds ?? WORLDS)[world - 1]
 
 export interface Quest {
   reviews: string[]
@@ -42,12 +45,11 @@ export function difficultyOf(logs: { correct: boolean }[]): Difficulty {
   return acc < 0.7 ? 'easy' : acc > 0.9 ? 'hard' : 'normal'
 }
 
-const remainingLoad = (remaining: Map<number, number>) =>
-  WORLDS.reduce((s, w) => s + remaining.get(w.world)! * (w.minNew + REVIEWS_PER_ITEM * w.minReview), 0)
+const sum = (m: Map<number, number>) => [...m.values()].reduce((a, b) => a + b, 0)
 
 // Minutes/day needed to finish the whole syllabus by targetDate (same formula as the feasibility check).
-export function requiredMinutesPerDay(items: ContentItem[], introduced: (id: string) => boolean, today: string, targetDate: string): number {
-  return remainingLoad(remainingByWorld(items, introduced)) / Math.max(1, daysBetween(today, targetDate))
+export function requiredMinutesPerDay(items: ContentItem[], introduced: (id: string) => boolean, today: string, targetDate: string, worlds = WORLDS): number {
+  return sum(skillMinutes(items, introduced, true, worlds)) / Math.max(1, daysBetween(today, targetDate))
 }
 
 // Smallest option that covers the requirement, or null if none does.
@@ -58,7 +60,7 @@ export const pickMinutes = (required: number, options: number[]): number | null 
 // budget so a backlog spreads out), then Mistake Bank items.
 function reviewsAndMistakes(p: PlanInput, budget: number, reviewShare: number) {
   const byId = new Map(p.items.map(i => [i.id, i]))
-  const reviewCost = (id: string) => worldInfo(byId.get(id)?.world ?? 1).minReview
+  const reviewCost = (id: string) => infoOf(p, byId.get(id)?.world ?? 1).minReview
   let used = 0
   const reviews: string[] = []
   const due = Object.values(p.cards)
@@ -91,7 +93,7 @@ export function planSession(p: PlanInput, sessionMinutes: number, dayNew: string
   const newItems: string[] = []
   let total = used
   for (const id of pending) {
-    const cost = worldInfo(byId.get(id)?.world ?? 1).minNew
+    const cost = infoOf(p, byId.get(id)?.world ?? 1).minNew
     if (total + cost > sessionMinutes + EPS) break
     newItems.push(id)
     total += cost
@@ -114,12 +116,12 @@ export function planDay(p: PlanInput): Quest {
   const newItems: string[] = []
   let newMinutes = 0
   if (!p.quick && !maintenance) {
-    const remainingNewMin = WORLDS.reduce((s, w) => s + remaining.get(w.world)! * w.minNew, 0)
+    const remainingNewMin = (p.worlds ?? WORLDS).reduce((s, w) => s + remaining.get(w.world)! * w.minNew, 0)
     const target = (remainingNewMin / daysLeft) * FACTOR[difficulty]
     for (const it of levelItems) {
       if (newMinutes >= target - EPS) break
       if (it.id in p.cards || !p.unlockedWorlds.includes(it.world)) continue
-      const cost = worldInfo(it.world).minNew
+      const cost = infoOf(p, it.world).minNew
       if (used + newMinutes + cost > budget + EPS) break
       newItems.push(it.id)
       newMinutes += cost
@@ -127,7 +129,7 @@ export function planDay(p: PlanInput): Quest {
   }
 
   // 4. Feasibility of finishing the whole syllabus by the target date.
-  const load = remainingLoad(remaining)
+  const load = sum(skillMinutes(levelItems, id => id in p.cards, level === 5, p.worlds))
   const requiredPerDay = load / daysLeft
   const ok = maintenance || requiredPerDay <= p.minutesPerDay + EPS
   const feasibility = ok
