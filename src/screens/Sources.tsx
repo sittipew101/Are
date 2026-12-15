@@ -5,6 +5,7 @@ const SOURCES = [
   { name: 'JMdict', what: th.sources.jmdict, url: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project', license: 'CC BY-SA 4.0' },
   { name: 'KANJIDIC2', what: th.sources.kanjidic, url: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', license: 'CC BY-SA 4.0' },
   { name: 'JLPT N5 list — Jonathan Waller', what: th.sources.waller, url: 'https://www.tanos.co.uk/jlpt/', license: 'CC BY' },
+  { name: 'yomitan-jlpt-vocab — stephenmk', what: th.sources.yomitan, url: 'https://github.com/stephenmk/yomitan-jlpt-vocab', license: 'CC BY-SA 4.0' },
   { name: 'Tatoeba (Tanaka Corpus)', what: th.sources.tatoeba, url: 'https://tatoeba.org/', license: 'CC BY 2.0 FR' },
 ]
 

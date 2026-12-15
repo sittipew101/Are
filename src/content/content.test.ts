@@ -31,7 +31,7 @@ describe('kana content', () => {
 
 describe('world 2 content (vocab + kanji)', () => {
   it('has the N5 words and the 103 old-level-4 kanji', () => {
-    expect(world2.filter(i => i.type === 'vocab')).toHaveLength(667)
+    expect(world2.filter(i => i.type === 'vocab')).toHaveLength(665)
     expect(world2.filter(i => i.type === 'kanji')).toHaveLength(103)
   })
   it('has unique ids and every field a game needs', () => {
@@ -45,6 +45,18 @@ describe('world 2 content (vocab + kanji)', () => {
   it('has a Thai draft for every item, flagged unverified', () => {
     expect(Object.keys(drafts).sort()).toEqual(world2.map(i => i.id).sort())
     expect(world2.every(i => i.meaning_th && i.th_unverified)).toBe(true)
+  })
+  it('shows each prompt once, except homographs whose meanings differ', () => {
+    const byPrompt = new Map<string, string[]>()
+    for (const i of world2) byPrompt.set(i.type + i.japanese, [...(byPrompt.get(i.type + i.japanese) ?? []), i.reading])
+    // 2b must show the reading with these in meaning games
+    expect([...byPrompt].filter(([, r]) => r.length > 1)).toEqual([['vocab一日', ['いちにち', 'ついたち']], ['vocab方', ['かた', 'ほう']]])
+  })
+  it('uses standard spellings and learner-first readings', () => {
+    const word = (id: string) => world2.find(i => i.id === id)!
+    expect(['v-1532350', 'v-1253020', 'v-1589600', 'v-1546640'].map(id => word(id).japanese)).toEqual(['明るい', '鶏肉', '終わる', '要る'])
+    expect(['v-1579470', 'v-1319210', 'v-1577100', 'v-1311110'].map(id => word(id).reading)).toEqual(['よん', 'なな', 'なに', 'わたし'])
+    expect(world2.find(i => i.id === 'v-1628530')!.tags).toContain('pn') // これ is the pronoun, not "hey!"
   })
   it('places each kanji after the first word that uses it', () => {
     const at = new Map(world2.map((i, n) => [i.id, n]))

@@ -1,20 +1,21 @@
 // .cache/content/* + content/th-drafts.json → content/vocab.json (world 2, words and kanji in syllabus order).
 // Usage: node scripts/import/build.ts [--allow-missing]   (missing Thai drafts fail the build otherwise)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { applyDrafts, primaryKanjiReadings, exampleCount, groupRows, kanjiItem, parseCsv, syllabusOrder, vocabItem, type JmWord, type KdChar } from './n5.ts'
+import { applyDrafts, exampleCount, fixRows, groupRows, kanjiItem, parseCsv, primaryKanjiReadings, syllabusOrder, vocabItems, type JmWord, type KdChar } from './n5.ts'
 
 const DIR = '.cache/content'
 const json = (prefix: string) => JSON.parse(readFileSync(`${DIR}/${readdirSync(DIR).find(f => f.startsWith(prefix) && f.endsWith('.json'))}`, 'utf8'))
 
-const groups = groupRows(parseCsv(readFileSync(`${DIR}/n5.csv`, 'utf8')))
+const groups = groupRows(fixRows(parseCsv(readFileSync(`${DIR}/n5.csv`, 'utf8'))))
 const jm = new Map<string, JmWord>((json('jmdict-examples-eng').words as JmWord[]).map(w => [w.id, w]))
-const words = groups.map(g => {
-  const w = jm.get(g.seq)
-  if (!w) throw new Error(`JMdict entry ${g.seq} (${g.kana[0]}) not found`)
-  return { item: vocabItem(g, w), examples: exampleCount(w) }
+const kanjiChars = (json('kanjidic2-en').characters as KdChar[]).filter(c => c.misc.jlptLevel === 4)
+const kanji = kanjiChars.map(c => ({ item: kanjiItem(c), frequency: c.misc.frequency ?? 9999 }))
+const entries = groups.map(group => {
+  const word = jm.get(group.seq)
+  if (!word) throw new Error(`JMdict entry ${group.seq} (${group.kana[0]}) not found`)
+  return { group, word }
 })
-const kanji = (json('kanjidic2-en').characters as KdChar[]).filter(c => c.misc.jlptLevel === 4)
-  .map(c => ({ item: kanjiItem(c), frequency: c.misc.frequency ?? 9999 }))
+const words = vocabItems(entries, new Set(kanjiChars.map(c => c.literal))).map((item, n) => ({ item, examples: exampleCount(entries[n].word) }))
 
 const draftsFile = 'content/th-drafts.json'
 const drafts = existsSync(draftsFile) ? JSON.parse(readFileSync(draftsFile, 'utf8')) : {}

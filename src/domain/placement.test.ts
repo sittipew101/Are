@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import kana from '../../content/kana.json'
 import type { ContentItem } from './types'
-import { samplePlacement, knownItems, groupOf } from './placement'
+import { samplePlacement, placementSize, knownItems, groupOf } from './placement'
 
 const items = kana as ContentItem[]
 
@@ -26,5 +26,11 @@ describe('placement', () => {
     const kb = items.filter(i => groupOf(i) === 'katakana/basic')
     const results = kb.slice(0, 4).map((i, n) => ({ itemId: i.id, correct: n < 2 }))
     expect(knownItems(items, results).sort()).toEqual([kb[0].id, kb[1].id].sort())
+  })
+})
+
+describe('placementSize', () => {
+  it('counts the questions the test will ask', () => {
+    expect(placementSize(items, 4)).toBe(samplePlacement(items, 4, Math.random).length)
   })
 })

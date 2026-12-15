@@ -136,9 +136,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "４掛ける２は８だ。",
-    "en": "Four multiplied by two is eight.",
-    "source": "tatoeba:235225"
+    "ja": "１０円で電話がかけられますか。",
+    "en": "Can I make a phone call for ten yen?",
+    "source": "tatoeba:236074"
    }
   ],
   "meaning_th": "โทร (หา)",
@@ -182,12 +182,12 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "どうも、川口太郎です。",
-    "en": "Hi, I'm Taro Kawaguchi.",
-    "source": "tatoeba:201199"
+    "ja": "お土産を頂いてご親切にどうも。",
+    "en": "It is so nice of you to give me a present.",
+    "source": "tatoeba:226803"
    }
   ],
-  "meaning_th": "ขอบคุณ, มาก (คำพูดสั้น ๆ)",
+  "meaning_th": "ขอบคุณ (สั้น ๆ), สวัสดี",
   "th_unverified": true
  },
  {
@@ -232,9 +232,9 @@
   ],
   "examples": [
    {
-    "ja": "本当？いつ出たの？",
-    "en": "Oh, really? When did he leave?",
-    "source": "tatoeba:81570"
+    "ja": "その悪い知らせは残念ながら本当だ。",
+    "en": "The bad news is unfortunately true.",
+    "source": "tatoeba:212401"
    }
   ],
   "meaning_th": "จริง, ความจริง",
@@ -283,9 +283,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "ペンを取ってくれ。",
-    "en": "Pass me the pen.",
-    "source": "tatoeba:196596"
+    "ja": "新聞はいくつとっていますか。",
+    "en": "How many papers do you take?",
+    "source": "tatoeba:145145"
    }
   ],
   "meaning_th": "หยิบ, เอา, ได้รับ",
@@ -306,9 +306,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "これは悪い話ではないでしょう？",
-    "en": "This isn't an unappealing proposition, is it?",
-    "source": "tatoeba:74724"
+    "ja": "悪いけどお豆腐買ってきてくれない？",
+    "en": "I really shouldn't ask, but could you go get some tofu for me?",
+    "source": "tatoeba:191502"
    }
   ],
   "meaning_th": "ไม่ดี, เลว",
@@ -377,9 +377,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "あの人は口と腹が反対だ。",
-    "en": "He says one thing and means another.",
-    "source": "tatoeba:230723"
+    "ja": "外米はぼそぼそしていて、日本人の口には合わない。",
+    "en": "Foreign rice is hard and tasteless, and doesn't appeal to the Japanese palate.",
+    "source": "tatoeba:76274"
    }
   ],
   "meaning_th": "ปาก",
@@ -430,9 +430,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "両手をあげろ！",
-    "en": "Hands up!",
-    "source": "tatoeba:78077"
+    "ja": "彼に本をあげたの。",
+    "en": "I gave him the book.",
+    "source": "tatoeba:119074"
    }
   ],
   "meaning_th": "ให้ (เราให้คนอื่น)",
@@ -453,9 +453,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "用意はいいかい。",
-    "en": "Are you ready?",
-    "source": "tatoeba:78865"
+    "ja": "今日までいい天気でした。",
+    "en": "The weather has been good until today.",
+    "source": "tatoeba:171478"
    }
   ],
   "meaning_th": "ดี",
@@ -499,9 +499,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "鉛筆の先が丸くなった。",
-    "en": "The point of the pencil has become dull.",
-    "source": "tatoeba:188626"
+    "ja": "先の事など誰にも予想できない。",
+    "en": "You never can tell what'll happen in the future.",
+    "source": "tatoeba:141906"
    }
   ],
   "meaning_th": "ข้างหน้า, ก่อนหน้า, ปลาย",
@@ -551,9 +551,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "話を聞かせてくれ。",
-    "en": "I want a full report though.",
-    "source": "tatoeba:77142"
+    "ja": "人の話に水を差さないでくれ。",
+    "en": "Don't throw a wet blanket over our conversation.",
+    "source": "tatoeba:144570"
    }
   ],
   "meaning_th": "เรื่อง, การพูดคุย",
@@ -700,9 +700,9 @@
   ],
   "examples": [
    {
-    "ja": "それはあまり価値がない。",
-    "en": "It's not worth much.",
-    "source": "tatoeba:205558"
+    "ja": "この手の本はあまり読まない。",
+    "en": "I don't read this kind of book much.",
+    "source": "tatoeba:221356"
    }
   ],
   "meaning_th": "ไม่ค่อย…",
@@ -737,8 +737,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "出",
-  "reading": "しゅつ",
-  "romaji": "shutsu",
+  "reading": "で",
+  "romaji": "de",
   "meaning_en": "exit, leave, go out",
   "tags": [
    "kanji",
@@ -759,9 +759,9 @@
    ]
   },
   "alt_readings": [
-   "で",
    "だ",
    "い",
+   "しゅつ",
    "すい"
   ],
   "meaning_th": "ออก",
@@ -782,9 +782,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼の命が危ない。",
-    "en": "His life is in danger.",
-    "source": "tatoeba:2432348"
+    "ja": "火は非常に危ない。",
+    "en": "Fire is very dangerous.",
+    "source": "tatoeba:186727"
    }
   ],
   "meaning_th": "อันตราย",
@@ -797,7 +797,7 @@
   "japanese": "より",
   "reading": "より",
   "romaji": "yori",
-  "meaning_en": "used for comparison.",
+  "meaning_en": "used for comparison",
   "tags": [
    "vocab",
    "prt"
@@ -805,9 +805,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "私は金よりむしろ名誉を選ぶ。",
-    "en": "I would choose honor before money.",
-    "source": "tatoeba:157565"
+    "ja": "もうこれよりほかに手はない。",
+    "en": "There's no other way than this now.",
+    "source": "tatoeba:194478"
    }
   ],
   "meaning_th": "กว่า (ใช้เปรียบเทียบ)",
@@ -854,9 +854,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "いい手が配られた。",
-    "en": "I was dealt a good hand.",
-    "source": "tatoeba:229352"
+    "ja": "ここに手のないナベがある。",
+    "en": "Here is a pan without handles.",
+    "source": "tatoeba:224417"
    }
   ],
   "meaning_th": "มือ",
@@ -910,9 +910,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "またエンジンがかかった。",
-    "en": "The engine started again.",
-    "source": "tatoeba:195520"
+    "ja": "駅へ着くのに５分かかった。",
+    "en": "It took five minutes to get to the station.",
+    "source": "tatoeba:188867"
    }
   ],
   "meaning_th": "ใช้ (เวลา/เงิน)",
@@ -1060,9 +1060,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "愛犬の病気は重かった。",
-    "en": "My pet dog was seriously ill.",
-    "source": "tatoeba:191539"
+    "ja": "前途に苦難があるという思いで彼の心は重かった。",
+    "en": "A sense of trouble ahead oppressed his spirits.",
+    "source": "tatoeba:140940"
    }
   ],
   "meaning_th": "หนัก",
@@ -1154,27 +1154,26 @@
   "th_unverified": true
  },
  {
-  "id": "v-1219980",
+  "id": "v-1000580",
   "type": "vocab",
   "world": 2,
-  "japanese": "いくら",
-  "reading": "いくら",
-  "romaji": "ikura",
-  "meaning_en": "how much?",
+  "japanese": "あれ",
+  "reading": "あれ",
+  "romaji": "are",
+  "meaning_en": "that",
   "tags": [
    "vocab",
-   "n",
-   "adv"
+   "pn"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "入場料はいくらですか。",
-    "en": "How much is the entrance fee?",
-    "source": "tatoeba:122062"
+    "ja": "あれなら絶対大丈夫！",
+    "en": "Yeah, she must be the sure thing!",
+    "source": "tatoeba:229746"
    }
   ],
-  "meaning_th": "เท่าไร (ราคา)",
+  "meaning_th": "อันโน้น, นั่น",
   "th_unverified": true
  },
  {
@@ -1193,9 +1192,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "潮が引いている。",
-    "en": "The tide is on the ebb.",
-    "source": "tatoeba:126148"
+    "ja": "彼女は戸を引いて開けた。",
+    "en": "She pulled the door open.",
+    "source": "tatoeba:90192"
    }
   ],
   "meaning_th": "ดึง",
@@ -1216,9 +1215,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "この本は面白い読み物です。",
-    "en": "This book makes pleasant reading.",
-    "source": "tatoeba:219537"
+    "ja": "新聞には何も面白いことは載っていない。",
+    "en": "There is nothing interesting in the newspaper.",
+    "source": "tatoeba:145177"
    }
   ],
   "meaning_th": "น่าสนใจ, สนุก, ตลก",
@@ -1245,6 +1244,30 @@
    }
   ],
   "meaning_th": "เสมอ, ทุกที",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1219980",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "いくら",
+  "reading": "いくら",
+  "romaji": "ikura",
+  "meaning_en": "how much?",
+  "tags": [
+   "vocab",
+   "n",
+   "adv"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "このハンカチはいくらですか。",
+    "en": "How much is this handkerchief?",
+    "source": "tatoeba:223306"
+   }
+  ],
+  "meaning_th": "เท่าไร (ราคา)",
   "th_unverified": true
  },
  {
@@ -1302,29 +1325,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1201190",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "海",
-  "reading": "うみ",
-  "romaji": "umi",
-  "meaning_en": "sea",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "海は静かだった。",
-    "en": "The ocean was calm.",
-    "source": "tatoeba:185090"
-   }
-  ],
-  "meaning_th": "ทะเล",
-  "th_unverified": true
- },
- {
   "id": "v-1597890",
   "type": "vocab",
   "world": 2,
@@ -1366,9 +1366,9 @@
   ],
   "examples": [
    {
-    "ja": "私は気が短いし、口も軽い男だ。",
-    "en": "I'm short-tempered, and a loose-tongued man.",
-    "source": "tatoeba:74010"
+    "ja": "私は軽く肩を触れられるのを感じた。",
+    "en": "I felt a light touch on my shoulder.",
+    "source": "tatoeba:157365"
    }
   ],
   "meaning_th": "เบา",
@@ -1398,6 +1398,29 @@
    }
   ],
   "meaning_th": "ครับ/ค่ะ, ใช่",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1201190",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "海",
+  "reading": "うみ",
+  "romaji": "umi",
+  "meaning_en": "sea",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "海は静かだった。",
+    "en": "The ocean was calm.",
+    "source": "tatoeba:185090"
+   }
+  ],
+  "meaning_th": "ทะเล",
   "th_unverified": true
  },
  {
@@ -1520,6 +1543,108 @@
   "th_unverified": true
  },
  {
+  "id": "v-1495770",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "つける",
+  "reading": "つける",
+  "romaji": "tsukeru",
+  "meaning_en": "to turn on",
+  "tags": [
+   "vocab",
+   "v1",
+   "vt",
+   "usually-kana"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "電気をつけて下さい。",
+    "en": "Please turn on the light.",
+    "source": "tatoeba:124843"
+   }
+  ],
+  "meaning_th": "เปิด (ไฟ/เครื่อง), ติด",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1532350",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "明るい",
+  "reading": "あかるい",
+  "romaji": "akarui",
+  "meaning_en": "bright",
+  "tags": [
+   "vocab",
+   "adj-i"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "ダイヤは明るく光った。",
+    "en": "The diamond shone brightly.",
+    "source": "tatoeba:203874"
+   }
+  ],
+  "meaning_th": "สว่าง, ร่าเริง",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1415000",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "大変",
+  "reading": "たいへん",
+  "romaji": "taihen",
+  "meaning_en": "difficult situation",
+  "tags": [
+   "vocab",
+   "adv"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "１日中歩き回って大変疲れた。",
+    "en": "I am dead tired from walking around all day.",
+    "source": "tatoeba:235685"
+   }
+  ],
+  "meaning_th": "แย่แล้ว, ลำบาก, มาก ๆ",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-大",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "大",
+  "reading": "おお",
+  "romaji": "oo",
+  "meaning_en": "large, big",
+  "tags": [
+   "kanji",
+   "strokes-3"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ダイ",
+    "タイ"
+   ],
+   "kun": [
+    "おお",
+    "おお.きい",
+    "おお.いに"
+   ]
+  },
+  "alt_readings": [
+   "だい",
+   "たい"
+  ],
+  "meaning_th": "ใหญ่",
+  "th_unverified": true
+ },
+ {
   "id": "v-1184140",
   "type": "vocab",
   "world": 2,
@@ -1587,108 +1712,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1495770",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "つける",
-  "reading": "つける",
-  "romaji": "tsukeru",
-  "meaning_en": "to turn on",
-  "tags": [
-   "vocab",
-   "v1",
-   "vt",
-   "usually-kana"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "電気をつけて下さい。",
-    "en": "Please turn on the light.",
-    "source": "tatoeba:124843"
-   }
-  ],
-  "meaning_th": "เปิด (ไฟ/เครื่อง), ติด",
-  "th_unverified": true
- },
- {
-  "id": "v-1532350",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "明い",
-  "reading": "あかるい",
-  "romaji": "akarui",
-  "meaning_en": "bright",
-  "tags": [
-   "vocab",
-   "adj-i"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "ダイヤは明るく光った。",
-    "en": "The diamond shone brightly.",
-    "source": "tatoeba:203874"
-   }
-  ],
-  "meaning_th": "สว่าง, ร่าเริง",
-  "th_unverified": true
- },
- {
-  "id": "v-1415000",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "大変",
-  "reading": "たいへん",
-  "romaji": "taihen",
-  "meaning_en": "difficult situation",
-  "tags": [
-   "vocab",
-   "adv"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "１日中歩き回って大変疲れた。",
-    "en": "I am dead tired from walking around all day.",
-    "source": "tatoeba:235685"
-   }
-  ],
-  "meaning_th": "แย่แล้ว, ลำบาก, มาก ๆ",
-  "th_unverified": true
- },
- {
-  "id": "kj-大",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "大",
-  "reading": "だい",
-  "romaji": "dai",
-  "meaning_en": "large, big",
-  "tags": [
-   "kanji",
-   "strokes-3"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ダイ",
-    "タイ"
-   ],
-   "kun": [
-    "おお",
-    "おお.きい",
-    "おお.いに"
-   ]
-  },
-  "alt_readings": [
-   "おお",
-   "たい"
-  ],
-  "meaning_th": "ใหญ่",
-  "th_unverified": true
- },
- {
   "id": "v-2147990",
   "type": "vocab",
   "world": 2,
@@ -1703,38 +1726,12 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼はいすの背にもたれている。",
-    "en": "He is leaning on the back of the chair.",
-    "source": "tatoeba:114666"
+    "ja": "トムはジャックと背が同じくらいだ。",
+    "en": "Tom is as tall as Jack.",
+    "source": "tatoeba:200083"
    }
   ],
   "meaning_th": "ความสูง (ร่างกาย), หลัง",
-  "th_unverified": true
- },
- {
-  "id": "v-1006780",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "そちら",
-  "reading": "そちら",
-  "romaji": "sochira",
-  "meaning_en": "over there",
-  "tags": [
-   "vocab",
-   "pn"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "そっち"
-  ],
-  "examples": [
-   {
-    "ja": "そっちの生活はどうだい？",
-    "en": "How are things for you up there?",
-    "source": "tatoeba:213468"
-   }
-  ],
-  "meaning_th": "ทางนั้น, คนนั้น (สุภาพ)",
   "th_unverified": true
  },
  {
@@ -1753,9 +1750,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は車を持っている。",
-    "en": "He has a car.",
-    "source": "tatoeba:104634"
+    "ja": "秘密の会合をもった。",
+    "en": "We had a secret meeting.",
+    "source": "tatoeba:85854"
    }
   ],
   "meaning_th": "ถือ, มี",
@@ -1808,55 +1805,29 @@
   "th_unverified": true
  },
  {
-  "id": "v-2846738",
+  "id": "v-1006780",
   "type": "vocab",
   "world": 2,
-  "japanese": "何",
-  "reading": "なん",
-  "romaji": "nan",
-  "meaning_en": "what",
+  "japanese": "そちら",
+  "reading": "そちら",
+  "romaji": "sochira",
+  "meaning_en": "over there",
   "tags": [
    "vocab",
    "pn"
   ],
   "jlpt_level": 5,
+  "alt_readings": [
+   "そっち"
+  ],
   "examples": [
    {
-    "ja": "ここの家、何匹猫がいるの？",
-    "en": "How many cats are there in this house?",
-    "source": "tatoeba:224370"
+    "ja": "そっちの生活はどうだい？",
+    "en": "How are things for you up there?",
+    "source": "tatoeba:213468"
    }
   ],
-  "meaning_th": "อะไร",
-  "th_unverified": true
- },
- {
-  "id": "kj-何",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "何",
-  "reading": "なに",
-  "romaji": "nani",
-  "meaning_en": "what",
-  "tags": [
-   "kanji",
-   "strokes-7"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "カ"
-   ],
-   "kun": [
-    "なに",
-    "なん"
-   ]
-  },
-  "alt_readings": [
-   "なん",
-   "か"
-  ],
-  "meaning_th": "อะไร",
+  "meaning_th": "ทางนั้น, คนนั้น (สุภาพ)",
   "th_unverified": true
  },
  {
@@ -2062,8 +2033,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "立",
-  "reading": "りつ",
-  "romaji": "ritsu",
+  "reading": "た",
+  "romaji": "ta",
   "meaning_en": "stand up, rise, set up",
   "tags": [
    "kanji",
@@ -2087,9 +2058,9 @@
    ]
   },
   "alt_readings": [
-   "た",
    "たて",
    "だ",
+   "りつ",
    "りゅう",
    "りっとる"
   ],
@@ -2124,8 +2095,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "高",
-  "reading": "こう",
-  "romaji": "kou",
+  "reading": "たか",
+  "romaji": "taka",
   "meaning_en": "tall, high, expensive",
   "tags": [
    "kanji",
@@ -2145,8 +2116,8 @@
    ]
   },
   "alt_readings": [
-   "たか",
-   "だか"
+   "だか",
+   "こう"
   ],
   "meaning_th": "สูง, แพง",
   "th_unverified": true
@@ -2218,9 +2189,9 @@
   ],
   "examples": [
    {
-    "ja": "あちらが私の待っていた人です。",
-    "en": "That's the person I've been waiting for.",
-    "source": "tatoeba:234351"
+    "ja": "あちらに着いたら手紙をください。",
+    "en": "Please write to me when you get there.",
+    "source": "tatoeba:234350"
    }
   ],
   "meaning_th": "ทางโน้น, ที่โน่น",
@@ -2265,9 +2236,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼に長い手紙を書いた。",
-    "en": "I wrote a long letter to him.",
-    "source": "tatoeba:118529"
+    "ja": "だんだん日が長くなっています。",
+    "en": "The days are getting longer and longer.",
+    "source": "tatoeba:203060"
    }
   ],
   "meaning_th": "ยาว",
@@ -2278,8 +2249,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "長",
-  "reading": "ちょう",
-  "romaji": "chou",
+  "reading": "なが",
+  "romaji": "naga",
   "meaning_en": "long, leader, superior",
   "tags": [
    "kanji",
@@ -2296,8 +2267,8 @@
    ]
   },
   "alt_readings": [
-   "なが",
-   "おさ"
+   "おさ",
+   "ちょう"
   ],
   "meaning_th": "ยาว, หัวหน้า",
   "th_unverified": true
@@ -2455,9 +2426,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "切らないでよ！",
-    "en": "Don't hang up!",
-    "source": "tatoeba:142115"
+    "ja": "指を切りました。",
+    "en": "I just cut my finger.",
+    "source": "tatoeba:168244"
    }
   ],
   "meaning_th": "ตัด",
@@ -2478,9 +2449,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "子供は成長が早い。",
-    "en": "Children grow very quickly.",
-    "source": "tatoeba:168525"
+    "ja": "今年は春の訪れが早かった。",
+    "en": "Spring has come early this year.",
+    "source": "tatoeba:171315"
    }
   ],
   "meaning_th": "เร็ว (เช้า, แต่เนิ่น ๆ)",
@@ -2514,8 +2485,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "少",
-  "reading": "しょう",
-  "romaji": "shou",
+  "reading": "すこ",
+  "romaji": "suko",
   "meaning_en": "few, little",
   "tags": [
    "kanji",
@@ -2533,7 +2504,7 @@
   },
   "alt_readings": [
    "すく",
-   "すこ"
+   "しょう"
   ],
   "meaning_th": "น้อย",
   "th_unverified": true
@@ -2623,9 +2594,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "お前はまだ「青い」な。",
-    "en": "You're still green.",
-    "source": "tatoeba:226939"
+    "ja": "なぜ空が青いか知っているか。",
+    "en": "Do you know why the sky is blue?",
+    "source": "tatoeba:199202"
    }
   ],
   "meaning_th": "สีฟ้า, สีน้ำเงิน, (สีเขียว)",
@@ -2638,7 +2609,7 @@
   "japanese": "では",
   "reading": "では",
   "romaji": "deha",
-  "meaning_en": "with that...",
+  "meaning_en": "with that..",
   "tags": [
    "vocab",
    "conj"
@@ -2669,9 +2640,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "日本人は鳥や虫の声を楽しむ。",
-    "en": "The Japanese enjoy the songs of birds and insects.",
-    "source": "tatoeba:122235"
+    "ja": "あなたの声が聞けてうれしいわ。",
+    "en": "I am happy to hear your voice.",
+    "source": "tatoeba:1142225"
    }
   ],
   "meaning_th": "เสียง (คน/สัตว์)",
@@ -2705,8 +2676,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "言",
-  "reading": "げん",
-  "romaji": "gen",
+  "reading": "い",
+  "romaji": "i",
   "meaning_en": "say, word",
   "tags": [
    "kanji",
@@ -2724,8 +2695,8 @@
    ]
   },
   "alt_readings": [
-   "い",
    "こと",
+   "げん",
    "ごん"
   ],
   "meaning_th": "พูด, คำ",
@@ -2748,9 +2719,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "夕食ができたよ。",
-    "en": "Dinner is ready.",
-    "source": "tatoeba:79116"
+    "ja": "どこに駐車できますか。",
+    "en": "Where can I park?",
+    "source": "tatoeba:200917"
    }
   ],
   "meaning_th": "ทำได้",
@@ -2772,9 +2743,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼女は服装にうるさい。",
-    "en": "She is particular about what she wears.",
-    "source": "tatoeba:86838"
+    "ja": "あの子はなんてうるさい子だろう。",
+    "en": "What a nuisance that child is!",
+    "source": "tatoeba:230966"
    }
   ],
   "meaning_th": "เสียงดัง, น่ารำคาญ",
@@ -2828,26 +2799,26 @@
   "th_unverified": true
  },
  {
-  "id": "v-1203250",
+  "id": "v-1628530",
   "type": "vocab",
   "world": 2,
-  "japanese": "外",
-  "reading": "そと",
-  "romaji": "soto",
-  "meaning_en": "outside",
+  "japanese": "これ",
+  "reading": "これ",
+  "romaji": "kore",
+  "meaning_en": "this",
   "tags": [
    "vocab",
-   "n"
+   "pn"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "うちはうち、そとはそと。",
-    "en": "Our house, our rules.",
-    "source": "tatoeba:74881"
+    "ja": "これは面白い本だよ。",
+    "en": "This is an interesting book.",
+    "source": "tatoeba:218077"
    }
   ],
-  "meaning_th": "ข้างนอก",
+  "meaning_th": "นี่, อันนี้",
   "th_unverified": true
  },
  {
@@ -2879,8 +2850,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "入",
-  "reading": "にゅう",
-  "romaji": "nyuu",
+  "reading": "はい",
+  "romaji": "hai",
   "meaning_en": "enter, insert",
   "tags": [
    "kanji",
@@ -2902,7 +2873,7 @@
   },
   "alt_readings": [
    "い",
-   "はい",
+   "にゅう",
    "じゅ"
   ],
   "meaning_th": "เข้า, ใส่",
@@ -2923,9 +2894,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "州知事は黒い金に手をつけました。",
-    "en": "The governor took the money out of a slush fund.",
-    "source": "tatoeba:148233"
+    "ja": "ナンシーはヘレンよりもほんのすこし色が黒い。",
+    "en": "Nancy is a shade darker than Helen.",
+    "source": "tatoeba:198990"
    }
   ],
   "meaning_th": "สีดำ",
@@ -2958,6 +2929,29 @@
   "th_unverified": true
  },
  {
+  "id": "v-1203250",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "外",
+  "reading": "そと",
+  "romaji": "soto",
+  "meaning_en": "outside",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "うちはうち、そとはそと。",
+    "en": "Our house, our rules.",
+    "source": "tatoeba:74881"
+   }
+  ],
+  "meaning_th": "ข้างนอก",
+  "th_unverified": true
+ },
+ {
   "id": "v-1549140",
   "type": "vocab",
   "world": 2,
@@ -2972,36 +2966,12 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は医者の卵だ。",
-    "en": "He's a future doctor.",
-    "source": "tatoeba:110043"
+    "ja": "卵は硬くゆでてください。",
+    "en": "Boil the eggs hard.",
+    "source": "tatoeba:78488"
    }
   ],
   "meaning_th": "ไข่",
-  "th_unverified": true
- },
- {
-  "id": "v-1242160",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "近く",
-  "reading": "ちかく",
-  "romaji": "chikaku",
-  "meaning_en": "near",
-  "tags": [
-   "vocab",
-   "n",
-   "adj-no"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "国会は近く解散するだろう。",
-    "en": "The Diet will soon be dissolved.",
-    "source": "tatoeba:173083"
-   }
-  ],
-  "meaning_th": "แถว ๆ, ใกล้ ๆ",
   "th_unverified": true
  },
  {
@@ -3020,9 +2990,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "梅雨はいつ明けるの？",
-    "en": "When will the rainy season be over?",
-    "source": "tatoeba:121513"
+    "ja": "彼は上着に焼け穴をあけた。",
+    "en": "He burned a hole in his coat.",
+    "source": "tatoeba:103999"
    }
   ],
   "meaning_th": "เปิด (ประตู/หน้าต่าง)",
@@ -3043,9 +3013,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "私は古い本を大切に保存している。",
-    "en": "I keep old books with care.",
-    "source": "tatoeba:157230"
+    "ja": "柔道では力より技のほうが大切である。",
+    "en": "In judo, technique is more important than strength.",
+    "source": "tatoeba:147997"
    }
   ],
   "meaning_th": "สำคัญ",
@@ -3075,6 +3045,30 @@
   "th_unverified": true
  },
  {
+  "id": "v-1242160",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "近く",
+  "reading": "ちかく",
+  "romaji": "chikaku",
+  "meaning_en": "near",
+  "tags": [
+   "vocab",
+   "n",
+   "adj-no"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "７時近くだ。学校へ行かなくては。",
+    "en": "It is close to seven o'clock. We have to go to school.",
+    "source": "tatoeba:234967"
+   }
+  ],
+  "meaning_th": "แถว ๆ, ใกล้ ๆ",
+  "th_unverified": true
+ },
+ {
   "id": "v-1009290",
   "type": "vocab",
   "world": 2,
@@ -3095,6 +3089,105 @@
    }
   ],
   "meaning_th": "อันไหน (จากหลายอัน)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1259290",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "見る",
+  "reading": "みる",
+  "romaji": "miru",
+  "meaning_en": "to see, to watch",
+  "tags": [
+   "vocab",
+   "v1",
+   "vt"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "テレビみようよ。",
+    "en": "Let's watch TV.",
+    "source": "tatoeba:201975"
+   }
+  ],
+  "meaning_th": "ดู, มอง",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-見",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "見",
+  "reading": "み",
+  "romaji": "mi",
+  "meaning_en": "see, hopes, chances",
+  "tags": [
+   "kanji",
+   "strokes-7"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ケン"
+   ],
+   "kun": [
+    "み.る",
+    "み.える",
+    "み.せる"
+   ]
+  },
+  "alt_readings": [
+   "けん"
+  ],
+  "meaning_th": "ดู, เห็น",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1236070",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "強い",
+  "reading": "つよい",
+  "romaji": "tsuyoi",
+  "meaning_en": "powerful",
+  "tags": [
+   "vocab",
+   "adj-i"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "象というものは強い動物である。",
+    "en": "An elephant is a strong animal.",
+    "source": "tatoeba:146313"
+   }
+  ],
+  "meaning_th": "แข็งแรง, เก่ง",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1010080",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "はい",
+  "reading": "はい",
+  "romaji": "hai",
+  "meaning_en": "yes",
+  "tags": [
+   "vocab",
+   "int"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "「もしもし、ブラウンさんですか」「はい、そうです」",
+    "en": "\"Hello, is this Mrs. Brown?\" \"Yes, this is Mrs. Brown.\"",
+    "source": "tatoeba:236422"
+   }
+  ],
+  "meaning_th": "ครับ/ค่ะ, ใช่",
   "th_unverified": true
  },
  {
@@ -3152,105 +3245,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1259290",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "見る",
-  "reading": "みる",
-  "romaji": "miru",
-  "meaning_en": "to see, to watch",
-  "tags": [
-   "vocab",
-   "v1",
-   "vt"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "着てみない？",
-    "en": "Why not try it on?",
-    "source": "tatoeba:126606"
-   }
-  ],
-  "meaning_th": "ดู, มอง",
-  "th_unverified": true
- },
- {
-  "id": "kj-見",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "見",
-  "reading": "けん",
-  "romaji": "ken",
-  "meaning_en": "see, hopes, chances",
-  "tags": [
-   "kanji",
-   "strokes-7"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ケン"
-   ],
-   "kun": [
-    "み.る",
-    "み.える",
-    "み.せる"
-   ]
-  },
-  "alt_readings": [
-   "み"
-  ],
-  "meaning_th": "ดู, เห็น",
-  "th_unverified": true
- },
- {
-  "id": "v-1236070",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "強い",
-  "reading": "つよい",
-  "romaji": "tsuyoi",
-  "meaning_en": "powerful",
-  "tags": [
-   "vocab",
-   "adj-i"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "この布地は洗濯に強い。",
-    "en": "This material will stand up to lots of washings.",
-    "source": "tatoeba:220072"
-   }
-  ],
-  "meaning_th": "แข็งแรง, เก่ง",
-  "th_unverified": true
- },
- {
-  "id": "v-1010080",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "はい",
-  "reading": "はい",
-  "romaji": "hai",
-  "meaning_en": "yes",
-  "tags": [
-   "vocab",
-   "int"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "はいどうぞ、君が飛行機の中で読む雑誌です。",
-    "en": "Here's a magazine for you to read in the plane.",
-    "source": "tatoeba:198338"
-   }
-  ],
-  "meaning_th": "ครับ/ค่ะ, ใช่",
-  "th_unverified": true
- },
- {
   "id": "v-1577100",
   "type": "vocab",
   "world": 2,
@@ -3263,6 +3257,9 @@
    "pn"
   ],
   "jlpt_level": 5,
+  "alt_readings": [
+   "なん"
+  ],
   "examples": [
    {
     "ja": "今のアナウンスは何だったのですか。",
@@ -3274,26 +3271,32 @@
   "th_unverified": true
  },
  {
-  "id": "v-1463520",
-  "type": "vocab",
+  "id": "kj-何",
+  "type": "kanji",
   "world": 2,
-  "japanese": "肉",
-  "reading": "にく",
-  "romaji": "niku",
-  "meaning_en": "meat",
+  "japanese": "何",
+  "reading": "なに",
+  "romaji": "nani",
+  "meaning_en": "what",
   "tags": [
-   "vocab",
-   "n"
+   "kanji",
+   "strokes-7"
   ],
   "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "その動物は肉を常食としている。",
-    "en": "That animal feeds on flesh.",
-    "source": "tatoeba:207446"
-   }
+  "kanji_readings": {
+   "on": [
+    "カ"
+   ],
+   "kun": [
+    "なに",
+    "なん"
+   ]
+  },
+  "alt_readings": [
+   "なん",
+   "か"
   ],
-  "meaning_th": "เนื้อสัตว์",
+  "meaning_th": "อะไร",
   "th_unverified": true
  },
  {
@@ -3335,9 +3338,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は彼女の遠い親戚だ。",
-    "en": "He is a distant relation of hers.",
-    "source": "tatoeba:101069"
+    "ja": "彼の家はここから遠くない。",
+    "en": "His house is not far from here.",
+    "source": "tatoeba:117993"
    }
   ],
   "meaning_th": "ไกล",
@@ -3368,6 +3371,29 @@
   "th_unverified": true
  },
  {
+  "id": "v-1463520",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "肉",
+  "reading": "にく",
+  "romaji": "niku",
+  "meaning_en": "meat",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "その魚と肉を冷凍してください。",
+    "en": "Please freeze the fish and meat.",
+    "source": "tatoeba:211437"
+   }
+  ],
+  "meaning_th": "เนื้อสัตว์",
+  "th_unverified": true
+ },
+ {
   "id": "v-1093450",
   "type": "vocab",
   "world": 2,
@@ -3391,30 +3417,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1342540",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "初め",
-  "reading": "はじめ",
-  "romaji": "hajime",
-  "meaning_en": "beginning",
-  "tags": [
-   "vocab",
-   "n",
-   "adv"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "会うは別れの始め。",
-    "en": "To meet is to part.",
-    "source": "tatoeba:185457"
-   }
-  ],
-  "meaning_th": "ตอนแรก, เริ่มต้น",
-  "th_unverified": true
- },
- {
   "id": "v-1465610",
   "type": "vocab",
   "world": 2,
@@ -3430,9 +3432,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "お茶を入れますよ。",
-    "en": "I'll make tea for you.",
-    "source": "tatoeba:226834"
+    "ja": "もう少し砂糖を入れてください。",
+    "en": "Put in a little more sugar.",
+    "source": "tatoeba:194097"
    }
   ],
   "meaning_th": "ใส่, เอาเข้า",
@@ -3478,12 +3480,36 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "ゆっくりしてお茶でも飲んでいきませんか。",
-    "en": "Won't you stay for tea?",
-    "source": "tatoeba:192973"
+    "ja": "ゆっくりでも着実にやってゆけば勝負には勝つ。",
+    "en": "Slow and steady wins the race.",
+    "source": "tatoeba:192972"
    }
   ],
   "meaning_th": "ช้า ๆ, ตามสบาย",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1342540",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "初め",
+  "reading": "はじめ",
+  "romaji": "hajime",
+  "meaning_en": "beginning",
+  "tags": [
+   "vocab",
+   "n",
+   "adv"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "会うは別れの始め。",
+    "en": "To meet is to part.",
+    "source": "tatoeba:185457"
+   }
+  ],
+  "meaning_th": "ตอนแรก, เริ่มต้น",
   "th_unverified": true
  },
  {
@@ -3507,32 +3533,6 @@
    }
   ],
   "meaning_th": "หนึ่งอัน, หนึ่งชิ้น",
-  "th_unverified": true
- },
- {
-  "id": "v-1576150",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "一人",
-  "reading": "ひとり",
-  "romaji": "hitori",
-  "meaning_en": "one person",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "いちにん"
-  ],
-  "examples": [
-   {
-    "ja": "私は一人の弟がいます。",
-    "en": "I have one brother.",
-    "source": "tatoeba:158458"
-   }
-  ],
-  "meaning_th": "คนเดียว, หนึ่งคน",
   "th_unverified": true
  },
  {
@@ -3583,30 +3583,55 @@
   "th_unverified": true
  },
  {
-  "id": "v-1000430",
+  "id": "v-1583250",
   "type": "vocab",
   "world": 2,
-  "japanese": "あの",
-  "reading": "あの",
-  "romaji": "ano",
-  "meaning_en": "um...",
+  "japanese": "いいえ",
+  "reading": "いいえ",
+  "romaji": "iie",
+  "meaning_en": "no",
   "tags": [
    "vocab",
    "int"
   ],
   "jlpt_level": 5,
   "alt_readings": [
-   "あのー",
-   "あのう"
+   "いえ"
   ],
   "examples": [
    {
-    "ja": "あの〜郵便局はどちらでしょうか。",
-    "en": "Uh..., where's the post office?",
-    "source": "tatoeba:231383"
+    "ja": "「机の中に本がありますか」「いいえ、ありません」",
+    "en": "\"Is there a book in the desk?\" \"No, there isn't.\"",
+    "source": "tatoeba:236367"
    }
   ],
-  "meaning_th": "เอ่อ…, นั่น (ที่อยู่ไกล)",
+  "meaning_th": "ไม่ใช่, เปล่า",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1576150",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "一人",
+  "reading": "ひとり",
+  "romaji": "hitori",
+  "meaning_en": "one person",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "いちにん"
+  ],
+  "examples": [
+   {
+    "ja": "私は一人の弟がいます。",
+    "en": "I have one brother.",
+    "source": "tatoeba:158458"
+   }
+  ],
+  "meaning_th": "คนเดียว, หนึ่งคน",
   "th_unverified": true
  },
  {
@@ -3630,30 +3655,6 @@
    }
   ],
   "meaning_th": "กลางวัน, เที่ยง",
-  "th_unverified": true
- },
- {
-  "id": "v-1120410",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "ページ",
-  "reading": "ページ",
-  "romaji": "peeji",
-  "meaning_en": "page",
-  "tags": [
-   "vocab",
-   "n",
-   "ctr"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "もう３ページ残っている。",
-    "en": "I have three more pages to go.",
-    "source": "tatoeba:194523"
-   }
-  ],
-  "meaning_th": "หน้า (หนังสือ)",
   "th_unverified": true
  },
  {
@@ -3688,8 +3689,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "行",
-  "reading": "こう",
-  "romaji": "kou",
+  "reading": "い",
+  "romaji": "i",
   "meaning_en": "going, journey, carry out",
   "tags": [
    "kanji",
@@ -3714,12 +3715,12 @@
    ]
   },
   "alt_readings": [
-   "い",
    "ゆ",
    "ゆき",
    "いき",
    "おこな",
    "おこ",
+   "こう",
    "ぎょう",
    "あん"
   ],
@@ -3753,31 +3754,50 @@
   "th_unverified": true
  },
  {
-  "id": "v-2847612",
+  "id": "v-2845606",
   "type": "vocab",
   "world": 2,
-  "japanese": "あれ",
-  "reading": "あれ",
-  "romaji": "are",
-  "meaning_en": "that",
+  "japanese": "いかが",
+  "reading": "いかが",
+  "romaji": "ikaga",
+  "meaning_en": "how",
   "tags": [
    "vocab",
-   "int"
+   "adv"
   ],
   "jlpt_level": 5,
-  "alt_readings": [
-   "あれっ",
-   "あれえ",
-   "あれー"
-  ],
   "examples": [
    {
-    "ja": "あれ、そんなに近いとは知りませんでした。",
-    "en": "Oh, I didn't know it was that close.",
-    "source": "tatoeba:229772"
+    "ja": "コンタクトを入れるというのはいかがでしょう？",
+    "en": "How about wearing contact lenses?",
+    "source": "tatoeba:74894"
    }
   ],
-  "meaning_th": "อันโน้น, นั่น",
+  "meaning_th": "เป็นอย่างไรบ้าง (สุภาพ)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1120410",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "ページ",
+  "reading": "ページ",
+  "romaji": "peeji",
+  "meaning_en": "page",
+  "tags": [
+   "vocab",
+   "n",
+   "ctr"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "もう３ページ残っている。",
+    "en": "I have three more pages to go.",
+    "source": "tatoeba:194523"
+   }
+  ],
+  "meaning_th": "หน้า (หนังสือ)",
   "th_unverified": true
  },
  {
@@ -3795,62 +3815,12 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "ウイスキーを１本持っています。",
-    "en": "I have a bottle of whiskey.",
-    "source": "tatoeba:228339"
+    "ja": "昨日はその本を８０ページまで読んだ。",
+    "en": "I read the book up to page 80 yesterday.",
+    "source": "tatoeba:170005"
    }
   ],
   "meaning_th": "หนังสือ",
-  "th_unverified": true
- },
- {
-  "id": "v-1317170",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "耳",
-  "reading": "みみ",
-  "romaji": "mimi",
-  "meaning_en": "ear",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "私は受話器を耳に当てた。",
-    "en": "I put the receiver to my ear.",
-    "source": "tatoeba:156052"
-   }
-  ],
-  "meaning_th": "หู",
-  "th_unverified": true
- },
- {
-  "id": "kj-耳",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "耳",
-  "reading": "みみ",
-  "romaji": "mimi",
-  "meaning_en": "ear",
-  "tags": [
-   "kanji",
-   "strokes-6"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ジ"
-   ],
-   "kun": [
-    "みみ"
-   ]
-  },
-  "alt_readings": [
-   "じ"
-  ],
-  "meaning_th": "หู",
   "th_unverified": true
  },
  {
@@ -3898,280 +3868,6 @@
    }
   ],
   "meaning_th": "หนา",
-  "th_unverified": true
- },
- {
-  "id": "v-1583250",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "いいえ",
-  "reading": "いいえ",
-  "romaji": "iie",
-  "meaning_en": "no",
-  "tags": [
-   "vocab",
-   "int"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "いえ"
-  ],
-  "examples": [
-   {
-    "ja": "「机の中に本がありますか」「いいえ、ありません」",
-    "en": "\"Is there a book in the desk?\" \"No, there isn't.\"",
-    "source": "tatoeba:236367"
-   }
-  ],
-  "meaning_th": "ไม่ใช่, เปล่า",
-  "th_unverified": true
- },
- {
-  "id": "v-1202150",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "みんな",
-  "reading": "みんな",
-  "romaji": "minna",
-  "meaning_en": "everyone",
-  "tags": [
-   "vocab",
-   "n",
-   "pn"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "みな"
-  ],
-  "examples": [
-   {
-    "ja": "彼女はみんなに愛されている。",
-    "en": "She is loved by everybody.",
-    "source": "tatoeba:91423"
-   }
-  ],
-  "meaning_th": "ทุกคน",
-  "th_unverified": true
- },
- {
-  "id": "v-1277140",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "向こう",
-  "reading": "むこう",
-  "romaji": "mukou",
-  "meaning_en": "over there",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "向こうの思う壷だぞ。",
-    "en": "You will play into their hands.",
-    "source": "tatoeba:173840"
-   }
-  ],
-  "meaning_th": "ฝั่งโน้น, ทางโน้น",
-  "th_unverified": true
- },
- {
-  "id": "v-1352570",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "登る",
-  "reading": "のぼる",
-  "romaji": "noboru",
-  "meaning_en": "to climb",
-  "tags": [
-   "vocab",
-   "v5r",
-   "vi"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "太陽は常に東から昇る。",
-    "en": "The sun always rises in the east.",
-    "source": "tatoeba:138098"
-   }
-  ],
-  "meaning_th": "ปีน, ขึ้น (เขา)",
-  "th_unverified": true
- },
- {
-  "id": "v-1587610",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "嫌",
-  "reading": "いや",
-  "romaji": "iya",
-  "meaning_en": "unpleasant",
-  "tags": [
-   "vocab",
-   "adj-na"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "や"
-  ],
-  "examples": [
-   {
-    "ja": "彼の話し方が嫌なの。",
-    "en": "I don't like his way of talking.",
-    "source": "tatoeba:115827"
-   }
-  ],
-  "meaning_th": "ไม่ชอบ, ไม่เอา",
-  "th_unverified": true
- },
- {
-  "id": "v-2845606",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "いかが",
-  "reading": "いかが",
-  "romaji": "ikaga",
-  "meaning_en": "how",
-  "tags": [
-   "vocab",
-   "adv"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "コンタクトを入れるというのはいかがでしょう？",
-    "en": "How about wearing contact lenses?",
-    "source": "tatoeba:74894"
-   }
-  ],
-  "meaning_th": "เป็นอย่างไรบ้าง (สุภาพ)",
-  "th_unverified": true
- },
- {
-  "id": "v-1302680",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "山",
-  "reading": "やま",
-  "romaji": "yama",
-  "meaning_en": "mountain",
-  "tags": [
-   "vocab",
-   "n",
-   "ctr"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "高い山の頂上は空気が薄い。",
-    "en": "The air is thin at the top of a high mountain.",
-    "source": "tatoeba:173254"
-   }
-  ],
-  "meaning_th": "ภูเขา",
-  "th_unverified": true
- },
- {
-  "id": "kj-山",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "山",
-  "reading": "やま",
-  "romaji": "yama",
-  "meaning_en": "mountain",
-  "tags": [
-   "kanji",
-   "strokes-3"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "サン",
-    "セン"
-   ],
-   "kun": [
-    "やま"
-   ]
-  },
-  "alt_readings": [
-   "さん",
-   "せん"
-  ],
-  "meaning_th": "ภูเขา",
-  "th_unverified": true
- },
- {
-  "id": "v-2013900",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "赤",
-  "reading": "あか",
-  "romaji": "aka",
-  "meaning_en": "red",
-  "tags": [
-   "vocab",
-   "n",
-   "adj-no"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "信号機が赤の間は道路を渡るな。",
-    "en": "Don't cross the road when the signal is red.",
-    "source": "tatoeba:145704"
-   }
-  ],
-  "meaning_th": "สีแดง",
-  "th_unverified": true
- },
- {
-  "id": "v-1266440",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "呼ぶ",
-  "reading": "よぶ",
-  "romaji": "yobu",
-  "meaning_en": "to call out,to invite",
-  "tags": [
-   "vocab",
-   "v5b",
-   "vt"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "彼は助けを呼んだ。",
-    "en": "He called for help.",
-    "source": "tatoeba:104239"
-   }
-  ],
-  "meaning_th": "เรียก, เชิญ",
-  "th_unverified": true
- },
- {
-  "id": "v-1587850",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "いろいろ",
-  "reading": "いろいろ",
-  "romaji": "iroiro",
-  "meaning_en": "various",
-  "tags": [
-   "vocab",
-   "adj-na",
-   "adj-no"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "いろいろな国へ行ったがやっぱり日本が一番いい。",
-    "en": "I've visited many countries, but I like Japan best of all.",
-    "source": "tatoeba:228437"
-   }
-  ],
-  "meaning_th": "หลากหลาย, ต่าง ๆ",
   "th_unverified": true
  },
  {
@@ -4234,8 +3930,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "子",
-  "reading": "し",
-  "romaji": "shi",
+  "reading": "こ",
+  "romaji": "ko",
   "meaning_en": "child, sign of the rat, 11PM-1AM",
   "tags": [
    "kanji",
@@ -4254,8 +3950,8 @@
    ]
   },
   "alt_readings": [
-   "こ",
    "ね",
+   "し",
    "す",
    "つ"
   ],
@@ -4263,13 +3959,13 @@
   "th_unverified": true
  },
  {
-  "id": "v-1404630",
+  "id": "v-1317170",
   "type": "vocab",
   "world": 2,
-  "japanese": "足",
-  "reading": "あし",
-  "romaji": "ashi",
-  "meaning_en": "foot, leg",
+  "japanese": "耳",
+  "reading": "みみ",
+  "romaji": "mimi",
+  "meaning_en": "ear",
   "tags": [
    "vocab",
    "n"
@@ -4277,104 +3973,22 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "また足がしびれた。",
-    "en": "My foot's asleep again!",
-    "source": "tatoeba:195414"
+    "ja": "私は受話器を耳に当てた。",
+    "en": "I put the receiver to my ear.",
+    "source": "tatoeba:156052"
    }
   ],
-  "meaning_th": "เท้า, ขา",
+  "meaning_th": "หู",
   "th_unverified": true
  },
  {
-  "id": "kj-足",
+  "id": "kj-耳",
   "type": "kanji",
   "world": 2,
-  "japanese": "足",
-  "reading": "あし",
-  "romaji": "ashi",
-  "meaning_en": "leg, foot, be sufficient",
-  "tags": [
-   "kanji",
-   "strokes-7"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ソク"
-   ],
-   "kun": [
-    "あし",
-    "た.りる",
-    "た.る",
-    "た.す"
-   ]
-  },
-  "alt_readings": [
-   "た",
-   "そく"
-  ],
-  "meaning_th": "เท้า, ขา, เพียงพอ",
-  "th_unverified": true
- },
- {
-  "id": "v-1000320",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "あそこ",
-  "reading": "あそこ",
-  "romaji": "asoko",
-  "meaning_en": "over there",
-  "tags": [
-   "vocab",
-   "pn"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "あすこ",
-   "かしこ"
-  ],
-  "examples": [
-   {
-    "ja": "あそこから人影が見えた。",
-    "en": "A form appeared from over there.",
-    "source": "tatoeba:234430"
-   }
-  ],
-  "meaning_th": "ที่โน่น",
-  "th_unverified": true
- },
- {
-  "id": "v-1198180",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "会う",
-  "reading": "あう",
-  "romaji": "au",
-  "meaning_en": "to meet",
-  "tags": [
-   "vocab",
-   "v5u",
-   "vi"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "交通事故にあったんだ。",
-    "en": "I was involved in a traffic accident.",
-    "source": "tatoeba:174137"
-   }
-  ],
-  "meaning_th": "เจอ, พบ",
-  "th_unverified": true
- },
- {
-  "id": "kj-会",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "会",
-  "reading": "かい",
-  "romaji": "kai",
-  "meaning_en": "meeting, meet, party",
+  "japanese": "耳",
+  "reading": "みみ",
+  "romaji": "mimi",
+  "meaning_en": "ear",
   "tags": [
    "kanji",
    "strokes-6"
@@ -4382,44 +3996,93 @@
   "jlpt_level": 5,
   "kanji_readings": {
    "on": [
-    "カイ",
-    "エ"
+    "ジ"
    ],
    "kun": [
-    "あ.う",
-    "あ.わせる",
-    "あつ.まる"
+    "みみ"
    ]
   },
   "alt_readings": [
-   "あ",
-   "あつ",
-   "え"
+   "じ"
   ],
-  "meaning_th": "พบ, การประชุม",
+  "meaning_th": "หู",
   "th_unverified": true
  },
  {
-  "id": "v-1588880",
+  "id": "v-1202150",
   "type": "vocab",
   "world": 2,
-  "japanese": "大きい",
-  "reading": "おおきい",
-  "romaji": "ookii",
-  "meaning_en": "big",
+  "japanese": "みんな",
+  "reading": "みんな",
+  "romaji": "minna",
+  "meaning_en": "everyone",
   "tags": [
    "vocab",
-   "adj-i"
+   "n",
+   "pn"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "みな"
+  ],
+  "examples": [
+   {
+    "ja": "彼女はみんなに愛されている。",
+    "en": "She is loved by everybody.",
+    "source": "tatoeba:91423"
+   }
+  ],
+  "meaning_th": "ทุกคน",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1352570",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "登る",
+  "reading": "のぼる",
+  "romaji": "noboru",
+  "meaning_en": "to climb",
+  "tags": [
+   "vocab",
+   "v5r",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "もっと大きい声で言ってください。",
-    "en": "Louder, please.",
-    "source": "tatoeba:193234"
+    "ja": "あなたは、上れませんよ。",
+    "en": "You cannot climb!",
+    "source": "tatoeba:232915"
    }
   ],
-  "meaning_th": "ใหญ่",
+  "meaning_th": "ปีน, ขึ้น (เขา)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1587610",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "嫌",
+  "reading": "いや",
+  "romaji": "iya",
+  "meaning_en": "unpleasant",
+  "tags": [
+   "vocab",
+   "adj-na"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "や"
+  ],
+  "examples": [
+   {
+    "ja": "この卵は嫌な匂いがする。",
+    "en": "This egg has a bad smell.",
+    "source": "tatoeba:219213"
+   }
+  ],
+  "meaning_th": "ไม่ชอบ, ไม่เอา",
   "th_unverified": true
  },
  {
@@ -4480,6 +4143,363 @@
   "th_unverified": true
  },
  {
+  "id": "v-1277140",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "向こう",
+  "reading": "むこう",
+  "romaji": "mukou",
+  "meaning_en": "over there",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "その男の子は向こうにいます。",
+    "en": "The boy is over there.",
+    "source": "tatoeba:208147"
+   }
+  ],
+  "meaning_th": "ฝั่งโน้น, ทางโน้น",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1302680",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "山",
+  "reading": "やま",
+  "romaji": "yama",
+  "meaning_en": "mountain",
+  "tags": [
+   "vocab",
+   "n",
+   "ctr"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "高い山の頂上は空気が薄い。",
+    "en": "The air is thin at the top of a high mountain.",
+    "source": "tatoeba:173254"
+   }
+  ],
+  "meaning_th": "ภูเขา",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-山",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "山",
+  "reading": "やま",
+  "romaji": "yama",
+  "meaning_en": "mountain",
+  "tags": [
+   "kanji",
+   "strokes-3"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "サン",
+    "セン"
+   ],
+   "kun": [
+    "やま"
+   ]
+  },
+  "alt_readings": [
+   "さん",
+   "せん"
+  ],
+  "meaning_th": "ภูเขา",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1266440",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "呼ぶ",
+  "reading": "よぶ",
+  "romaji": "yobu",
+  "meaning_en": "to call out,to invite",
+  "tags": [
+   "vocab",
+   "v5b",
+   "vt"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "彼は助けを呼んだ。",
+    "en": "He called for help.",
+    "source": "tatoeba:104239"
+   }
+  ],
+  "meaning_th": "เรียก, เชิญ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1587850",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "いろいろ",
+  "reading": "いろいろ",
+  "romaji": "iroiro",
+  "meaning_en": "various",
+  "tags": [
+   "vocab",
+   "adj-na",
+   "adj-no"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "いろいろな国へ行ったがやっぱり日本が一番いい。",
+    "en": "I've visited many countries, but I like Japan best of all.",
+    "source": "tatoeba:228437"
+   }
+  ],
+  "meaning_th": "หลากหลาย, ต่าง ๆ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1042610",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "キロ",
+  "reading": "キロ",
+  "romaji": "kiro",
+  "meaning_en": "kilogram",
+  "tags": [
+   "vocab",
+   "pref"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "この車は時速６０キロで走っている。",
+    "en": "This car is going 60km an hour.",
+    "source": "tatoeba:221393"
+   }
+  ],
+  "meaning_th": "กิโล (กรัม/เมตร)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-2013900",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "赤",
+  "reading": "あか",
+  "romaji": "aka",
+  "meaning_en": "red",
+  "tags": [
+   "vocab",
+   "n",
+   "adj-no"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "信号機が赤の間は道路を渡るな。",
+    "en": "Don't cross the road when the signal is red.",
+    "source": "tatoeba:145704"
+   }
+  ],
+  "meaning_th": "สีแดง",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1404630",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "足",
+  "reading": "あし",
+  "romaji": "ashi",
+  "meaning_en": "foot, leg",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "また足がしびれた。",
+    "en": "My foot's asleep again!",
+    "source": "tatoeba:195414"
+   }
+  ],
+  "meaning_th": "เท้า, ขา",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-足",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "足",
+  "reading": "あし",
+  "romaji": "ashi",
+  "meaning_en": "leg, foot, be sufficient",
+  "tags": [
+   "kanji",
+   "strokes-7"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ソク"
+   ],
+   "kun": [
+    "あし",
+    "た.りる",
+    "た.る",
+    "た.す"
+   ]
+  },
+  "alt_readings": [
+   "た",
+   "そく"
+  ],
+  "meaning_th": "เท้า, ขา, เพียงพอ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1198180",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "会う",
+  "reading": "あう",
+  "romaji": "au",
+  "meaning_en": "to meet",
+  "tags": [
+   "vocab",
+   "v5u",
+   "vi"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "今夕５時に会う予定です。",
+    "en": "We are to meet at five this evening.",
+    "source": "tatoeba:171056"
+   }
+  ],
+  "meaning_th": "เจอ, พบ",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-会",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "会",
+  "reading": "あ",
+  "romaji": "a",
+  "meaning_en": "meeting, meet, party",
+  "tags": [
+   "kanji",
+   "strokes-6"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "カイ",
+    "エ"
+   ],
+   "kun": [
+    "あ.う",
+    "あ.わせる",
+    "あつ.まる"
+   ]
+  },
+  "alt_readings": [
+   "あつ",
+   "かい",
+   "え"
+  ],
+  "meaning_th": "พบ, การประชุม",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1588880",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "大きい",
+  "reading": "おおきい",
+  "romaji": "ookii",
+  "meaning_en": "big",
+  "tags": [
+   "vocab",
+   "adj-i"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "きみは何と大きい家を持っているんだろう。",
+    "en": "What a big house you have!",
+    "source": "tatoeba:225891"
+   }
+  ],
+  "meaning_th": "ใหญ่",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1005110",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "さあ",
+  "reading": "さあ",
+  "romaji": "saa",
+  "meaning_en": "well…",
+  "tags": [
+   "vocab",
+   "int"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "さー"
+  ],
+  "examples": [
+   {
+    "ja": "さあ東京駅に着きました。",
+    "en": "Here we were at Tokyo Station.",
+    "source": "tatoeba:216866"
+   }
+  ],
+  "meaning_th": "เอาล่ะ, นั่นสิ…",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1000320",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "あそこ",
+  "reading": "あそこ",
+  "romaji": "asoko",
+  "meaning_en": "over there",
+  "tags": [
+   "vocab",
+   "pn"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "あすこ",
+   "かしこ"
+  ],
+  "examples": [
+   {
+    "ja": "あそこから人影が見えた。",
+    "en": "A form appeared from over there.",
+    "source": "tatoeba:234430"
+   }
+  ],
+  "meaning_th": "ที่โน่น",
+  "th_unverified": true
+ },
+ {
   "id": "v-1223615",
   "type": "vocab",
   "world": 2,
@@ -4501,29 +4521,6 @@
    }
   ],
   "meaning_th": "คุณ",
-  "th_unverified": true
- },
- {
-  "id": "v-1017760",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "アパート",
-  "reading": "アパート",
-  "romaji": "apaato",
-  "meaning_en": "apartment",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "このアパートは６家族が暮らしている。",
-    "en": "Six families live in this apartment house.",
-    "source": "tatoeba:224007"
-   }
-  ],
-  "meaning_th": "อพาร์ตเมนต์",
   "th_unverified": true
  },
  {
@@ -4575,26 +4572,50 @@
   "th_unverified": true
  },
  {
-  "id": "v-1042610",
+  "id": "v-1505990",
   "type": "vocab",
   "world": 2,
-  "japanese": "キロ",
-  "reading": "キロ",
-  "romaji": "kiro",
-  "meaning_en": "kilogram",
+  "japanese": "しかし",
+  "reading": "しかし",
+  "romaji": "shikashi",
+  "meaning_en": "however",
   "tags": [
    "vocab",
-   "pref"
+   "conj",
+   "usually-kana"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "この車は時速６０キロで走っている。",
-    "en": "This car is going 60km an hour.",
-    "source": "tatoeba:221393"
+    "ja": "しかし、たいへん息子を欲しがっていました。",
+    "en": "But he wanted a son very much.",
+    "source": "tatoeba:216338"
    }
   ],
-  "meaning_th": "กิโล (กรัม/เมตร)",
+  "meaning_th": "แต่, อย่างไรก็ตาม",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1017760",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "アパート",
+  "reading": "アパート",
+  "romaji": "apaato",
+  "meaning_en": "apartment",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "このアパートは６家族が暮らしている。",
+    "en": "Six families live in this apartment house.",
+    "source": "tatoeba:224007"
+   }
+  ],
+  "meaning_th": "อพาร์ตเมนต์",
   "th_unverified": true
  },
  {
@@ -4618,29 +4639,6 @@
    }
   ],
   "meaning_th": "บ้าน",
-  "th_unverified": true
- },
- {
-  "id": "v-1157070",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "いす",
-  "reading": "いす",
-  "romaji": "isu",
-  "meaning_en": "chair",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "ちょっと椅子をずらしてくれない？",
-    "en": "Could you move the chair a bit?",
-    "source": "tatoeba:202860"
-   }
-  ],
-  "meaning_th": "เก้าอี้",
   "th_unverified": true
  },
  {
@@ -4672,8 +4670,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "聞",
-  "reading": "ぶん",
-  "romaji": "bun",
+  "reading": "き",
+  "romaji": "ki",
   "meaning_en": "hear, ask, listen",
   "tags": [
    "kanji",
@@ -4691,7 +4689,7 @@
    ]
   },
   "alt_readings": [
-   "き",
+   "ぶん",
    "もん"
   ],
   "meaning_th": "ฟัง, ได้ยิน",
@@ -4714,29 +4712,45 @@
   "th_unverified": true
  },
  {
-  "id": "v-1005110",
+  "id": "v-1005900",
   "type": "vocab",
   "world": 2,
-  "japanese": "さあ",
-  "reading": "さあ",
-  "romaji": "saa",
-  "meaning_en": "well…",
+  "japanese": "じゃ",
+  "reading": "じゃ",
+  "romaji": "ja",
+  "meaning_en": "well then…",
   "tags": [
    "vocab",
-   "int"
+   "conj"
   ],
   "jlpt_level": 5,
   "alt_readings": [
-   "さー"
+   "じゃあ"
   ],
+  "meaning_th": "งั้น…, ถ้างั้น",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1157070",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "いす",
+  "reading": "いす",
+  "romaji": "isu",
+  "meaning_en": "chair",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
   "examples": [
    {
-    "ja": "さあ東京駅に着きました。",
-    "en": "Here we were at Tokyo Station.",
-    "source": "tatoeba:216866"
+    "ja": "ちょっと椅子をずらしてくれない？",
+    "en": "Could you move the chair a bit?",
+    "source": "tatoeba:202860"
    }
   ],
-  "meaning_th": "เอาล่ะ, นั่นสิ…",
+  "meaning_th": "เก้าอี้",
   "th_unverified": true
  },
  {
@@ -4746,7 +4760,7 @@
   "japanese": "一日",
   "reading": "いちにち",
   "romaji": "ichinichi",
-  "meaning_en": "first of the month",
+  "meaning_en": "one day, all day",
   "tags": [
    "vocab",
    "n",
@@ -4764,6 +4778,77 @@
    }
   ],
   "meaning_th": "หนึ่งวัน, ทั้งวัน",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1350110",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "消す",
+  "reading": "けす",
+  "romaji": "kesu",
+  "meaning_en": "to erase, to turn off power",
+  "tags": [
+   "vocab",
+   "v5s",
+   "vt"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "私はラジオを消した。",
+    "en": "I turned off the radio.",
+    "source": "tatoeba:158616"
+   }
+  ],
+  "meaning_th": "ลบ, ปิด (ไฟ/เครื่อง)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1257240",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "嫌い",
+  "reading": "きらい",
+  "romaji": "kirai",
+  "meaning_en": "hate",
+  "tags": [
+   "vocab",
+   "adj-na",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "ジムくんは行き過ぎの嫌いがある。",
+    "en": "Jim tends to go too far.",
+    "source": "tatoeba:76676"
+   }
+  ],
+  "meaning_th": "เกลียด, ไม่ชอบ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1430620",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "すぐに",
+  "reading": "すぐに",
+  "romaji": "suguni",
+  "meaning_en": "instantly",
+  "tags": [
+   "vocab",
+   "adv"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "あなたはすぐに良くなるだろうと思います。",
+    "en": "I hope you'll soon get well.",
+    "source": "tatoeba:232652"
+   }
+  ],
+  "meaning_th": "ทันที",
   "th_unverified": true
  },
  {
@@ -4818,78 +4903,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1350110",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "消す",
-  "reading": "けす",
-  "romaji": "kesu",
-  "meaning_en": "to erase, to turn off power",
-  "tags": [
-   "vocab",
-   "v5s",
-   "vt"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "私はラジオを消した。",
-    "en": "I turned off the radio.",
-    "source": "tatoeba:158616"
-   }
-  ],
-  "meaning_th": "ลบ, ปิด (ไฟ/เครื่อง)",
-  "th_unverified": true
- },
- {
-  "id": "v-1257240",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "嫌い",
-  "reading": "きらい",
-  "romaji": "kirai",
-  "meaning_en": "hate",
-  "tags": [
-   "vocab",
-   "adj-na",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "ジムくんは行き過ぎの嫌いがある。",
-    "en": "Jim tends to go too far.",
-    "source": "tatoeba:76676"
-   }
-  ],
-  "meaning_th": "เกลียด, ไม่ชอบ",
-  "th_unverified": true
- },
- {
-  "id": "v-1505990",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "しかし",
-  "reading": "しかし",
-  "romaji": "shikashi",
-  "meaning_en": "however",
-  "tags": [
-   "vocab",
-   "conj",
-   "usually-kana"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "しかし、たいへん息子を欲しがっていました。",
-    "en": "But he wanted a son very much.",
-    "source": "tatoeba:216338"
-   }
-  ],
-  "meaning_th": "แต่, อย่างไรก็ตาม",
-  "th_unverified": true
- },
- {
   "id": "v-1258330",
   "type": "vocab",
   "world": 2,
@@ -4913,29 +4926,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1357600",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "色",
-  "reading": "いろ",
-  "romaji": "iro",
-  "meaning_en": "colour",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "満足の色が彼の顔に浮かんだ。",
-    "en": "A look of contentment appeared on his face.",
-    "source": "tatoeba:81073"
-   }
-  ],
-  "meaning_th": "สี",
-  "th_unverified": true
- },
- {
   "id": "v-1429700",
   "type": "vocab",
   "world": 2,
@@ -4951,9 +4941,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "ヒューズが飛んだ。",
-    "en": "A fuse has blown.",
-    "source": "tatoeba:197450"
+    "ja": "鳥が空高く飛んでいる。",
+    "en": "The birds are flying high in the sky.",
+    "source": "tatoeba:125827"
    }
   ],
   "meaning_th": "บิน, กระโดด",
@@ -4983,22 +4973,49 @@
   "th_unverified": true
  },
  {
-  "id": "v-1005900",
+  "id": "v-1612860",
   "type": "vocab",
   "world": 2,
-  "japanese": "じゃ",
-  "reading": "じゃ",
-  "romaji": "ja",
-  "meaning_en": "well then…",
+  "japanese": "そうして",
+  "reading": "そうして",
+  "romaji": "soushite",
+  "meaning_en": "and",
   "tags": [
    "vocab",
    "conj"
   ],
   "jlpt_level": 5,
-  "alt_readings": [
-   "じゃあ"
+  "examples": [
+   {
+    "ja": "そうしてくれて君は親切ですね。",
+    "en": "It is kind of you to do so.",
+    "source": "tatoeba:213882"
+   }
   ],
-  "meaning_th": "งั้น…, ถ้างั้น",
+  "meaning_th": "แล้วก็…, จากนั้น",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1357600",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "色",
+  "reading": "いろ",
+  "romaji": "iro",
+  "meaning_en": "colour",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "その色は彼女の髪の毛とよく合った。",
+    "en": "The color went beautifully with her hair.",
+    "source": "tatoeba:208887"
+   }
+  ],
+  "meaning_th": "สี",
   "th_unverified": true
  },
  {
@@ -5022,29 +5039,6 @@
    }
   ],
   "meaning_th": "คุณปู่/คุณตา, คุณลุง (ผู้สูงอายุ)",
-  "th_unverified": true
- },
- {
-  "id": "v-1002430",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "お茶",
-  "reading": "おちゃ",
-  "romaji": "ocha",
-  "meaning_en": "green tea",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "３時はお茶にしよう。",
-    "en": "Let's have tea at 3:00.",
-    "source": "tatoeba:235316"
-   }
-  ],
-  "meaning_th": "ชาเขียว, ชา",
   "th_unverified": true
  },
  {
@@ -5096,26 +5090,52 @@
   "th_unverified": true
  },
  {
-  "id": "v-1430620",
+  "id": "v-1006730",
   "type": "vocab",
   "world": 2,
-  "japanese": "すぐに",
-  "reading": "すぐに",
-  "romaji": "suguni",
-  "meaning_en": "instantly",
+  "japanese": "そして",
+  "reading": "そして",
+  "romaji": "soshite",
+  "meaning_en": "and",
   "tags": [
    "vocab",
-   "adv"
+   "conj"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "しかして"
+  ],
+  "examples": [
+   {
+    "ja": "私は京都と、そして奈良にも訪れる計画を立てている。",
+    "en": "I am planning to visit Kyoto, and Nara as well.",
+    "source": "tatoeba:157634"
+   }
+  ],
+  "meaning_th": "และ, แล้วก็",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1002430",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "お茶",
+  "reading": "おちゃ",
+  "romaji": "ocha",
+  "meaning_en": "green tea",
+  "tags": [
+   "vocab",
+   "n"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "あなたはすぐに良くなるだろうと思います。",
-    "en": "I hope you'll soon get well.",
-    "source": "tatoeba:232652"
+    "ja": "３時はお茶にしよう。",
+    "en": "Let's have tea at 3:00.",
+    "source": "tatoeba:235316"
    }
   ],
-  "meaning_th": "ทันที",
+  "meaning_th": "ชาเขียว, ชา",
   "th_unverified": true
  },
  {
@@ -5134,35 +5154,12 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "あんな男見ても胸くそが悪い。",
-    "en": "I can't bear the sight of him.",
-    "source": "tatoeba:229532"
+    "ja": "彼は多分よい男であるかも知れない。",
+    "en": "He may be a good man for all I know.",
+    "source": "tatoeba:102560"
    }
   ],
   "meaning_th": "ผู้ชาย",
-  "th_unverified": true
- },
- {
-  "id": "v-1001990",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "お姉さん",
-  "reading": "おねえさん",
-  "romaji": "oneesan",
-  "meaning_en": "(honorable) older sister",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "あなたのお姉さんは審美感があるね。",
-    "en": "Your sister has a sense of beauty.",
-    "source": "tatoeba:233601"
-   }
-  ],
-  "meaning_th": "พี่สาว (ของคนอื่น/เรียกพี่สาว)",
   "th_unverified": true
  },
  {
@@ -5181,9 +5178,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "火は消えた。",
-    "en": "The fire went out.",
-    "source": "tatoeba:186735"
+    "ja": "列車が視界から消えた。",
+    "en": "The train disappeared from view.",
+    "source": "tatoeba:77572"
    }
   ],
   "meaning_th": "หายไป, ดับ",
@@ -5216,26 +5213,49 @@
   "th_unverified": true
  },
  {
-  "id": "v-1612860",
+  "id": "v-1006980",
   "type": "vocab",
   "world": 2,
-  "japanese": "そうして",
-  "reading": "そうして",
-  "romaji": "soushite",
-  "meaning_en": "and",
+  "japanese": "それから",
+  "reading": "それから",
+  "romaji": "sorekara",
+  "meaning_en": "after that",
   "tags": [
    "vocab",
-   "conj"
+   "exp"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "そうしてくれて君は親切ですね。",
-    "en": "It is kind of you to do so.",
-    "source": "tatoeba:213882"
+    "ja": "それから長い沈黙が続いた。",
+    "en": "There followed a long silence.",
+    "source": "tatoeba:205915"
    }
   ],
-  "meaning_th": "แล้วก็…, จากนั้น",
+  "meaning_th": "หลังจากนั้น",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1001990",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "お姉さん",
+  "reading": "おねえさん",
+  "romaji": "oneesan",
+  "meaning_en": "(honorable) older sister",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "あなたのお姉さんは審美感があるね。",
+    "en": "Your sister has a sense of beauty.",
+    "source": "tatoeba:233601"
+   }
+  ],
+  "meaning_th": "พี่สาว (ของคนอื่น/เรียกพี่สาว)",
   "th_unverified": true
  },
  {
@@ -5252,6 +5272,77 @@
   ],
   "jlpt_level": 5,
   "meaning_th": "คุณย่า/คุณยาย, คุณป้า (ผู้สูงอายุ)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1259210",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "見せる",
+  "reading": "みせる",
+  "romaji": "miseru",
+  "meaning_en": "to show",
+  "tags": [
+   "vocab",
+   "v1",
+   "vt"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "学生たちは先生にしかめつらをして見せた。",
+    "en": "The students grimaced at the teacher.",
+    "source": "tatoeba:184297"
+   }
+  ],
+  "meaning_th": "ให้ดู, แสดง",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1277450",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "好き",
+  "reading": "すき",
+  "romaji": "suki",
+  "meaning_en": "likeable",
+  "tags": [
+   "vocab",
+   "adj-na",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "実を言うと、私は彼が好きでないのです。",
+    "en": "To tell you the truth, I don't love him.",
+    "source": "tatoeba:149400"
+   }
+  ],
+  "meaning_th": "ชอบ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1406050",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "それでは",
+  "reading": "それでは",
+  "romaji": "soredeha",
+  "meaning_en": "in that situation",
+  "tags": [
+   "vocab",
+   "conj"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "それでは私の立つ瀬がない。",
+    "en": "That would leave me in a fix.",
+    "source": "tatoeba:205754"
+   }
+  ],
+  "meaning_th": "ถ้าอย่างนั้น",
   "th_unverified": true
  },
  {
@@ -5305,80 +5396,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1259210",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "見せる",
-  "reading": "みせる",
-  "romaji": "miseru",
-  "meaning_en": "to show",
-  "tags": [
-   "vocab",
-   "v1",
-   "vt"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "彼は私にアルバムを見せた。",
-    "en": "He showed me his album.",
-    "source": "tatoeba:106213"
-   }
-  ],
-  "meaning_th": "ให้ดู, แสดง",
-  "th_unverified": true
- },
- {
-  "id": "v-1277450",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "好き",
-  "reading": "すき",
-  "romaji": "suki",
-  "meaning_en": "likeable",
-  "tags": [
-   "vocab",
-   "adj-na",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "実を言うと、私は彼が好きでないのです。",
-    "en": "To tell you the truth, I don't love him.",
-    "source": "tatoeba:149400"
-   }
-  ],
-  "meaning_th": "ชอบ",
-  "th_unverified": true
- },
- {
-  "id": "v-1006730",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "そして",
-  "reading": "そして",
-  "romaji": "soshite",
-  "meaning_en": "and",
-  "tags": [
-   "vocab",
-   "conj"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "しかして"
-  ],
-  "examples": [
-   {
-    "ja": "私は京都と、そして奈良にも訪れる計画を立てている。",
-    "en": "I am planning to visit Kyoto, and Nara as well.",
-    "source": "tatoeba:157634"
-   }
-  ],
-  "meaning_th": "และ, แล้วก็",
-  "th_unverified": true
- },
- {
   "id": "v-1516925",
   "type": "vocab",
   "world": 2,
@@ -5402,29 +5419,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1311530",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "紙",
-  "reading": "かみ",
-  "romaji": "kami",
-  "meaning_en": "paper",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "紙は木から作られる。",
-    "en": "Paper is made from wood.",
-    "source": "tatoeba:151205"
-   }
-  ],
-  "meaning_th": "กระดาษ",
-  "th_unverified": true
- },
- {
   "id": "v-1577980",
   "type": "vocab",
   "world": 2,
@@ -5435,15 +5429,14 @@
   "tags": [
    "vocab",
    "v1",
-   "vi",
-   "usually-kana"
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "台所に猫がいる。",
-    "en": "There is a cat in the kitchen.",
-    "source": "tatoeba:137826"
+    "ja": "彼は帽子をかぶっている。",
+    "en": "He has a hat on.",
+    "source": "tatoeba:100024"
    }
   ],
   "meaning_th": "มี, อยู่ (คน/สัตว์)",
@@ -5473,26 +5466,114 @@
   "th_unverified": true
  },
  {
-  "id": "v-1006980",
+  "id": "v-1407980",
   "type": "vocab",
   "world": 2,
-  "japanese": "それから",
-  "reading": "それから",
-  "romaji": "sorekara",
-  "meaning_en": "after that",
+  "japanese": "多分",
+  "reading": "たぶん",
+  "romaji": "tabun",
+  "meaning_en": "probably",
   "tags": [
    "vocab",
-   "exp"
+   "adv"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "それから長い沈黙が続いた。",
-    "en": "There followed a long silence.",
-    "source": "tatoeba:205915"
+    "ja": "君にはたぶんみんなわかっていることでしょう。",
+    "en": "I expect you know all about it.",
+    "source": "tatoeba:178680"
    }
   ],
-  "meaning_th": "หลังจากนั้น",
+  "meaning_th": "คงจะ, น่าจะ",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-多",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "多",
+  "reading": "おお",
+  "romaji": "oo",
+  "meaning_en": "many, frequent, much",
+  "tags": [
+   "kanji",
+   "strokes-6"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "タ"
+   ],
+   "kun": [
+    "おお.い",
+    "まさ.に",
+    "まさ.る"
+   ]
+  },
+  "alt_readings": [
+   "まさ",
+   "た"
+  ],
+  "meaning_th": "มาก",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-分",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "分",
+  "reading": "ぶん",
+  "romaji": "bun",
+  "meaning_en": "part, minute of time, segment",
+  "tags": [
+   "kanji",
+   "strokes-4"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ブン",
+    "フン",
+    "ブ"
+   ],
+   "kun": [
+    "わ.ける",
+    "わ.け",
+    "わ.かれる",
+    "わ.かる",
+    "わ.かつ"
+   ]
+  },
+  "alt_readings": [
+   "わ",
+   "ふん",
+   "ぶ"
+  ],
+  "meaning_th": "นาที, ส่วน, เข้าใจ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1311530",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "紙",
+  "reading": "かみ",
+  "romaji": "kami",
+  "meaning_en": "paper",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "紙は木から作られる。",
+    "en": "Paper is made from wood.",
+    "source": "tatoeba:151205"
+   }
+  ],
+  "meaning_th": "กระดาษ",
   "th_unverified": true
  },
  {
@@ -5509,6 +5590,118 @@
   ],
   "jlpt_level": 5,
   "meaning_th": "ร่างกาย",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1547720",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "来る",
+  "reading": "くる",
+  "romaji": "kuru",
+  "meaning_en": "to come",
+  "tags": [
+   "vocab",
+   "vk",
+   "vi"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "１０時までに来ます。",
+    "en": "I'll come by 10.",
+    "source": "tatoeba:236043"
+   }
+  ],
+  "meaning_th": "มา",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-来",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "来",
+  "reading": "く",
+  "romaji": "ku",
+  "meaning_en": "come, due, next",
+  "tags": [
+   "kanji",
+   "strokes-7"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ライ",
+    "タイ"
+   ],
+   "kun": [
+    "く.る",
+    "きた.る",
+    "きた.す",
+    "き.たす",
+    "き.たる",
+    "き",
+    "こ"
+   ]
+  },
+  "alt_readings": [
+   "きた",
+   "き",
+   "こ",
+   "らい",
+   "たい"
+  ],
+  "meaning_th": "มา, ถัดไป",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1414150",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "大丈夫",
+  "reading": "だいじょうぶ",
+  "romaji": "daijoubu",
+  "meaning_en": "all right",
+  "tags": [
+   "vocab",
+   "adj-na"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "だいじょぶ"
+  ],
+  "examples": [
+   {
+    "ja": "いや、大丈夫だ。",
+    "en": "No, no, that's okay.",
+    "source": "tatoeba:228498"
+   }
+  ],
+  "meaning_th": "ไม่เป็นไร, โอเค",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1427340",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "ちょうど",
+  "reading": "ちょうど",
+  "romaji": "choudo",
+  "meaning_en": "exactly",
+  "tags": [
+   "vocab",
+   "adv",
+   "usually-kana"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "私達はちょうど食事を終えた所です。",
+    "en": "We've just finished breakfast.",
+    "source": "tatoeba:151745"
+   }
+  ],
+  "meaning_th": "พอดี",
   "th_unverified": true
  },
  {
@@ -5565,117 +5758,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1547720",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "来る",
-  "reading": "くる",
-  "romaji": "kuru",
-  "meaning_en": "to come",
-  "tags": [
-   "vocab",
-   "vk",
-   "vi"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "曇ってきた。",
-    "en": "It's getting cloudy.",
-    "source": "tatoeba:123258"
-   }
-  ],
-  "meaning_th": "มา",
-  "th_unverified": true
- },
- {
-  "id": "kj-来",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "来",
-  "reading": "らい",
-  "romaji": "rai",
-  "meaning_en": "come, due, next",
-  "tags": [
-   "kanji",
-   "strokes-7"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ライ",
-    "タイ"
-   ],
-   "kun": [
-    "く.る",
-    "きた.る",
-    "きた.す",
-    "き.たす",
-    "き.たる",
-    "き",
-    "こ"
-   ]
-  },
-  "alt_readings": [
-   "く",
-   "きた",
-   "き",
-   "こ",
-   "たい"
-  ],
-  "meaning_th": "มา, ถัดไป",
-  "th_unverified": true
- },
- {
-  "id": "v-1414150",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "大丈夫",
-  "reading": "だいじょうぶ",
-  "romaji": "daijoubu",
-  "meaning_en": "all right",
-  "tags": [
-   "vocab",
-   "adj-na"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "だいじょぶ"
-  ],
-  "examples": [
-   {
-    "ja": "いや、大丈夫だ。",
-    "en": "No, no, that's okay.",
-    "source": "tatoeba:228498"
-   }
-  ],
-  "meaning_th": "ไม่เป็นไร, โอเค",
-  "th_unverified": true
- },
- {
-  "id": "v-1406050",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "それでは",
-  "reading": "それでは",
-  "romaji": "soredeha",
-  "meaning_en": "in that situation",
-  "tags": [
-   "vocab",
-   "conj"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "それでは私の立つ瀬がない。",
-    "en": "That would leave me in a fix.",
-    "source": "tatoeba:205754"
-   }
-  ],
-  "meaning_th": "ถ้าอย่างนั้น",
-  "th_unverified": true
- },
- {
   "id": "v-1249960",
   "type": "vocab",
   "world": 2,
@@ -5699,29 +5781,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1538160",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "薬",
-  "reading": "くすり",
-  "romaji": "kusuri",
-  "meaning_en": "medicine",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "この薬はごきぶりを退治するのに効果的だ。",
-    "en": "This poison is very effective in getting rid of roaches.",
-    "source": "tatoeba:219297"
-   }
-  ],
-  "meaning_th": "ยา",
-  "th_unverified": true
- },
- {
   "id": "v-1375610",
   "type": "vocab",
   "world": 2,
@@ -5737,9 +5796,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "成せば成る。",
-    "en": "Where there's a will, there's a way.",
-    "source": "tatoeba:143294"
+    "ja": "風が強くなった。",
+    "en": "The wind grew stronger.",
+    "source": "tatoeba:84052"
    }
   ],
   "meaning_th": "กลายเป็น",
@@ -5769,91 +5828,50 @@
   "th_unverified": true
  },
  {
-  "id": "v-1407980",
+  "id": "v-1008910",
   "type": "vocab",
   "world": 2,
-  "japanese": "多分",
-  "reading": "たぶん",
-  "romaji": "tabun",
-  "meaning_en": "probably",
+  "japanese": "どう",
+  "reading": "どう",
+  "romaji": "dou",
+  "meaning_en": "how,in what way",
   "tags": [
    "vocab",
-   "adv"
+   "adv",
+   "usually-kana"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "君にはたぶんみんなわかっていることでしょう。",
-    "en": "I expect you know all about it.",
-    "source": "tatoeba:178680"
+    "ja": "あなたはあの車をどう処理したのですか？",
+    "en": "What did you do with that car?",
+    "source": "tatoeba:232868"
    }
   ],
-  "meaning_th": "คงจะ, น่าจะ",
+  "meaning_th": "อย่างไร",
   "th_unverified": true
  },
  {
-  "id": "kj-多",
-  "type": "kanji",
+  "id": "v-1538160",
+  "type": "vocab",
   "world": 2,
-  "japanese": "多",
-  "reading": "た",
-  "romaji": "ta",
-  "meaning_en": "many, frequent, much",
+  "japanese": "薬",
+  "reading": "くすり",
+  "romaji": "kusuri",
+  "meaning_en": "medicine",
   "tags": [
-   "kanji",
-   "strokes-6"
+   "vocab",
+   "n"
   ],
   "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "タ"
-   ],
-   "kun": [
-    "おお.い",
-    "まさ.に",
-    "まさ.る"
-   ]
-  },
-  "alt_readings": [
-   "おお",
-   "まさ"
+  "examples": [
+   {
+    "ja": "この薬を飲めば、あなたは頭痛が治るでしょう。",
+    "en": "The medicine will cure your headache.",
+    "source": "tatoeba:219263"
+   }
   ],
-  "meaning_th": "มาก",
-  "th_unverified": true
- },
- {
-  "id": "kj-分",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "分",
-  "reading": "ぶん",
-  "romaji": "bun",
-  "meaning_en": "part, minute of time, segment",
-  "tags": [
-   "kanji",
-   "strokes-4"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ブン",
-    "フン",
-    "ブ"
-   ],
-   "kun": [
-    "わ.ける",
-    "わ.け",
-    "わ.かれる",
-    "わ.かる",
-    "わ.かつ"
-   ]
-  },
-  "alt_readings": [
-   "わ",
-   "ふん",
-   "ぶ"
-  ],
-  "meaning_th": "นาที, ส่วน, เข้าใจ",
+  "meaning_th": "ยา",
   "th_unverified": true
  },
  {
@@ -5881,6 +5899,109 @@
   "th_unverified": true
  },
  {
+  "id": "v-1427900",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "貼る",
+  "reading": "はる",
+  "romaji": "haru",
+  "meaning_en": "to stick",
+  "tags": [
+   "vocab",
+   "v5r",
+   "vt"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "彼は手紙に切手を貼った。",
+    "en": "He put a stamp on the letter.",
+    "source": "tatoeba:104471"
+   }
+  ],
+  "meaning_th": "แปะ, ติด",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1556730",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "冷たい",
+  "reading": "つめたい",
+  "romaji": "tsumetai",
+  "meaning_en": "cold to the touch",
+  "tags": [
+   "vocab",
+   "adj-i"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "つべたい"
+  ],
+  "examples": [
+   {
+    "ja": "もう手が冷たくって。",
+    "en": "My hand's getting too cold.",
+    "source": "tatoeba:194174"
+   }
+  ],
+  "meaning_th": "เย็น (เมื่อสัมผัส)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1598680",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "時々",
+  "reading": "ときどき",
+  "romaji": "tokidoki",
+  "meaning_en": "sometimes",
+  "tags": [
+   "vocab",
+   "adv",
+   "adj-no"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "ジェーンはときどき学校まで走っていく。",
+    "en": "Jane sometimes runs to school.",
+    "source": "tatoeba:216490"
+   }
+  ],
+  "meaning_th": "บางครั้ง",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-時",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "時",
+  "reading": "とき",
+  "romaji": "toki",
+  "meaning_en": "time, hour",
+  "tags": [
+   "kanji",
+   "strokes-10"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ジ"
+   ],
+   "kun": [
+    "とき",
+    "どき"
+   ]
+  },
+  "alt_readings": [
+   "どき",
+   "じ"
+  ],
+  "meaning_th": "เวลา, โมง",
+  "th_unverified": true
+ },
+ {
   "id": "v-1243850",
   "type": "vocab",
   "world": 2,
@@ -5895,9 +6016,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "大会９日目、ベスト８が出揃った。",
-    "en": "The top eight players survived the ninth day of the tournament.",
-    "source": "tatoeba:137653"
+    "ja": "スピーチコンテストは１１月９日に行われた。",
+    "en": "The speech contest took place on the ninth of November.",
+    "source": "tatoeba:214544"
    }
   ],
   "meaning_th": "วันที่ 9, เก้าวัน",
@@ -5934,80 +6055,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1427900",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "貼る",
-  "reading": "はる",
-  "romaji": "haru",
-  "meaning_en": "to stick",
-  "tags": [
-   "vocab",
-   "v5r",
-   "vt"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "蜘蛛は巣を張る。",
-    "en": "A spider weaves a web.",
-    "source": "tatoeba:126772"
-   }
-  ],
-  "meaning_th": "แปะ, ติด",
-  "th_unverified": true
- },
- {
-  "id": "v-1556730",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "冷たい",
-  "reading": "つめたい",
-  "romaji": "tsumetai",
-  "meaning_en": "cold to the touch",
-  "tags": [
-   "vocab",
-   "adj-i"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "つべたい"
-  ],
-  "examples": [
-   {
-    "ja": "もう手が冷たくって。",
-    "en": "My hand's getting too cold.",
-    "source": "tatoeba:194174"
-   }
-  ],
-  "meaning_th": "เย็น (เมื่อสัมผัส)",
-  "th_unverified": true
- },
- {
-  "id": "v-1427340",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "ちょうど",
-  "reading": "ちょうど",
-  "romaji": "choudo",
-  "meaning_en": "exactly",
-  "tags": [
-   "vocab",
-   "adv",
-   "usually-kana"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "私達はちょうど食事を終えた所です。",
-    "en": "We've just finished breakfast.",
-    "source": "tatoeba:151745"
-   }
-  ],
-  "meaning_th": "พอดี",
-  "th_unverified": true
- },
- {
   "id": "v-1270590",
   "type": "vocab",
   "world": 2,
@@ -6028,91 +6075,6 @@
    }
   ],
   "meaning_th": "ข้าว, มื้ออาหาร",
-  "th_unverified": true
- },
- {
-  "id": "v-1315920",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "時間",
-  "reading": "じかん",
-  "romaji": "jikan",
-  "meaning_en": "time",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "いつだって読書の時間は見つけられる。",
-    "en": "We can always find time for reading.",
-    "source": "tatoeba:228889"
-   }
-  ],
-  "meaning_th": "เวลา, ชั่วโมง",
-  "th_unverified": true
- },
- {
-  "id": "kj-時",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "時",
-  "reading": "じ",
-  "romaji": "ji",
-  "meaning_en": "time, hour",
-  "tags": [
-   "kanji",
-   "strokes-10"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ジ"
-   ],
-   "kun": [
-    "とき",
-    "どき"
-   ]
-  },
-  "alt_readings": [
-   "とき",
-   "どき"
-  ],
-  "meaning_th": "เวลา, โมง",
-  "th_unverified": true
- },
- {
-  "id": "kj-間",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "間",
-  "reading": "かん",
-  "romaji": "kan",
-  "meaning_en": "interval, space",
-  "tags": [
-   "kanji",
-   "strokes-12"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "カン",
-    "ケン"
-   ],
-   "kun": [
-    "あいだ",
-    "ま",
-    "あい"
-   ]
-  },
-  "alt_readings": [
-   "あいだ",
-   "ま",
-   "あい",
-   "けん"
-  ],
-  "meaning_th": "ระหว่าง, ช่วง",
   "th_unverified": true
  },
  {
@@ -6163,27 +6125,82 @@
   "th_unverified": true
  },
  {
-  "id": "v-1008910",
+  "id": "v-1577120",
   "type": "vocab",
   "world": 2,
-  "japanese": "どう",
-  "reading": "どう",
-  "romaji": "dou",
-  "meaning_en": "how,in what way",
+  "japanese": "なぜ",
+  "reading": "なぜ",
+  "romaji": "naze",
+  "meaning_en": "why",
   "tags": [
    "vocab",
-   "adv",
-   "usually-kana"
+   "adv"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "あなたはあの車をどう処理したのですか？",
-    "en": "What did you do with that car?",
-    "source": "tatoeba:232868"
+    "ja": "あなたはなぜ働いているの。",
+    "en": "How come you're still working?",
+    "source": "tatoeba:232436"
    }
   ],
-  "meaning_th": "อย่างไร",
+  "meaning_th": "ทำไม",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1315920",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "時間",
+  "reading": "じかん",
+  "romaji": "jikan",
+  "meaning_en": "time",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "いつだって読書の時間は見つけられる。",
+    "en": "We can always find time for reading.",
+    "source": "tatoeba:228889"
+   }
+  ],
+  "meaning_th": "เวลา, ชั่วโมง",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-間",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "間",
+  "reading": "かん",
+  "romaji": "kan",
+  "meaning_en": "interval, space",
+  "tags": [
+   "kanji",
+   "strokes-12"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "カン",
+    "ケン"
+   ],
+   "kun": [
+    "あいだ",
+    "ま",
+    "あい"
+   ]
+  },
+  "alt_readings": [
+   "あいだ",
+   "ま",
+   "あい",
+   "けん"
+  ],
+  "meaning_th": "ระหว่าง, ช่วง",
   "th_unverified": true
  },
  {
@@ -6200,63 +6217,6 @@
   ],
   "jlpt_level": 5,
   "meaning_th": "ตัวเอง",
-  "th_unverified": true
- },
- {
-  "id": "v-1358550",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "食堂",
-  "reading": "しょくどう",
-  "romaji": "shokudou",
-  "meaning_en": "dining hall",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "私達の家は食堂を含めて７部屋あります。",
-    "en": "Our house has seven rooms including the dining room.",
-    "source": "tatoeba:151991"
-   }
-  ],
-  "meaning_th": "โรงอาหาร",
-  "th_unverified": true
- },
- {
-  "id": "kj-食",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "食",
-  "reading": "しょく",
-  "romaji": "shoku",
-  "meaning_en": "eat, food",
-  "tags": [
-   "kanji",
-   "strokes-9"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ショク",
-    "ジキ"
-   ],
-   "kun": [
-    "く.う",
-    "く.らう",
-    "た.べる",
-    "は.む"
-   ]
-  },
-  "alt_readings": [
-   "く",
-   "た",
-   "は",
-   "じき"
-  ],
-  "meaning_th": "กิน, อาหาร",
   "th_unverified": true
  },
  {
@@ -6299,36 +6259,120 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "下手な動き方をしない様に気をつけなさい。",
-    "en": "Take care not to make a foolish move.",
-    "source": "tatoeba:188226"
+    "ja": "彼はイギリス生まれだが、英語がとても下手である。",
+    "en": "He comes from England, but is very poor at English.",
+    "source": "tatoeba:114691"
    }
   ],
   "meaning_th": "ไม่เก่ง",
   "th_unverified": true
  },
  {
-  "id": "v-1598680",
+  "id": "v-1479890",
   "type": "vocab",
   "world": 2,
-  "japanese": "時々",
-  "reading": "ときどき",
-  "romaji": "tokidoki",
-  "meaning_en": "sometimes",
+  "japanese": "半分",
+  "reading": "はんぶん",
+  "romaji": "hanbun",
+  "meaning_en": "half",
   "tags": [
    "vocab",
    "adv",
-   "adj-no"
+   "n"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "ジェーンはときどき学校まで走っていく。",
-    "en": "Jane sometimes runs to school.",
-    "source": "tatoeba:216490"
+    "ja": "エミーはナプキンを半分に折りたたんだ。",
+    "en": "Emmy folded the napkin in half.",
+    "source": "tatoeba:227942"
    }
   ],
-  "meaning_th": "บางครั้ง",
+  "meaning_th": "ครึ่งหนึ่ง",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-半",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "半",
+  "reading": "はん",
+  "romaji": "han",
+  "meaning_en": "half, middle, odd number",
+  "tags": [
+   "kanji",
+   "strokes-5"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ハン"
+   ],
+   "kun": [
+    "なか.ば"
+   ]
+  },
+  "alt_readings": [
+   "なか"
+  ],
+  "meaning_th": "ครึ่ง",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1358550",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "食堂",
+  "reading": "しょくどう",
+  "romaji": "shokudou",
+  "meaning_en": "dining hall",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "私達の家は食堂を含めて７部屋あります。",
+    "en": "Our house has seven rooms including the dining room.",
+    "source": "tatoeba:151991"
+   }
+  ],
+  "meaning_th": "โรงอาหาร",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-食",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "食",
+  "reading": "た",
+  "romaji": "ta",
+  "meaning_en": "eat, food",
+  "tags": [
+   "kanji",
+   "strokes-9"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ショク",
+    "ジキ"
+   ],
+   "kun": [
+    "く.う",
+    "く.らう",
+    "た.べる",
+    "は.む"
+   ]
+  },
+  "alt_readings": [
+   "く",
+   "は",
+   "しょく",
+   "じき"
+  ],
+  "meaning_th": "กิน, อาหาร",
   "th_unverified": true
  },
  {
@@ -6359,8 +6403,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "生",
-  "reading": "せい",
-  "romaji": "sei",
+  "reading": "う",
+  "romaji": "u",
   "meaning_en": "life, genuine, birth",
   "tags": [
    "kanji",
@@ -6394,7 +6438,6 @@
   },
   "alt_readings": [
    "い",
-   "う",
    "うま",
    "うまれ",
    "お",
@@ -6403,9 +6446,164 @@
    "なま",
    "な",
    "む",
+   "せい",
    "しょう"
   ],
   "meaning_th": "ชีวิต, เกิด, ดิบ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1589500",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "降りる",
+  "reading": "おりる",
+  "romaji": "oriru",
+  "meaning_en": "to get off, to descend",
+  "tags": [
+   "vocab",
+   "v1",
+   "vi"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "彼は汽車を降りた。",
+    "en": "He got off the train.",
+    "source": "tatoeba:108556"
+   }
+  ],
+  "meaning_th": "ลง (จากรถ)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1547330",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "欲しい",
+  "reading": "ほしい",
+  "romaji": "hoshii",
+  "meaning_en": "want",
+  "tags": [
+   "vocab",
+   "adj-i"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "私は鉛筆をけずるナイフがほしい。",
+    "en": "I want a knife to sharpen my pencil with.",
+    "source": "tatoeba:158234"
+   }
+  ],
+  "meaning_th": "อยากได้",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1584350",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "毎月",
+  "reading": "まいつき",
+  "romaji": "maitsuki",
+  "meaning_en": "every month",
+  "tags": [
+   "vocab",
+   "adv",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "まいげつ"
+  ],
+  "examples": [
+   {
+    "ja": "私は両親には必ず毎月手紙を書きます。",
+    "en": "I never fail to write to my parents every month.",
+    "source": "tatoeba:152325"
+   }
+  ],
+  "meaning_th": "ทุกเดือน",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-毎",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "毎",
+  "reading": "まい",
+  "romaji": "mai",
+  "meaning_en": "every",
+  "tags": [
+   "kanji",
+   "strokes-6"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "マイ"
+   ],
+   "kun": [
+    "ごと",
+    "ごと.に"
+   ]
+  },
+  "alt_readings": [
+   "ごと"
+  ],
+  "meaning_th": "ทุก ๆ",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-月",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "月",
+  "reading": "げつ",
+  "romaji": "getsu",
+  "meaning_en": "month, moon",
+  "tags": [
+   "kanji",
+   "strokes-4"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ゲツ",
+    "ガツ"
+   ],
+   "kun": [
+    "つき"
+   ]
+  },
+  "alt_readings": [
+   "つき",
+   "がつ"
+  ],
+  "meaning_th": "เดือน, ดวงจันทร์",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1006970",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "それ",
+  "reading": "それ",
+  "romaji": "sore",
+  "meaning_en": "that",
+  "tags": [
+   "vocab",
+   "pn"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "万一それが起これば、君はどうしますか。",
+    "en": "Should that happen, what will you do?",
+    "source": "tatoeba:81191"
+   }
+  ],
+  "meaning_th": "นั่น, อันนั้น",
   "th_unverified": true
  },
  {
@@ -6459,37 +6657,37 @@
   "th_unverified": true
  },
  {
-  "id": "v-1589500",
+  "id": "v-1158880",
   "type": "vocab",
   "world": 2,
-  "japanese": "降りる",
-  "reading": "おりる",
-  "romaji": "oriru",
-  "meaning_en": "to get off, to descend",
+  "japanese": "違う",
+  "reading": "ちがう",
+  "romaji": "chigau",
+  "meaning_en": "to differ",
   "tags": [
    "vocab",
-   "v1",
+   "v5u",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は汽車を降りた。",
-    "en": "He got off the train.",
-    "source": "tatoeba:108556"
+    "ja": "野球はクリケットとは違うよ。",
+    "en": "Baseball is different from cricket.",
+    "source": "tatoeba:79645"
    }
   ],
-  "meaning_th": "ลง (จากรถ)",
+  "meaning_th": "ต่างกัน, ไม่ใช่ (ผิด)",
   "th_unverified": true
  },
  {
-  "id": "v-1547330",
+  "id": "v-1604230",
   "type": "vocab",
   "world": 2,
-  "japanese": "欲しい",
-  "reading": "ほしい",
-  "romaji": "hoshii",
-  "meaning_en": "want",
+  "japanese": "丸い",
+  "reading": "まるい",
+  "romaji": "marui",
+  "meaning_en": "round,circular",
   "tags": [
    "vocab",
    "adj-i"
@@ -6497,35 +6695,66 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "私は鉛筆をけずるナイフがほしい。",
-    "en": "I want a knife to sharpen my pencil with.",
-    "source": "tatoeba:158234"
+    "ja": "コロンブスは地球が丸いと信じていた。",
+    "en": "Columbus believed that the earth was round.",
+    "source": "tatoeba:217547"
    }
   ],
-  "meaning_th": "อยากได้",
+  "meaning_th": "กลม",
   "th_unverified": true
  },
  {
-  "id": "v-1577120",
+  "id": "v-1584360",
   "type": "vocab",
   "world": 2,
-  "japanese": "なぜ",
-  "reading": "なぜ",
-  "romaji": "naze",
-  "meaning_en": "why",
+  "japanese": "毎年",
+  "reading": "まいとし",
+  "romaji": "maitoshi",
+  "meaning_en": "every year",
   "tags": [
    "vocab",
-   "adv"
+   "adv",
+   "n"
   ],
   "jlpt_level": 5,
+  "alt_readings": [
+   "まいねん"
+  ],
   "examples": [
    {
-    "ja": "あなたはなぜ働いているの。",
-    "en": "How come you're still working?",
-    "source": "tatoeba:232436"
+    "ja": "彼は毎年軽井沢へ行く。",
+    "en": "He goes to Karuizawa every year.",
+    "source": "tatoeba:99770"
    }
   ],
-  "meaning_th": "ทำไม",
+  "meaning_th": "ทุกปี",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-年",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "年",
+  "reading": "とし",
+  "romaji": "toshi",
+  "meaning_en": "year, counter for years",
+  "tags": [
+   "kanji",
+   "strokes-6"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ネン"
+   ],
+   "kun": [
+    "とし"
+   ]
+  },
+  "alt_readings": [
+   "ねん"
+  ],
+  "meaning_th": "ปี",
   "th_unverified": true
  },
  {
@@ -6637,101 +6866,77 @@
   "th_unverified": true
  },
  {
-  "id": "v-1158880",
+  "id": "v-1370760",
   "type": "vocab",
   "world": 2,
-  "japanese": "違う",
-  "reading": "ちがう",
-  "romaji": "chigau",
-  "meaning_en": "to differ",
+  "japanese": "吹く",
+  "reading": "ふく",
+  "romaji": "fuku",
+  "meaning_en": "to blow",
   "tags": [
    "vocab",
-   "v5u",
+   "v5k",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "おつりが違いますよ。",
-    "en": "You gave me the wrong change.",
-    "source": "tatoeba:227625"
+    "ja": "風が吹いている。",
+    "en": "The wind is blowing.",
+    "source": "tatoeba:84041"
    }
   ],
-  "meaning_th": "ต่างกัน, ไม่ใช่ (ผิด)",
+  "meaning_th": "(ลม) พัด, เป่า",
   "th_unverified": true
  },
  {
-  "id": "v-1604230",
+  "id": "v-1460850",
   "type": "vocab",
   "world": 2,
-  "japanese": "丸い",
-  "reading": "まるい",
-  "romaji": "marui",
-  "meaning_en": "round,circular",
+  "japanese": "難しい",
+  "reading": "むずかしい",
+  "romaji": "muzukashii",
+  "meaning_en": "difficult",
   "tags": [
    "vocab",
    "adj-i"
   ],
   "jlpt_level": 5,
+  "alt_readings": [
+   "むつかしい"
+  ],
   "examples": [
    {
-    "ja": "彼が仲裁してその場は丸く収めた。",
-    "en": "He intervened and settled the matter peacefully for the time being.",
-    "source": "tatoeba:119647"
+    "ja": "私は彼女に難しい質問をした。",
+    "en": "I asked her a difficult question.",
+    "source": "tatoeba:153328"
    }
   ],
-  "meaning_th": "กลม",
+  "meaning_th": "ยาก",
   "th_unverified": true
  },
  {
-  "id": "v-1479890",
+  "id": "v-2005860",
   "type": "vocab",
   "world": 2,
-  "japanese": "半分",
-  "reading": "はんぶん",
-  "romaji": "hanbun",
-  "meaning_en": "half minute",
+  "japanese": "もう一度",
+  "reading": "もういちど",
+  "romaji": "mouichido",
+  "meaning_en": "again",
   "tags": [
    "vocab",
-   "adv",
-   "n"
+   "exp",
+   "adv"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "エミーはナプキンを半分に折りたたんだ。",
-    "en": "Emmy folded the napkin in half.",
-    "source": "tatoeba:227942"
+    "ja": "この番号にもう一度かけてみていただけますか。",
+    "en": "Can you try this number again?",
+    "source": "tatoeba:220155"
    }
   ],
-  "meaning_th": "ครึ่งหนึ่ง",
-  "th_unverified": true
- },
- {
-  "id": "kj-半",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "半",
-  "reading": "はん",
-  "romaji": "han",
-  "meaning_en": "half, middle, odd number",
-  "tags": [
-   "kanji",
-   "strokes-5"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ハン"
-   ],
-   "kun": [
-    "なか.ば"
-   ]
-  },
-  "alt_readings": [
-   "なか"
-  ],
-  "meaning_th": "ครึ่ง",
+  "meaning_th": "อีกครั้ง",
   "th_unverified": true
  },
  {
@@ -6839,216 +7044,6 @@
   "th_unverified": true
  },
  {
-  "id": "v-1370760",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "吹く",
-  "reading": "ふく",
-  "romaji": "fuku",
-  "meaning_en": "to blow",
-  "tags": [
-   "vocab",
-   "v5k",
-   "vi"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "潮を吹いたぞ。",
-    "en": "There she blows!",
-    "source": "tatoeba:126142"
-   }
-  ],
-  "meaning_th": "(ลม) พัด, เป่า",
-  "th_unverified": true
- },
- {
-  "id": "v-1460850",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "難しい",
-  "reading": "むずかしい",
-  "romaji": "muzukashii",
-  "meaning_en": "difficult",
-  "tags": [
-   "vocab",
-   "adj-i"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "むつかしい"
-  ],
-  "examples": [
-   {
-    "ja": "あの老人は食べ物に難しい。",
-    "en": "That old man is a fussy eater.",
-    "source": "tatoeba:230415"
-   }
-  ],
-  "meaning_th": "ยาก",
-  "th_unverified": true
- },
- {
-  "id": "v-1584350",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "毎月",
-  "reading": "まいげつ",
-  "romaji": "maigetsu",
-  "meaning_en": "every month",
-  "tags": [
-   "vocab",
-   "adv",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "まいつき"
-  ],
-  "examples": [
-   {
-    "ja": "私は両親には必ず毎月手紙を書きます。",
-    "en": "I never fail to write to my parents every month.",
-    "source": "tatoeba:152325"
-   }
-  ],
-  "meaning_th": "ทุกเดือน",
-  "th_unverified": true
- },
- {
-  "id": "kj-毎",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "毎",
-  "reading": "まい",
-  "romaji": "mai",
-  "meaning_en": "every",
-  "tags": [
-   "kanji",
-   "strokes-6"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "マイ"
-   ],
-   "kun": [
-    "ごと",
-    "ごと.に"
-   ]
-  },
-  "alt_readings": [
-   "ごと"
-  ],
-  "meaning_th": "ทุก ๆ",
-  "th_unverified": true
- },
- {
-  "id": "kj-月",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "月",
-  "reading": "げつ",
-  "romaji": "getsu",
-  "meaning_en": "month, moon",
-  "tags": [
-   "kanji",
-   "strokes-4"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ゲツ",
-    "ガツ"
-   ],
-   "kun": [
-    "つき"
-   ]
-  },
-  "alt_readings": [
-   "つき",
-   "がつ"
-  ],
-  "meaning_th": "เดือน, ดวงจันทร์",
-  "th_unverified": true
- },
- {
-  "id": "v-1468060",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "年",
-  "reading": "とし",
-  "romaji": "toshi",
-  "meaning_en": "year",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "一月は年の一番目の月です。",
-    "en": "January is the first month of the year.",
-    "source": "tatoeba:190663"
-   }
-  ],
-  "meaning_th": "ปี, อายุ",
-  "th_unverified": true
- },
- {
-  "id": "kj-年",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "年",
-  "reading": "とし",
-  "romaji": "toshi",
-  "meaning_en": "year, counter for years",
-  "tags": [
-   "kanji",
-   "strokes-6"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ネン"
-   ],
-   "kun": [
-    "とし"
-   ]
-  },
-  "alt_readings": [
-   "ねん"
-  ],
-  "meaning_th": "ปี",
-  "th_unverified": true
- },
- {
-  "id": "v-1189360",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "どちら",
-  "reading": "どちら",
-  "romaji": "dochira",
-  "meaning_en": "which of two",
-  "tags": [
-   "vocab",
-   "pn"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "どっち"
-  ],
-  "examples": [
-   {
-    "ja": "あの〜郵便局はどちらでしょうか。",
-    "en": "Uh..., where's the post office?",
-    "source": "tatoeba:231383"
-   }
-  ],
-  "meaning_th": "อันไหน (จากสองอัน), ทางไหน",
-  "th_unverified": true
- },
- {
   "id": "v-1223640",
   "type": "vocab",
   "world": 2,
@@ -7096,103 +7091,75 @@
   "th_unverified": true
  },
  {
-  "id": "v-1584360",
+  "id": "v-1012620",
   "type": "vocab",
   "world": 2,
-  "japanese": "毎年",
-  "reading": "まいねん",
-  "romaji": "mainen",
-  "meaning_en": "every year",
+  "japanese": "もっと",
+  "reading": "もっと",
+  "romaji": "motto",
+  "meaning_en": "more",
   "tags": [
    "vocab",
-   "adv",
+   "adv"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "あなたはもっと理性的であるべきだ。",
+    "en": "You should be more reasonable.",
+    "source": "tatoeba:232346"
+   }
+  ],
+  "meaning_th": "มากกว่านี้, อีก",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1468060",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "年",
+  "reading": "とし",
+  "romaji": "toshi",
+  "meaning_en": "year",
+  "tags": [
+   "vocab",
    "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "お年をお聞きしてよろしいでしょうか。",
+    "en": "Might I ask your age?",
+    "source": "tatoeba:226785"
+   }
+  ],
+  "meaning_th": "ปี, อายุ",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1189360",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "どちら",
+  "reading": "どちら",
+  "romaji": "dochira",
+  "meaning_en": "which of two",
+  "tags": [
+   "vocab",
+   "pn"
   ],
   "jlpt_level": 5,
   "alt_readings": [
-   "まいとし"
+   "どっち"
   ],
   "examples": [
    {
-    "ja": "彼は毎年軽井沢へ行く。",
-    "en": "He goes to Karuizawa every year.",
-    "source": "tatoeba:99770"
+    "ja": "あの〜郵便局はどちらでしょうか。",
+    "en": "Uh..., where's the post office?",
+    "source": "tatoeba:231383"
    }
   ],
-  "meaning_th": "ทุกปี",
-  "th_unverified": true
- },
- {
-  "id": "v-1540170",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "友達",
-  "reading": "ともだち",
-  "romaji": "tomodachi",
-  "meaning_en": "friend",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "犬は人間の最も親しい友達である。",
-    "en": "Dogs are man's closest friends.",
-    "source": "tatoeba:175256"
-   }
-  ],
-  "meaning_th": "เพื่อน",
-  "th_unverified": true
- },
- {
-  "id": "kj-友",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "友",
-  "reading": "ゆう",
-  "romaji": "yuu",
-  "meaning_en": "friend",
-  "tags": [
-   "kanji",
-   "strokes-4"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ユウ"
-   ],
-   "kun": [
-    "とも"
-   ]
-  },
-  "alt_readings": [
-   "とも"
-  ],
-  "meaning_th": "เพื่อน",
-  "th_unverified": true
- },
- {
-  "id": "v-1430250",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "鳥",
-  "reading": "とり",
-  "romaji": "tori",
-  "meaning_en": "bird",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "鳥は料理人がほどよく焼いた。",
-    "en": "The fowls were well roasted by the cook.",
-    "source": "tatoeba:125770"
-   }
-  ],
-  "meaning_th": "นก",
+  "meaning_th": "อันไหน (จากสองอัน), ทางไหน",
   "th_unverified": true
  },
  {
@@ -7211,9 +7178,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は急に痛みを覚えた。",
-    "en": "He felt a sudden pain.",
-    "source": "tatoeba:108460"
+    "ja": "彼は１日に英単語を１０語覚えた。",
+    "en": "He memorized ten English words a day.",
+    "source": "tatoeba:115223"
    }
   ],
   "meaning_th": "จำ, จำได้",
@@ -7247,8 +7214,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "新",
-  "reading": "しん",
-  "romaji": "shin",
+  "reading": "あたら",
+  "romaji": "atara",
   "meaning_en": "new",
   "tags": [
    "kanji",
@@ -7267,45 +7234,37 @@
    ]
   },
   "alt_readings": [
-   "あたら",
    "あら",
-   "にい"
+   "にい",
+   "しん"
   ],
   "meaning_th": "ใหม่",
   "th_unverified": true
  },
  {
-  "id": "v-2005860",
+  "id": "v-2546180",
   "type": "vocab",
   "world": 2,
-  "japanese": "もう一度",
-  "reading": "もういちど",
-  "romaji": "mouichido",
-  "meaning_en": "again",
+  "japanese": "だんだん",
+  "reading": "だんだん",
+  "romaji": "dandan",
+  "meaning_en": "gradually",
   "tags": [
    "vocab",
-   "exp",
-   "adv"
+   "int"
   ],
   "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "この番号にもう一度かけてみていただけますか。",
-    "en": "Can you try this number again?",
-    "source": "tatoeba:220155"
-   }
-  ],
-  "meaning_th": "อีกครั้ง",
+  "meaning_th": "ค่อย ๆ, ทีละนิด",
   "th_unverified": true
  },
  {
-  "id": "v-1253020",
+  "id": "v-1540170",
   "type": "vocab",
   "world": 2,
-  "japanese": "とり肉",
-  "reading": "とりにく",
-  "romaji": "toriniku",
-  "meaning_en": "chicken meat",
+  "japanese": "友達",
+  "reading": "ともだち",
+  "romaji": "tomodachi",
+  "meaning_en": "friend",
   "tags": [
    "vocab",
    "n"
@@ -7313,72 +7272,69 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "鶏肉を３ポンド分ください。",
-    "en": "I'd like three pounds of chicken.",
-    "source": "tatoeba:125767"
+    "ja": "犬は人間の最も親しい友達である。",
+    "en": "Dogs are man's closest friends.",
+    "source": "tatoeba:175256"
    }
   ],
-  "meaning_th": "เนื้อไก่",
+  "meaning_th": "เพื่อน",
   "th_unverified": true
  },
  {
-  "id": "v-1579630",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "七日",
-  "reading": "なのか",
-  "romaji": "nanoka",
-  "meaning_en": "seven days,the seventh day",
-  "tags": [
-   "vocab",
-   "n"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "１月７日付けのお手紙、ありがとうございました。",
-    "en": "Thank you very much for your letter of January 7th.",
-    "source": "tatoeba:235802"
-   }
-  ],
-  "meaning_th": "วันที่ 7, เจ็ดวัน",
-  "th_unverified": true
- },
- {
-  "id": "kj-七",
+  "id": "kj-友",
   "type": "kanji",
   "world": 2,
-  "japanese": "七",
-  "reading": "しち",
-  "romaji": "shichi",
-  "meaning_en": "seven",
+  "japanese": "友",
+  "reading": "とも",
+  "romaji": "tomo",
+  "meaning_en": "friend",
   "tags": [
    "kanji",
-   "strokes-2"
+   "strokes-4"
   ],
   "jlpt_level": 5,
   "kanji_readings": {
    "on": [
-    "シチ"
+    "ユウ"
    ],
    "kun": [
-    "なな",
-    "なな.つ",
-    "なの"
+    "とも"
    ]
   },
   "alt_readings": [
-   "なな",
-   "なの"
+   "ゆう"
   ],
-  "meaning_th": "เจ็ด",
+  "meaning_th": "เพื่อน",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1430250",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "鳥",
+  "reading": "とり",
+  "romaji": "tori",
+  "meaning_en": "bird",
+  "tags": [
+   "vocab",
+   "n"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "鳥は料理人がほどよく焼いた。",
+    "en": "The fowls were well roasted by the cook.",
+    "source": "tatoeba:125770"
+   }
+  ],
+  "meaning_th": "นก",
   "th_unverified": true
  },
  {
   "id": "v-1589600",
   "type": "vocab",
   "world": 2,
-  "japanese": "終る",
+  "japanese": "終わる",
   "reading": "おわる",
   "romaji": "owaru",
   "meaning_en": "to finish",
@@ -7422,26 +7378,129 @@
   "th_unverified": true
  },
  {
-  "id": "v-1012620",
+  "id": "v-1253020",
   "type": "vocab",
   "world": 2,
-  "japanese": "もっと",
-  "reading": "もっと",
-  "romaji": "motto",
-  "meaning_en": "more",
+  "japanese": "鶏肉",
+  "reading": "とりにく",
+  "romaji": "toriniku",
+  "meaning_en": "chicken meat",
   "tags": [
    "vocab",
-   "adv"
+   "n"
+  ],
+  "jlpt_level": 5,
+  "alt_readings": [
+   "けいにく"
+  ],
+  "examples": [
+   {
+    "ja": "鶏肉を３ポンド分ください。",
+    "en": "I'd like three pounds of chicken.",
+    "source": "tatoeba:125767"
+   }
+  ],
+  "meaning_th": "เนื้อไก่",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1579630",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "七日",
+  "reading": "なのか",
+  "romaji": "nanoka",
+  "meaning_en": "seven days,the seventh day",
+  "tags": [
+   "vocab",
+   "n"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "あなたはもっと理性的であるべきだ。",
-    "en": "You should be more reasonable.",
-    "source": "tatoeba:232346"
+    "ja": "１月７日付けのお手紙、ありがとうございました。",
+    "en": "Thank you very much for your letter of January 7th.",
+    "source": "tatoeba:235802"
    }
   ],
-  "meaning_th": "มากกว่านี้, อีก",
+  "meaning_th": "วันที่ 7, เจ็ดวัน",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-七",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "七",
+  "reading": "なな",
+  "romaji": "nana",
+  "meaning_en": "seven",
+  "tags": [
+   "kanji",
+   "strokes-2"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "シチ"
+   ],
+   "kun": [
+    "なな",
+    "なな.つ",
+    "なの"
+   ]
+  },
+  "alt_readings": [
+   "なの",
+   "しち"
+  ],
+  "meaning_th": "เจ็ด",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1289590",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "困る",
+  "reading": "こまる",
+  "romaji": "komaru",
+  "meaning_en": "to be worried",
+  "tags": [
+   "vocab",
+   "v5r",
+   "vi"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "彼は返事に困った。",
+    "en": "He was at a loss for an answer.",
+    "source": "tatoeba:100128"
+   }
+  ],
+  "meaning_th": "ลำบากใจ, แย่แล้ว (ไม่รู้จะทำยังไง)",
+  "th_unverified": true
+ },
+ {
+  "id": "v-1467720",
+  "type": "vocab",
+  "world": 2,
+  "japanese": "熱い",
+  "reading": "あつい",
+  "romaji": "atsui",
+  "meaning_en": "hot to the touch",
+  "tags": [
+   "vocab",
+   "adj-i"
+  ],
+  "jlpt_level": 5,
+  "examples": [
+   {
+    "ja": "スープは熱いうちに召し上がって下さい。",
+    "en": "Eat your soup while it is hot.",
+    "source": "tatoeba:215035"
+   }
+  ],
+  "meaning_th": "ร้อน (เมื่อสัมผัส)",
   "th_unverified": true
  },
  {
@@ -7472,8 +7531,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "名",
-  "reading": "めい",
-  "romaji": "mei",
+  "reading": "な",
+  "romaji": "na",
   "meaning_en": "name, noted, distinguished",
   "tags": [
    "kanji",
@@ -7490,7 +7549,7 @@
    ]
   },
   "alt_readings": [
-   "な",
+   "めい",
    "みょう"
   ],
   "meaning_th": "ชื่อ, มีชื่อเสียง",
@@ -7550,66 +7609,53 @@
   "th_unverified": true
  },
  {
-  "id": "v-1289590",
+  "id": "v-1548370",
   "type": "vocab",
   "world": 2,
-  "japanese": "困る",
-  "reading": "こまる",
-  "romaji": "komaru",
-  "meaning_en": "to be worried",
+  "japanese": "頼む",
+  "reading": "たのむ",
+  "romaji": "tanomu",
+  "meaning_en": "to ask",
   "tags": [
    "vocab",
-   "v5r",
-   "vi"
+   "v5m",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は返事に困った。",
-    "en": "He was at a loss for an answer.",
-    "source": "tatoeba:100128"
+    "ja": "彼は私に助けてと頼んだ。",
+    "en": "He asked me to help him.",
+    "source": "tatoeba:106042"
    }
   ],
-  "meaning_th": "ลำบากใจ, แย่แล้ว (ไม่รู้จะทำยังไง)",
+  "meaning_th": "ขอร้อง, ฝาก, สั่ง (อาหาร)",
   "th_unverified": true
  },
  {
-  "id": "v-1467720",
+  "id": "v-1000420",
   "type": "vocab",
   "world": 2,
-  "japanese": "熱い",
-  "reading": "あつい",
-  "romaji": "atsui",
-  "meaning_en": "hot to the touch",
+  "japanese": "あの",
+  "reading": "あの",
+  "romaji": "ano",
+  "meaning_en": "um..",
   "tags": [
    "vocab",
-   "adj-i"
+   "adj-pn"
   ],
   "jlpt_level": 5,
+  "alt_readings": [
+   "あん"
+  ],
   "examples": [
    {
-    "ja": "スープは熱いうちに召し上がって下さい。",
-    "en": "Eat your soup while it is hot.",
-    "source": "tatoeba:215035"
+    "ja": "あのおいしいワインをなぜ飲まないんだい。",
+    "en": "Why not try that delicious wine?",
+    "source": "tatoeba:231361"
    }
   ],
-  "meaning_th": "ร้อน (เมื่อสัมผัส)",
-  "th_unverified": true
- },
- {
-  "id": "v-2216120",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "これ",
-  "reading": "これ",
-  "romaji": "kore",
-  "meaning_en": "this",
-  "tags": [
-   "vocab",
-   "int"
-  ],
-  "jlpt_level": 5,
-  "meaning_th": "นี่, อันนี้",
+  "meaning_th": "นั่น… (ที่อยู่ไกล), เอ่อ…",
   "th_unverified": true
  },
  {
@@ -7627,9 +7673,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "２日で３つの州を走破した。",
-    "en": "We covered three states in two days.",
-    "source": "tatoeba:235418"
+    "ja": "それは１週間前、すなわち４月２日に行われた。",
+    "en": "It was due a week ago, namely on April second.",
+    "source": "tatoeba:205590"
    }
   ],
   "meaning_th": "วันที่ 2, สองวัน",
@@ -7682,36 +7728,36 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼の文章はとても主観的だ。",
-    "en": "His writing is very subjective.",
-    "source": "tatoeba:116191"
+    "ja": "次の文章を日本語に直しなさい。",
+    "en": "Put the following sentences into Japanese.",
+    "source": "tatoeba:150227"
    }
   ],
   "meaning_th": "ประโยค, ข้อความ, บทความ",
   "th_unverified": true
  },
  {
-  "id": "v-1548370",
+  "id": "v-1310620",
   "type": "vocab",
   "world": 2,
-  "japanese": "頼む",
-  "reading": "たのむ",
-  "romaji": "tanomu",
-  "meaning_en": "to ask",
+  "japanese": "止まる",
+  "reading": "とまる",
+  "romaji": "tomaru",
+  "meaning_en": "to come to a halt",
   "tags": [
    "vocab",
-   "v5m",
-   "vt"
+   "v5r",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は私に助けてと頼んだ。",
-    "en": "He asked me to help him.",
-    "source": "tatoeba:106042"
+    "ja": "エンジンが止まった。",
+    "en": "The engine died.",
+    "source": "tatoeba:227869"
    }
   ],
-  "meaning_th": "ขอร้อง, ฝาก, สั่ง (อาหาร)",
+  "meaning_th": "หยุด (รถ/นาฬิกาหยุด)",
   "th_unverified": true
  },
  {
@@ -7735,25 +7781,6 @@
    }
   ],
   "meaning_th": "ดี",
-  "th_unverified": true
- },
- {
-  "id": "v-2216210",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "それ",
-  "reading": "それ",
-  "romaji": "sore",
-  "meaning_en": "that",
-  "tags": [
-   "vocab",
-   "int"
-  ],
-  "jlpt_level": 5,
-  "alt_readings": [
-   "それっ"
-  ],
-  "meaning_th": "นั่น, อันนั้น",
   "th_unverified": true
  },
  {
@@ -7803,27 +7830,56 @@
   "th_unverified": true
  },
  {
-  "id": "v-1310620",
+  "id": "v-1227560",
   "type": "vocab",
   "world": 2,
-  "japanese": "止まる",
-  "reading": "とまる",
-  "romaji": "tomaru",
-  "meaning_en": "to come to a halt",
+  "japanese": "休む",
+  "reading": "やすむ",
+  "romaji": "yasumu",
+  "meaning_en": "to rest",
   "tags": [
    "vocab",
-   "v5r",
+   "v5m",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "エンジンが止まった。",
-    "en": "The engine died.",
-    "source": "tatoeba:227869"
+    "ja": "ここで休みましょう。",
+    "en": "Let's take a rest here.",
+    "source": "tatoeba:224571"
    }
   ],
-  "meaning_th": "หยุด (เองหยุด)",
+  "meaning_th": "พัก, หยุด (งาน/เรียน)",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-休",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "休",
+  "reading": "やす",
+  "romaji": "yasu",
+  "meaning_en": "rest, day off, retire",
+  "tags": [
+   "kanji",
+   "strokes-6"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "キュウ"
+   ],
+   "kun": [
+    "やす.む",
+    "やす.まる",
+    "やす.める"
+   ]
+  },
+  "alt_readings": [
+   "きゅう"
+  ],
+  "meaning_th": "พัก, หยุด",
   "th_unverified": true
  },
  {
@@ -7847,22 +7903,6 @@
    }
   ],
   "meaning_th": "ยุ่ง",
-  "th_unverified": true
- },
- {
-  "id": "v-2546180",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "だんだん",
-  "reading": "だんだん",
-  "romaji": "dandan",
-  "meaning_en": "gradually",
-  "tags": [
-   "vocab",
-   "int"
-  ],
-  "jlpt_level": 5,
-  "meaning_th": "ค่อย ๆ, ทีละนิด",
   "th_unverified": true
  },
  {
@@ -7975,56 +8015,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1227560",
+  "id": "v-1236900",
   "type": "vocab",
   "world": 2,
-  "japanese": "休む",
-  "reading": "やすむ",
-  "romaji": "yasumu",
-  "meaning_en": "to rest",
+  "japanese": "教える",
+  "reading": "おしえる",
+  "romaji": "oshieru",
+  "meaning_en": "to teach, to tell",
   "tags": [
    "vocab",
-   "v5m",
-   "vi"
+   "v1",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼はよく会合を休む。",
-    "en": "He often absents himself from meetings.",
-    "source": "tatoeba:110418"
+    "ja": "郵便局へ行く道を教えて下さい。",
+    "en": "Please tell me the way to the post office.",
+    "source": "tatoeba:79160"
    }
   ],
-  "meaning_th": "พัก, หยุด (งาน/เรียน)",
-  "th_unverified": true
- },
- {
-  "id": "kj-休",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "休",
-  "reading": "きゅう",
-  "romaji": "kyuu",
-  "meaning_en": "rest, day off, retire",
-  "tags": [
-   "kanji",
-   "strokes-6"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "キュウ"
-   ],
-   "kun": [
-    "やす.む",
-    "やす.まる",
-    "やす.める"
-   ]
-  },
-  "alt_readings": [
-   "やす"
-  ],
-  "meaning_th": "พัก, หยุด",
+  "meaning_th": "สอน, บอก",
   "th_unverified": true
  },
  {
@@ -8132,27 +8143,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1236900",
+  "id": "v-1180470",
   "type": "vocab",
   "world": 2,
-  "japanese": "教える",
-  "reading": "おしえる",
-  "romaji": "oshieru",
-  "meaning_en": "to teach, to tell",
+  "japanese": "押す",
+  "reading": "おす",
+  "romaji": "osu",
+  "meaning_en": "to push, to stamp something",
   "tags": [
    "vocab",
-   "v1",
+   "v5s",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "郵便局へ行く道を教えて下さい。",
-    "en": "Please tell me the way to the post office.",
-    "source": "tatoeba:79160"
+    "ja": "ボタンを押しましたか。",
+    "en": "Did you push the button?",
+    "source": "tatoeba:196246"
    }
   ],
-  "meaning_th": "สอน, บอก",
+  "meaning_th": "กด, ดัน, ประทับ (ตรา)",
   "th_unverified": true
  },
  {
@@ -8193,9 +8204,9 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "今度の休みはどこへ行くの？",
-    "en": "Where are you going on your vacation?",
-    "source": "tatoeba:172173"
+    "ja": "１０時４０分から１１時まで休み時間です。",
+    "en": "We have a break from 10:40 to 11:00.",
+    "source": "tatoeba:236056"
    }
   ],
   "meaning_th": "วันหยุด, การพัก",
@@ -8229,8 +8240,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "四",
-  "reading": "し",
-  "romaji": "shi",
+  "reading": "よん",
+  "romaji": "yon",
   "meaning_en": "four",
   "tags": [
    "kanji",
@@ -8251,33 +8262,33 @@
   "alt_readings": [
    "よ",
    "よっ",
-   "よん"
+   "し"
   ],
   "meaning_th": "สี่",
   "th_unverified": true
  },
  {
-  "id": "v-1180470",
+  "id": "v-1323560",
   "type": "vocab",
   "world": 2,
-  "japanese": "押す",
-  "reading": "おす",
-  "romaji": "osu",
-  "meaning_en": "to push, to stamp something",
+  "japanese": "借りる",
+  "reading": "かりる",
+  "romaji": "kariru",
+  "meaning_en": "to borrow",
   "tags": [
    "vocab",
-   "v5s",
+   "v1",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "ボタンを押しましたか。",
-    "en": "Did you push the button?",
-    "source": "tatoeba:196246"
+    "ja": "彼は友人から金を借りた。",
+    "en": "He borrowed money from his friend.",
+    "source": "tatoeba:99329"
    }
   ],
-  "meaning_th": "กด, ดัน, ประทับ (ตรา)",
+  "meaning_th": "ยืม",
   "th_unverified": true
  },
  {
@@ -8345,13 +8356,13 @@
   "th_unverified": true
  },
  {
-  "id": "v-1323560",
+  "id": "v-1508390",
   "type": "vocab",
   "world": 2,
-  "japanese": "借りる",
-  "reading": "かりる",
-  "romaji": "kariru",
-  "meaning_en": "to borrow",
+  "japanese": "並べる",
+  "reading": "ならべる",
+  "romaji": "naraberu",
+  "meaning_en": "to line up,to set up",
   "tags": [
    "vocab",
    "v1",
@@ -8360,12 +8371,12 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "車を借りたいのですが。",
-    "en": "I'd like to rent a car.",
-    "source": "tatoeba:148953"
+    "ja": "大きさ順に本を並べた。",
+    "en": "We arranged the books according to size.",
+    "source": "tatoeba:185694"
    }
   ],
-  "meaning_th": "ยืม",
+  "meaning_th": "เรียง, จัดเรียง",
   "th_unverified": true
  },
  {
@@ -8440,27 +8451,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1508390",
+  "id": "v-1360010",
   "type": "vocab",
   "world": 2,
-  "japanese": "並べる",
-  "reading": "ならべる",
-  "romaji": "naraberu",
-  "meaning_en": "to line up,to set up",
+  "japanese": "寝る",
+  "reading": "ねる",
+  "romaji": "neru",
+  "meaning_en": "to go to bed,to sleep",
   "tags": [
    "vocab",
    "v1",
-   "vt"
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "大きさ順に本を並べた。",
-    "en": "We arranged the books according to size.",
-    "source": "tatoeba:185694"
+    "ja": "彼は早く寝た。",
+    "en": "He went to bed early.",
+    "source": "tatoeba:102865"
    }
   ],
-  "meaning_th": "เรียง, จัดเรียง",
+  "meaning_th": "นอน, เข้านอน",
   "th_unverified": true
  },
  {
@@ -8494,7 +8505,7 @@
   "id": "v-1586330",
   "type": "vocab",
   "world": 2,
-  "japanese": "朝御飯",
+  "japanese": "朝ごはん",
   "reading": "あさごはん",
   "romaji": "asagohan",
   "meaning_en": "breakfast",
@@ -8541,27 +8552,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1360010",
+  "id": "v-1307500",
   "type": "vocab",
   "world": 2,
-  "japanese": "寝る",
-  "reading": "ねる",
-  "romaji": "neru",
-  "meaning_en": "to go to bed,to sleep",
+  "japanese": "始まる",
+  "reading": "はじまる",
+  "romaji": "hajimaru",
+  "meaning_en": "to begin",
   "tags": [
    "vocab",
-   "v1",
+   "v5r",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は早く寝た。",
-    "en": "He went to bed early.",
-    "source": "tatoeba:102865"
+    "ja": "また始まった。",
+    "en": "There you go again.",
+    "source": "tatoeba:195437"
    }
   ],
-  "meaning_th": "นอน, เข้านอน",
+  "meaning_th": "เริ่มขึ้น (งาน/เรียนเริ่ม)",
   "th_unverified": true
  },
  {
@@ -8639,27 +8650,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1307500",
+  "id": "v-1451150",
   "type": "vocab",
   "world": 2,
-  "japanese": "始まる",
-  "reading": "はじまる",
-  "romaji": "hajimaru",
-  "meaning_en": "to begin",
+  "japanese": "働く",
+  "reading": "はたらく",
+  "romaji": "hataraku",
+  "meaning_en": "to work",
   "tags": [
    "vocab",
-   "v5r",
+   "v5k",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "また始まった。",
-    "en": "There you go again.",
-    "source": "tatoeba:195437"
+    "ja": "私は農場で働いた。",
+    "en": "I worked on a farm.",
+    "source": "tatoeba:154640"
    }
   ],
-  "meaning_th": "เริ่ม (เองเริ่ม)",
+  "meaning_th": "ทำงาน",
   "th_unverified": true
  },
  {
@@ -8763,27 +8774,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1451150",
+  "id": "v-1562350",
   "type": "vocab",
   "world": 2,
-  "japanese": "働く",
-  "reading": "はたらく",
-  "romaji": "hataraku",
-  "meaning_en": "to work",
+  "japanese": "話す",
+  "reading": "はなす",
+  "romaji": "hanasu",
+  "meaning_en": "to speak",
   "tags": [
    "vocab",
-   "v5k",
-   "vi"
+   "v5s",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "私は農場で働いた。",
-    "en": "I worked on a farm.",
-    "source": "tatoeba:154640"
+    "ja": "俺に話してるのか？",
+    "en": "Are you talking to me?",
+    "source": "tatoeba:188394"
    }
   ],
-  "meaning_th": "ทำงาน",
+  "meaning_th": "พูด, คุย",
   "th_unverified": true
  },
  {
@@ -8856,27 +8867,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1562350",
+  "id": "v-1239730",
   "type": "vocab",
   "world": 2,
-  "japanese": "話す",
-  "reading": "はなす",
-  "romaji": "hanasu",
-  "meaning_en": "to speak",
+  "japanese": "曲がる",
+  "reading": "まがる",
+  "romaji": "magaru",
+  "meaning_en": "to turn,to bend",
   "tags": [
    "vocab",
-   "v5s",
-   "vt"
+   "v5r",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "俺に話してるのか？",
-    "en": "Are you talking to me?",
-    "source": "tatoeba:188394"
+    "ja": "彼は角で左に曲がった。",
+    "en": "He turned to the left at the corner.",
+    "source": "tatoeba:108902"
    }
   ],
-  "meaning_th": "พูด, คุย",
+  "meaning_th": "เลี้ยว, งอ",
   "th_unverified": true
  },
  {
@@ -8951,27 +8962,59 @@
   "th_unverified": true
  },
  {
-  "id": "v-1239730",
+  "id": "v-1456360",
   "type": "vocab",
   "world": 2,
-  "japanese": "曲る",
-  "reading": "まがる",
-  "romaji": "magaru",
-  "meaning_en": "to turn,to bend",
+  "japanese": "読む",
+  "reading": "よむ",
+  "romaji": "yomu",
+  "meaning_en": "to read",
   "tags": [
    "vocab",
-   "v5r",
-   "vi"
+   "v5m",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は角で左に曲がった。",
-    "en": "He turned to the left at the corner.",
-    "source": "tatoeba:108902"
+    "ja": "彼は新聞を読んでいた。",
+    "en": "He was reading a newspaper.",
+    "source": "tatoeba:103744"
    }
   ],
-  "meaning_th": "เลี้ยว, งอ",
+  "meaning_th": "อ่าน",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-読",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "読",
+  "reading": "よ",
+  "romaji": "yo",
+  "meaning_en": "read",
+  "tags": [
+   "kanji",
+   "strokes-14"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "ドク",
+    "トク",
+    "トウ"
+   ],
+   "kun": [
+    "よ.む",
+    "よ.み"
+   ]
+  },
+  "alt_readings": [
+   "どく",
+   "とく",
+   "とう"
+  ],
+  "meaning_th": "อ่าน",
   "th_unverified": true
  },
  {
@@ -9045,59 +9088,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1456360",
+  "id": "v-1378690",
   "type": "vocab",
   "world": 2,
-  "japanese": "読む",
-  "reading": "よむ",
-  "romaji": "yomu",
-  "meaning_en": "to read",
+  "japanese": "生まれる",
+  "reading": "うまれる",
+  "romaji": "umareru",
+  "meaning_en": "to be born",
   "tags": [
    "vocab",
-   "v5m",
-   "vt"
+   "v1",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は新聞を読んでいた。",
-    "en": "He was reading a newspaper.",
-    "source": "tatoeba:103744"
+    "ja": "いつ生まれましたか。",
+    "en": "When were you born?",
+    "source": "tatoeba:228631"
    }
   ],
-  "meaning_th": "อ่าน",
-  "th_unverified": true
- },
- {
-  "id": "kj-読",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "読",
-  "reading": "どく",
-  "romaji": "doku",
-  "meaning_en": "read",
-  "tags": [
-   "kanji",
-   "strokes-14"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ドク",
-    "トク",
-    "トウ"
-   ],
-   "kun": [
-    "よ.む",
-    "よ.み"
-   ]
-  },
-  "alt_readings": [
-   "よ",
-   "とく",
-   "とう"
-  ],
-  "meaning_th": "อ่าน",
+  "meaning_th": "เกิด",
   "th_unverified": true
  },
  {
@@ -9171,27 +9182,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1378690",
+  "id": "v-1473950",
   "type": "vocab",
   "world": 2,
-  "japanese": "生まれる",
-  "reading": "うまれる",
-  "romaji": "umareru",
-  "meaning_en": "to be born",
+  "japanese": "売る",
+  "reading": "うる",
+  "romaji": "uru",
+  "meaning_en": "to sell",
   "tags": [
    "vocab",
-   "v1",
-   "vi"
+   "v5r",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は大阪で生まれた。",
-    "en": "He was born in Osaka.",
-    "source": "tatoeba:102410"
+    "ja": "彼は金で国を売った。",
+    "en": "He sold his country for money.",
+    "source": "tatoeba:108241"
    }
   ],
-  "meaning_th": "เกิด",
+  "meaning_th": "ขาย",
   "th_unverified": true
  },
  {
@@ -9270,27 +9281,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1473950",
+  "id": "v-1512130",
   "type": "vocab",
   "world": 2,
-  "japanese": "売る",
-  "reading": "うる",
-  "romaji": "uru",
-  "meaning_en": "to sell",
+  "japanese": "返す",
+  "reading": "かえす",
+  "romaji": "kaesu",
+  "meaning_en": "to return something",
   "tags": [
    "vocab",
-   "v5r",
+   "v5s",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は金で国を売った。",
-    "en": "He sold his country for money.",
-    "source": "tatoeba:108241"
+    "ja": "お金は明日返すよ。",
+    "en": "I'll give you back the money tomorrow.",
+    "source": "tatoeba:227236"
    }
   ],
-  "meaning_th": "ขาย",
+  "meaning_th": "คืน (ของ)",
   "th_unverified": true
  },
  {
@@ -9364,27 +9375,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1512130",
+  "id": "v-1221270",
   "type": "vocab",
   "world": 2,
-  "japanese": "返す",
-  "reading": "かえす",
-  "romaji": "kaesu",
-  "meaning_en": "to return something",
+  "japanese": "帰る",
+  "reading": "かえる",
+  "romaji": "kaeru",
+  "meaning_en": "to go back",
   "tags": [
    "vocab",
-   "v5s",
-   "vt"
+   "v5r",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "お金は明日返すよ。",
-    "en": "I'll give you back the money tomorrow.",
-    "source": "tatoeba:227236"
+    "ja": "恋人よ、我に帰れ。",
+    "en": "Lover, come back to me.",
+    "source": "tatoeba:77432"
    }
   ],
-  "meaning_th": "คืน (ของ)",
+  "meaning_th": "กลับ (บ้าน)",
   "th_unverified": true
  },
  {
@@ -9489,27 +9500,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1221270",
+  "id": "v-1508380",
   "type": "vocab",
   "world": 2,
-  "japanese": "帰る",
-  "reading": "かえる",
-  "romaji": "kaeru",
-  "meaning_en": "to go back",
+  "japanese": "並ぶ",
+  "reading": "ならぶ",
+  "romaji": "narabu",
+  "meaning_en": "to line up,to stand in a line",
   "tags": [
    "vocab",
-   "v5r",
+   "v5b",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "客はみな帰った。",
-    "en": "The guests are all gone.",
-    "source": "tatoeba:182785"
+    "ja": "一列に並んで下さい。",
+    "en": "Please line up in a row.",
+    "source": "tatoeba:190024"
    }
   ],
-  "meaning_th": "กลับ (บ้าน)",
+  "meaning_th": "เข้าแถว, เรียงกัน",
   "th_unverified": true
  },
  {
@@ -9582,27 +9593,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1508380",
+  "id": "v-1376470",
   "type": "vocab",
   "world": 2,
-  "japanese": "並ぶ",
-  "reading": "ならぶ",
-  "romaji": "narabu",
-  "meaning_en": "to line up,to stand in a line",
+  "japanese": "晴れる",
+  "reading": "はれる",
+  "romaji": "hareru",
+  "meaning_en": "to be sunny",
   "tags": [
    "vocab",
-   "v5b",
+   "v1",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "一列に並んで下さい。",
-    "en": "Please line up in a row.",
-    "source": "tatoeba:190024"
+    "ja": "明日は晴れるだろう。",
+    "en": "It will be fine tomorrow.",
+    "source": "tatoeba:234451"
    }
   ],
-  "meaning_th": "เข้าแถว, เรียงกัน",
+  "meaning_th": "(ฟ้า) แจ่มใส",
   "th_unverified": true
  },
  {
@@ -9726,27 +9737,28 @@
   "th_unverified": true
  },
  {
-  "id": "v-1376470",
+  "id": "v-1606560",
   "type": "vocab",
   "world": 2,
-  "japanese": "晴れる",
-  "reading": "はれる",
-  "romaji": "hareru",
-  "meaning_en": "to be sunny",
+  "japanese": "わかる",
+  "reading": "わかる",
+  "romaji": "wakaru",
+  "meaning_en": "to be understood",
   "tags": [
    "vocab",
-   "v1",
-   "vi"
+   "v5r",
+   "vi",
+   "usually-kana"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "明日は晴れるだろう。",
-    "en": "It will be fine tomorrow.",
-    "source": "tatoeba:234451"
+    "ja": "メアリーは中国語がわかります。",
+    "en": "Mary understands Chinese.",
+    "source": "tatoeba:194727"
    }
   ],
-  "meaning_th": "(ฟ้า) แจ่มใส",
+  "meaning_th": "เข้าใจ",
   "th_unverified": true
  },
  {
@@ -9823,28 +9835,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1606560",
+  "id": "v-1444610",
   "type": "vocab",
   "world": 2,
-  "japanese": "わかる",
-  "reading": "わかる",
-  "romaji": "wakaru",
-  "meaning_en": "to be understood",
+  "japanese": "渡す",
+  "reading": "わたす",
+  "romaji": "watasu",
+  "meaning_en": "to hand over",
   "tags": [
    "vocab",
-   "v5r",
-   "vi",
-   "usually-kana"
+   "v5s",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "うわさは事実だとわかった。",
-    "en": "The rumor turned out to be true.",
-    "source": "tatoeba:228075"
+    "ja": "彼は手紙を秘書に渡した。",
+    "en": "He handed the letter to the secretary.",
+    "source": "tatoeba:104458"
    }
   ],
-  "meaning_th": "เข้าใจ",
+  "meaning_th": "ยื่นให้, ส่งให้",
   "th_unverified": true
  },
  {
@@ -9950,27 +9961,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1444610",
+  "id": "v-1542160",
   "type": "vocab",
   "world": 2,
-  "japanese": "渡す",
-  "reading": "わたす",
-  "romaji": "watasu",
-  "meaning_en": "to hand over",
+  "japanese": "遊ぶ",
+  "reading": "あそぶ",
+  "romaji": "asobu",
+  "meaning_en": "to play, to make a visit",
   "tags": [
    "vocab",
-   "v5s",
-   "vt"
+   "v5b",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は手紙を秘書に渡した。",
-    "en": "He handed the letter to the secretary.",
-    "source": "tatoeba:104458"
+    "ja": "昨夜はトランプをして遊んだ。",
+    "en": "We played cards last night.",
+    "source": "tatoeba:169661"
    }
   ],
-  "meaning_th": "ยื่นให้, ส่งให้",
+  "meaning_th": "เล่น, ไปเที่ยวหา",
   "th_unverified": true
  },
  {
@@ -10079,27 +10090,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1542160",
+  "id": "v-1547450",
   "type": "vocab",
   "world": 2,
-  "japanese": "遊ぶ",
-  "reading": "あそぶ",
-  "romaji": "asobu",
-  "meaning_en": "to play, to make a visit",
+  "japanese": "あびる",
+  "reading": "あびる",
+  "romaji": "abiru",
+  "meaning_en": "to bathe, to shower",
   "tags": [
    "vocab",
-   "v5b",
-   "vi"
+   "v1",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "その機械は今遊んでいる。",
-    "en": "The machine is lying idle.",
-    "source": "tatoeba:211540"
+    "ja": "屋根は日を浴びて輝いている。",
+    "en": "The roof is shining in the sun.",
+    "source": "tatoeba:188430"
    }
   ],
-  "meaning_th": "เล่น, ไปเที่ยวหา",
+  "meaning_th": "อาบ (น้ำ/ฝักบัว)",
   "th_unverified": true
  },
  {
@@ -10172,27 +10183,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1547450",
+  "id": "v-1514320",
   "type": "vocab",
   "world": 2,
-  "japanese": "あびる",
-  "reading": "あびる",
-  "romaji": "abiru",
-  "meaning_en": "to bathe, to shower",
+  "japanese": "歩く",
+  "reading": "あるく",
+  "romaji": "aruku",
+  "meaning_en": "to walk",
   "tags": [
    "vocab",
-   "v1",
-   "vt"
+   "v5k",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "屋根は日を浴びて輝いている。",
-    "en": "The roof is shining in the sun.",
-    "source": "tatoeba:188430"
+    "ja": "彼は歩くのが速い。",
+    "en": "He's a quick walker.",
+    "source": "tatoeba:100083"
    }
   ],
-  "meaning_th": "อาบ (น้ำ/ฝักบัว)",
+  "meaning_th": "เดิน",
   "th_unverified": true
  },
  {
@@ -10223,8 +10234,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "小",
-  "reading": "しょう",
-  "romaji": "shou",
+  "reading": "ちい",
+  "romaji": "chii",
   "meaning_en": "little, small",
   "tags": [
    "kanji",
@@ -10243,10 +10254,10 @@
    ]
   },
   "alt_readings": [
-   "ちい",
    "こ",
    "お",
-   "さ"
+   "さ",
+   "しょう"
   ],
   "meaning_th": "เล็ก",
   "th_unverified": true
@@ -10298,27 +10309,30 @@
   "th_unverified": true
  },
  {
-  "id": "v-1514320",
+  "id": "v-1587040",
   "type": "vocab",
   "world": 2,
-  "japanese": "歩く",
-  "reading": "あるく",
-  "romaji": "aruku",
-  "meaning_en": "to walk",
+  "japanese": "言う",
+  "reading": "いう",
+  "romaji": "iu",
+  "meaning_en": "to say",
   "tags": [
    "vocab",
-   "v5k",
-   "vi"
+   "v5u",
+   "vt"
   ],
   "jlpt_level": 5,
+  "alt_readings": [
+   "ゆう"
+  ],
   "examples": [
    {
-    "ja": "彼は歩くのが速い。",
-    "en": "He's a quick walker.",
-    "source": "tatoeba:100083"
+    "ja": "「みんなひと休みしようぜ」とジョンは言った。",
+    "en": "John said, \"Hey guys, let's take a break.\"",
+    "source": "tatoeba:236431"
    }
   ],
-  "meaning_th": "เดิน",
+  "meaning_th": "พูด, บอก",
   "th_unverified": true
  },
  {
@@ -10421,30 +10435,54 @@
   "th_unverified": true
  },
  {
-  "id": "v-1587040",
+  "id": "v-1473740",
   "type": "vocab",
   "world": 2,
-  "japanese": "言う",
-  "reading": "いう",
-  "romaji": "iu",
-  "meaning_en": "to say",
+  "japanese": "買う",
+  "reading": "かう",
+  "romaji": "kau",
+  "meaning_en": "to buy",
   "tags": [
    "vocab",
    "v5u",
    "vt"
   ],
   "jlpt_level": 5,
-  "alt_readings": [
-   "ゆう"
-  ],
   "examples": [
    {
-    "ja": "この動物は日本語で何と言いますか。",
-    "en": "What do you call this animal in Japanese?",
-    "source": "tatoeba:220315"
+    "ja": "昨日本を買った。",
+    "en": "I bought a book yesterday.",
+    "source": "tatoeba:169812"
    }
   ],
-  "meaning_th": "พูด, บอก",
+  "meaning_th": "ซื้อ",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-買",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "買",
+  "reading": "か",
+  "romaji": "ka",
+  "meaning_en": "buy",
+  "tags": [
+   "kanji",
+   "strokes-12"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "バイ"
+   ],
+   "kun": [
+    "か.う"
+   ]
+  },
+  "alt_readings": [
+   "ばい"
+  ],
+  "meaning_th": "ซื้อ",
   "th_unverified": true
  },
  {
@@ -10519,54 +10557,58 @@
   "th_unverified": true
  },
  {
-  "id": "v-1473740",
+  "id": "v-1343950",
   "type": "vocab",
   "world": 2,
-  "japanese": "買う",
-  "reading": "かう",
-  "romaji": "kau",
-  "meaning_en": "to buy",
+  "japanese": "書く",
+  "reading": "かく",
+  "romaji": "kaku",
+  "meaning_en": "to write",
   "tags": [
    "vocab",
-   "v5u",
+   "v5k",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "昨日本を買った。",
-    "en": "I bought a book yesterday.",
-    "source": "tatoeba:169812"
+    "ja": "トムはエントリーシートを書いている。",
+    "en": "Tom is filling out a job application form.",
+    "source": "tatoeba:2903639"
    }
   ],
-  "meaning_th": "ซื้อ",
+  "meaning_th": "เขียน",
   "th_unverified": true
  },
  {
-  "id": "kj-買",
+  "id": "kj-書",
   "type": "kanji",
   "world": 2,
-  "japanese": "買",
-  "reading": "ばい",
-  "romaji": "bai",
-  "meaning_en": "buy",
+  "japanese": "書",
+  "reading": "か",
+  "romaji": "ka",
+  "meaning_en": "write",
   "tags": [
    "kanji",
-   "strokes-12"
+   "strokes-10"
   ],
   "jlpt_level": 5,
   "kanji_readings": {
    "on": [
-    "バイ"
+    "ショ"
    ],
    "kun": [
-    "か.う"
+    "か.く",
+    "が.き",
+    "がき"
    ]
   },
   "alt_readings": [
-   "か"
+   "が",
+   "がき",
+   "しょ"
   ],
-  "meaning_th": "ซื้อ",
+  "meaning_th": "เขียน, หนังสือ",
   "th_unverified": true
  },
  {
@@ -10641,58 +10683,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1343950",
+  "id": "v-1411160",
   "type": "vocab",
   "world": 2,
-  "japanese": "書く",
-  "reading": "かく",
-  "romaji": "kaku",
-  "meaning_en": "to write",
+  "japanese": "貸す",
+  "reading": "かす",
+  "romaji": "kasu",
+  "meaning_en": "to lend",
   "tags": [
    "vocab",
-   "v5k",
+   "v5s",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "地図をかきましょうか？",
-    "en": "Shall I draw a map for you?",
-    "source": "tatoeba:126856"
+    "ja": "一万円貸してくれませんか。",
+    "en": "Can you lend me 10,000 yen?",
+    "source": "tatoeba:190043"
    }
   ],
-  "meaning_th": "เขียน",
-  "th_unverified": true
- },
- {
-  "id": "kj-書",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "書",
-  "reading": "しょ",
-  "romaji": "sho",
-  "meaning_en": "write",
-  "tags": [
-   "kanji",
-   "strokes-10"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "ショ"
-   ],
-   "kun": [
-    "か.く",
-    "が.き",
-    "がき"
-   ]
-  },
-  "alt_readings": [
-   "か",
-   "が",
-   "がき"
-  ],
-  "meaning_th": "เขียน, หนังสือ",
+  "meaning_th": "ให้ยืม",
   "th_unverified": true
  },
  {
@@ -10767,27 +10778,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1411160",
+  "id": "v-1423000",
   "type": "vocab",
   "world": 2,
-  "japanese": "貸す",
-  "reading": "かす",
-  "romaji": "kasu",
-  "meaning_en": "to lend",
+  "japanese": "着る",
+  "reading": "きる",
+  "romaji": "kiru",
+  "meaning_en": "to put on from the shoulders down",
   "tags": [
    "vocab",
-   "v5s",
+   "v1",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "一万円貸してくれませんか。",
-    "en": "Can you lend me 10,000 yen?",
-    "source": "tatoeba:190043"
+    "ja": "コートを着なさい。",
+    "en": "Put on your coat.",
+    "source": "tatoeba:224952"
    }
   ],
-  "meaning_th": "ให้ยืม",
+  "meaning_th": "สวม (เสื้อ)",
   "th_unverified": true
  },
  {
@@ -10861,27 +10872,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1423000",
+  "id": "v-1457560",
   "type": "vocab",
   "world": 2,
-  "japanese": "着る",
-  "reading": "きる",
-  "romaji": "kiru",
-  "meaning_en": "to put on from the shoulders down",
+  "japanese": "曇る",
+  "reading": "くもる",
+  "romaji": "kumoru",
+  "meaning_en": "to become cloudy, to become dim",
   "tags": [
    "vocab",
-   "v1",
-   "vt"
+   "v5r",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "コートを着なさい。",
-    "en": "Put on your coat.",
-    "source": "tatoeba:224952"
+    "ja": "今日は曇っている。",
+    "en": "It is cloudy today.",
+    "source": "tatoeba:171528"
    }
   ],
-  "meaning_th": "สวม (เสื้อ)",
+  "meaning_th": "(ฟ้า) มีเมฆครึ้ม",
   "th_unverified": true
  },
  {
@@ -10954,27 +10965,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1457560",
+  "id": "v-1291330",
   "type": "vocab",
   "world": 2,
-  "japanese": "曇る",
-  "reading": "くもる",
-  "romaji": "kumoru",
-  "meaning_en": "to become cloudy, to become dim",
+  "japanese": "差す",
+  "reading": "さす",
+  "romaji": "sasu",
+  "meaning_en": "to stretch out hands, to raise an umbrella",
   "tags": [
    "vocab",
-   "v5r",
+   "v5s",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "今日は曇っている。",
-    "en": "It is cloudy today.",
-    "source": "tatoeba:171528"
+    "ja": "彼は雨の中を傘もささずに歩きつづけた。",
+    "en": "He went on walking in the rain without an umbrella.",
+    "source": "tatoeba:109822"
    }
   ],
-  "meaning_th": "(ฟ้า) มีเมฆครึ้ม",
+  "meaning_th": "กาง (ร่ม), ยื่น",
   "th_unverified": true
  },
  {
@@ -11049,27 +11060,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1291330",
+  "id": "v-1310730",
   "type": "vocab",
   "world": 2,
-  "japanese": "差す",
-  "reading": "さす",
-  "romaji": "sasu",
-  "meaning_en": "to stretch out hands, to raise an umbrella",
+  "japanese": "死ぬ",
+  "reading": "しぬ",
+  "romaji": "shinu",
+  "meaning_en": "to die",
   "tags": [
    "vocab",
-   "v5s",
+   "v5n",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "噂をすれば影がさす。",
-    "en": "Speak of angels and you hear their wings.",
-    "source": "tatoeba:189484"
+    "ja": "死ぬのが怖い。",
+    "en": "I am afraid of dying.",
+    "source": "tatoeba:168166"
    }
   ],
-  "meaning_th": "กาง (ร่ม), ยื่น",
+  "meaning_th": "ตาย",
   "th_unverified": true
  },
  {
@@ -11092,7 +11103,7 @@
     "source": "tatoeba:102554"
    }
   ],
-  "meaning_th": "อ้วน, หนา (เส้นใหญ่)",
+  "meaning_th": "หนา, ใหญ่ (เส้น)",
   "th_unverified": true
  },
  {
@@ -11146,27 +11157,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1310730",
+  "id": "v-1436560",
   "type": "vocab",
   "world": 2,
-  "japanese": "死ぬ",
-  "reading": "しぬ",
-  "romaji": "shinu",
-  "meaning_en": "to die",
+  "japanese": "閉まる",
+  "reading": "しまる",
+  "romaji": "shimaru",
+  "meaning_en": "to close, to be closed",
   "tags": [
    "vocab",
-   "v5n",
+   "v5r",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "死ぬのが怖い。",
-    "en": "I am afraid of dying.",
-    "source": "tatoeba:168166"
+    "ja": "ドアが風で閉まった。",
+    "en": "The door blew shut.",
+    "source": "tatoeba:201897"
    }
   ],
-  "meaning_th": "ตาย",
+  "meaning_th": "(ประตู/ร้าน) ปิด",
   "th_unverified": true
  },
  {
@@ -11197,8 +11208,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "古",
-  "reading": "こ",
-  "romaji": "ko",
+  "reading": "ふる",
+  "romaji": "furu",
   "meaning_en": "old",
   "tags": [
    "kanji",
@@ -11216,7 +11227,7 @@
    ]
   },
   "alt_readings": [
-   "ふる"
+   "こ"
   ],
   "meaning_th": "เก่า",
   "th_unverified": true
@@ -11268,27 +11279,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1436560",
+  "id": "v-1436570",
   "type": "vocab",
   "world": 2,
-  "japanese": "閉まる",
-  "reading": "しまる",
-  "romaji": "shimaru",
-  "meaning_en": "to close, to be closed",
+  "japanese": "締める",
+  "reading": "しめる",
+  "romaji": "shimeru",
+  "meaning_en": "to tie",
   "tags": [
    "vocab",
-   "v5r",
-   "vi"
+   "v1",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "ドアが風で閉まった。",
-    "en": "The door blew shut.",
-    "source": "tatoeba:201897"
+    "ja": "運転中はシートベルトを締めなさい。",
+    "en": "Fasten your seat belts while you are driving.",
+    "source": "tatoeba:189427"
    }
   ],
-  "meaning_th": "ปิด (เองปิด)",
+  "meaning_th": "ผูก, รัด",
   "th_unverified": true
  },
  {
@@ -11361,27 +11372,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1436570",
+  "id": "v-1228260",
   "type": "vocab",
   "world": 2,
-  "japanese": "締める",
-  "reading": "しめる",
-  "romaji": "shimeru",
-  "meaning_en": "to tie",
+  "japanese": "吸う",
+  "reading": "すう",
+  "romaji": "suu",
+  "meaning_en": "to smoke, to suck",
   "tags": [
    "vocab",
-   "v1",
+   "v5u",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "運転中はシートベルトを締めなさい。",
-    "en": "Fasten your seat belts while you are driving.",
-    "source": "tatoeba:189427"
+    "ja": "息を深く吸いなさい。",
+    "en": "Take a deep breath.",
+    "source": "tatoeba:140209"
    }
   ],
-  "meaning_th": "ผูก, รัด",
+  "meaning_th": "สูบ (บุหรี่), ดูด",
   "th_unverified": true
  },
  {
@@ -11457,27 +11468,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1228260",
+  "id": "v-1358280",
   "type": "vocab",
   "world": 2,
-  "japanese": "吸う",
-  "reading": "すう",
-  "romaji": "suu",
-  "meaning_en": "to smoke, to suck",
+  "japanese": "食べる",
+  "reading": "たべる",
+  "romaji": "taberu",
+  "meaning_en": "to eat",
   "tags": [
    "vocab",
-   "v5u",
+   "v1",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "息を深く吸いなさい。",
-    "en": "Take a deep breath.",
-    "source": "tatoeba:140209"
+    "ja": "昼食を食べよう。",
+    "en": "Let's eat lunch.",
+    "source": "tatoeba:126378"
    }
   ],
-  "meaning_th": "สูบ (บุหรี่), ดูด",
+  "meaning_th": "กิน",
   "th_unverified": true
  },
  {
@@ -11577,27 +11588,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1358280",
+  "id": "v-1422970",
   "type": "vocab",
   "world": 2,
-  "japanese": "食べる",
-  "reading": "たべる",
-  "romaji": "taberu",
-  "meaning_en": "to eat",
+  "japanese": "着く",
+  "reading": "つく",
+  "romaji": "tsuku",
+  "meaning_en": "to arrive at",
   "tags": [
    "vocab",
-   "v1",
-   "vt"
+   "v5k",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "昼食を食べよう。",
-    "en": "Let's eat lunch.",
-    "source": "tatoeba:126378"
+    "ja": "船は港に着いた。",
+    "en": "The ships reached port.",
+    "source": "tatoeba:141127"
    }
   ],
-  "meaning_th": "กิน",
+  "meaning_th": "ไปถึง",
   "th_unverified": true
  },
  {
@@ -11672,27 +11683,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1422970",
+  "id": "v-1298790",
   "type": "vocab",
   "world": 2,
-  "japanese": "着く",
-  "reading": "つく",
-  "romaji": "tsuku",
-  "meaning_en": "to arrive at",
+  "japanese": "撮る",
+  "reading": "とる",
+  "romaji": "toru",
+  "meaning_en": "to take a photo or record a film",
   "tags": [
    "vocab",
-   "v5k",
-   "vi"
+   "v5r",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "船は港に着いた。",
-    "en": "The ships reached port.",
-    "source": "tatoeba:141127"
+    "ja": "これは私の妹を撮った写真です。",
+    "en": "This is a picture of my sister.",
+    "source": "tatoeba:218296"
    }
   ],
-  "meaning_th": "ไปถึง",
+  "meaning_th": "ถ่าย (รูป/วิดีโอ)",
   "th_unverified": true
  },
  {
@@ -11716,8 +11727,8 @@
   "type": "kanji",
   "world": 2,
   "japanese": "安",
-  "reading": "あん",
-  "romaji": "an",
+  "reading": "やす",
+  "romaji": "yasu",
   "meaning_en": "relax, cheap, low",
   "tags": [
    "kanji",
@@ -11736,7 +11747,7 @@
    ]
   },
   "alt_readings": [
-   "やす"
+   "あん"
   ],
   "meaning_th": "ถูก, สงบ",
   "th_unverified": true
@@ -11821,27 +11832,28 @@
   "th_unverified": true
  },
  {
-  "id": "v-1298790",
+  "id": "v-1529530",
   "type": "vocab",
   "world": 2,
-  "japanese": "撮る",
-  "reading": "とる",
-  "romaji": "toru",
-  "meaning_en": "to take a photo or record a film",
+  "japanese": "なくす",
+  "reading": "なくす",
+  "romaji": "nakusu",
+  "meaning_en": "to lose something",
   "tags": [
    "vocab",
-   "v5r",
-   "vt"
+   "v5s",
+   "vt",
+   "usually-kana"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "これは私の妹を撮った写真です。",
-    "en": "This is a picture of my sister.",
-    "source": "tatoeba:218296"
+    "ja": "私は鍵をなくした。",
+    "en": "I have lost my key.",
+    "source": "tatoeba:157267"
    }
   ],
-  "meaning_th": "ถ่าย (รูป/วิดีโอ)",
+  "meaning_th": "ทำหาย",
   "th_unverified": true
  },
  {
@@ -11946,28 +11958,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1529530",
+  "id": "v-1523940",
   "type": "vocab",
   "world": 2,
-  "japanese": "なくす",
-  "reading": "なくす",
-  "romaji": "nakusu",
-  "meaning_en": "to lose something",
+  "japanese": "磨く",
+  "reading": "みがく",
+  "romaji": "migaku",
+  "meaning_en": "to brush teeth, to polish",
   "tags": [
    "vocab",
-   "v5s",
-   "vt",
-   "usually-kana"
+   "v5k",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "私は鍵をなくした。",
-    "en": "I have lost my key.",
-    "source": "tatoeba:157267"
+    "ja": "弟は銀の食器類を磨いた。",
+    "en": "My brother polished the silver.",
+    "source": "tatoeba:125434"
    }
   ],
-  "meaning_th": "ทำหาย",
+  "meaning_th": "ขัด, แปรง (ฟัน)",
   "th_unverified": true
  },
  {
@@ -12029,27 +12040,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1523940",
+  "id": "v-1483740",
   "type": "vocab",
   "world": 2,
-  "japanese": "磨く",
-  "reading": "みがく",
-  "romaji": "migaku",
-  "meaning_en": "to brush teeth, to polish",
+  "japanese": "疲れる",
+  "reading": "つかれる",
+  "romaji": "tsukareru",
+  "meaning_en": "to get tired",
   "tags": [
    "vocab",
-   "v5k",
-   "vt"
+   "v1",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "弟は銀の食器類を磨いた。",
-    "en": "My brother polished the silver.",
-    "source": "tatoeba:125434"
+    "ja": "長い散歩で疲れた。",
+    "en": "I'm tired from the long walk.",
+    "source": "tatoeba:125947"
    }
   ],
-  "meaning_th": "ขัด, แปรง (ฟัน)",
+  "meaning_th": "เหนื่อย",
   "th_unverified": true
  },
  {
@@ -12158,27 +12169,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1483740",
+  "id": "v-1240825",
   "type": "vocab",
   "world": 2,
-  "japanese": "疲れる",
-  "reading": "つかれる",
-  "romaji": "tsukareru",
-  "meaning_en": "to get tired",
+  "japanese": "勤める",
+  "reading": "つとめる",
+  "romaji": "tsutomeru",
+  "meaning_en": "to work for someone",
   "tags": [
    "vocab",
    "v1",
-   "vi"
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "長い散歩で疲れた。",
-    "en": "I'm tired from the long walk.",
-    "source": "tatoeba:125947"
+    "ja": "彼は広告会社に勤めている。",
+    "en": "He works for an advertising agency.",
+    "source": "tatoeba:107366"
    }
   ],
-  "meaning_th": "เหนื่อย",
+  "meaning_th": "ทำงาน (ประจำที่บริษัท)",
   "th_unverified": true
  },
  {
@@ -12255,27 +12266,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1240825",
+  "id": "v-1532870",
   "type": "vocab",
   "world": 2,
-  "japanese": "勤める",
-  "reading": "つとめる",
-  "romaji": "tsutomeru",
-  "meaning_en": "to work for someone",
+  "japanese": "鳴く",
+  "reading": "なく",
+  "romaji": "naku",
+  "meaning_en": "animal noise. to chirp, roar or croak etc",
   "tags": [
    "vocab",
-   "v1",
-   "vt"
+   "v5k",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は広告会社に勤めている。",
-    "en": "He works for an advertising agency.",
-    "source": "tatoeba:107366"
+    "ja": "羊は何て鳴くの？",
+    "en": "What sound does a sheep make?",
+    "source": "tatoeba:78846"
    }
   ],
-  "meaning_th": "ทำงาน (ประจำที่บริษัท)",
+  "meaning_th": "(สัตว์) ร้อง",
   "th_unverified": true
  },
  {
@@ -12354,27 +12365,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1532870",
+  "id": "v-1390930",
   "type": "vocab",
   "world": 2,
-  "japanese": "鳴く",
-  "reading": "なく",
-  "romaji": "naku",
-  "meaning_en": "animal noise. to chirp, roar or croak etc.",
+  "japanese": "洗う",
+  "reading": "あらう",
+  "romaji": "arau",
+  "meaning_en": "to wash",
   "tags": [
    "vocab",
-   "v5k",
-   "vi"
+   "v5u",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "羊は何て鳴くの？",
-    "en": "What sound does a sheep make?",
-    "source": "tatoeba:78846"
+    "ja": "彼は車を洗っています。",
+    "en": "He is washing the car.",
+    "source": "tatoeba:104632"
    }
   ],
-  "meaning_th": "(สัตว์) ร้อง",
+  "meaning_th": "ล้าง",
   "th_unverified": true
  },
  {
@@ -12428,27 +12439,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1390930",
+  "id": "v-1546640",
   "type": "vocab",
   "world": 2,
-  "japanese": "洗う",
-  "reading": "あらう",
-  "romaji": "arau",
-  "meaning_en": "to wash",
+  "japanese": "要る",
+  "reading": "いる",
+  "romaji": "iru",
+  "meaning_en": "to need",
   "tags": [
    "vocab",
-   "v5u",
-   "vt"
+   "v5r",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は車を洗っています。",
-    "en": "He is washing the car.",
-    "source": "tatoeba:104632"
+    "ja": "今のところお金はいらない。",
+    "en": "I don't need money at present.",
+    "source": "tatoeba:172740"
    }
   ],
-  "meaning_th": "ล้าง",
+  "meaning_th": "ต้องการ, ต้องใช้",
   "th_unverified": true
  },
  {
@@ -12504,28 +12515,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1546640",
+  "id": "v-1588120",
   "type": "vocab",
   "world": 2,
-  "japanese": "いる",
-  "reading": "いる",
-  "romaji": "iru",
-  "meaning_en": "to need",
+  "japanese": "歌う",
+  "reading": "うたう",
+  "romaji": "utau",
+  "meaning_en": "to sing",
   "tags": [
    "vocab",
-   "v5r",
-   "vi",
-   "usually-kana"
+   "v5u",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "今のところお金はいらない。",
-    "en": "I don't need money at present.",
-    "source": "tatoeba:172740"
+    "ja": "一曲歌いたい。",
+    "en": "I want to sing a song.",
+    "source": "tatoeba:190669"
    }
   ],
-  "meaning_th": "ต้องการ, ต้องใช้",
+  "meaning_th": "ร้องเพลง",
   "th_unverified": true
  },
  {
@@ -12576,27 +12586,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1588120",
+  "id": "v-1174340",
   "type": "vocab",
   "world": 2,
-  "japanese": "歌う",
-  "reading": "うたう",
-  "romaji": "utau",
-  "meaning_en": "to sing",
+  "japanese": "泳ぐ",
+  "reading": "およぐ",
+  "romaji": "oyogu",
+  "meaning_en": "to swim",
   "tags": [
    "vocab",
-   "v5u",
-   "vt"
+   "v5g",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "一曲歌いたい。",
-    "en": "I want to sing a song.",
-    "source": "tatoeba:190669"
+    "ja": "川に行って泳ごう。",
+    "en": "Let's go and swim in the river.",
+    "source": "tatoeba:141388"
    }
   ],
-  "meaning_th": "ร้องเพลง",
+  "meaning_th": "ว่ายน้ำ",
   "th_unverified": true
  },
  {
@@ -12646,27 +12656,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1174340",
+  "id": "v-1449540",
   "type": "vocab",
   "world": 2,
-  "japanese": "泳ぐ",
-  "reading": "およぐ",
-  "romaji": "oyogu",
-  "meaning_en": "to swim",
+  "japanese": "答える",
+  "reading": "こたえる",
+  "romaji": "kotaeru",
+  "meaning_en": "to answer",
   "tags": [
    "vocab",
-   "v5g",
+   "v1",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "川に行って泳ごう。",
-    "en": "Let's go and swim in the river.",
-    "source": "tatoeba:141388"
+    "ja": "私の質問に答えて下さい。",
+    "en": "Please answer my question.",
+    "source": "tatoeba:163453"
    }
   ],
-  "meaning_th": "ว่ายน้ำ",
+  "meaning_th": "ตอบ",
   "th_unverified": true
  },
  {
@@ -12717,27 +12727,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1449540",
+  "id": "v-1297210",
   "type": "vocab",
   "world": 2,
-  "japanese": "答える",
-  "reading": "こたえる",
-  "romaji": "kotaeru",
-  "meaning_en": "to answer",
+  "japanese": "咲く",
+  "reading": "さく",
+  "romaji": "saku",
+  "meaning_en": "to bloom",
   "tags": [
    "vocab",
-   "v1",
+   "v5k",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "私の質問に答えて下さい。",
-    "en": "Please answer my question.",
-    "source": "tatoeba:163453"
+    "ja": "庭のバラが咲いている。",
+    "en": "The roses in the garden are in flower.",
+    "source": "tatoeba:125508"
    }
   ],
-  "meaning_th": "ตอบ",
+  "meaning_th": "(ดอกไม้) บาน",
   "th_unverified": true
  },
  {
@@ -12787,27 +12797,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1297210",
+  "id": "v-1508590",
   "type": "vocab",
   "world": 2,
-  "japanese": "咲く",
-  "reading": "さく",
-  "romaji": "saku",
-  "meaning_en": "to bloom",
+  "japanese": "閉める",
+  "reading": "しめる",
+  "romaji": "shimeru",
+  "meaning_en": "to close something",
   "tags": [
    "vocab",
-   "v5k",
-   "vi"
+   "v1",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "庭のバラが咲いている。",
-    "en": "The roses in the garden are in flower.",
-    "source": "tatoeba:125508"
+    "ja": "窓を閉めた方がいい。",
+    "en": "You had better close the window.",
+    "source": "tatoeba:140338"
    }
   ],
-  "meaning_th": "(ดอกไม้) บาน",
+  "meaning_th": "ปิด (ประตู/หน้าต่าง)",
   "th_unverified": true
  },
  {
@@ -12857,27 +12867,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1508590",
+  "id": "v-1334040",
   "type": "vocab",
   "world": 2,
-  "japanese": "閉める",
-  "reading": "しめる",
-  "romaji": "shimeru",
-  "meaning_en": "to close something",
+  "japanese": "住む",
+  "reading": "すむ",
+  "romaji": "sumu",
+  "meaning_en": "to live in",
   "tags": [
    "vocab",
-   "v1",
-   "vt"
+   "v5m",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "窓を閉めた方がいい。",
-    "en": "You had better close the window.",
-    "source": "tatoeba:140338"
+    "ja": "彼は両親と住んでいる。",
+    "en": "He lives with his parents.",
+    "source": "tatoeba:98984"
    }
   ],
-  "meaning_th": "ปิด (ประตู/หน้าต่าง)",
+  "meaning_th": "อาศัยอยู่",
   "th_unverified": true
  },
  {
@@ -12927,27 +12937,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1334040",
+  "id": "v-1291800",
   "type": "vocab",
   "world": 2,
-  "japanese": "住む",
-  "reading": "すむ",
-  "romaji": "sumu",
-  "meaning_en": "to live in",
+  "japanese": "座る",
+  "reading": "すわる",
+  "romaji": "suwaru",
+  "meaning_en": "to sit",
   "tags": [
    "vocab",
-   "v5m",
+   "v5r",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は両親と住んでいる。",
-    "en": "He lives with his parents.",
-    "source": "tatoeba:98984"
+    "ja": "彼は私の前に座った。",
+    "en": "He sat in front of me.",
+    "source": "tatoeba:105757"
    }
   ],
-  "meaning_th": "อาศัยอยู่",
+  "meaning_th": "นั่ง",
   "th_unverified": true
  },
  {
@@ -13018,27 +13028,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1291800",
+  "id": "v-1598550",
   "type": "vocab",
   "world": 2,
-  "japanese": "座る",
-  "reading": "すわる",
-  "romaji": "suwaru",
-  "meaning_en": "to sit",
+  "japanese": "出かける",
+  "reading": "でかける",
+  "romaji": "dekakeru",
+  "meaning_en": "to go out",
   "tags": [
    "vocab",
-   "v5r",
+   "v1",
    "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は私の前に座った。",
-    "en": "He sat in front of me.",
-    "source": "tatoeba:105757"
+    "ja": "１０分前に出かけました。",
+    "en": "She left home ten minutes ago.",
+    "source": "tatoeba:235991"
    }
   ],
-  "meaning_th": "นั่ง",
+  "meaning_th": "ออกไปข้างนอก",
   "th_unverified": true
  },
  {
@@ -13092,27 +13102,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1598550",
+  "id": "v-1333070",
   "type": "vocab",
   "world": 2,
-  "japanese": "出かける",
-  "reading": "でかける",
-  "romaji": "dekakeru",
-  "meaning_en": "to go out",
+  "japanese": "習う",
+  "reading": "ならう",
+  "romaji": "narau",
+  "meaning_en": "to learn",
   "tags": [
    "vocab",
-   "v1",
-   "vi"
+   "v5u",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼女は散歩に出かけた。",
-    "en": "She went out for a walk.",
-    "source": "tatoeba:89835"
+    "ja": "お花を習っています。",
+    "en": "I take lessons in flower arrangement.",
+    "source": "tatoeba:227391"
    }
   ],
-  "meaning_th": "ออกไปข้างนอก",
+  "meaning_th": "เรียน (จากคนสอน)",
   "th_unverified": true
  },
  {
@@ -13164,27 +13174,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1333070",
+  "id": "v-1416400",
   "type": "vocab",
   "world": 2,
-  "japanese": "習う",
-  "reading": "ならう",
-  "romaji": "narau",
-  "meaning_en": "to learn",
+  "japanese": "脱ぐ",
+  "reading": "ぬぐ",
+  "romaji": "nugu",
+  "meaning_en": "to take off clothes",
   "tags": [
    "vocab",
-   "v5u",
+   "v5g",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "お花を習っています。",
-    "en": "I take lessons in flower arrangement.",
-    "source": "tatoeba:227391"
+    "ja": "彼は上着を脱いだ。",
+    "en": "He took off his coat.",
+    "source": "tatoeba:103995"
    }
   ],
-  "meaning_th": "เรียน (จากคนสอน)",
+  "meaning_th": "ถอด (เสื้อผ้า/รองเท้า)",
   "th_unverified": true
  },
  {
@@ -13227,27 +13237,57 @@
   "th_unverified": true
  },
  {
-  "id": "v-1416400",
+  "id": "v-1169870",
   "type": "vocab",
   "world": 2,
-  "japanese": "脱ぐ",
-  "reading": "ぬぐ",
-  "romaji": "nugu",
-  "meaning_en": "to take off clothes",
+  "japanese": "飲む",
+  "reading": "のむ",
+  "romaji": "nomu",
+  "meaning_en": "to drink",
   "tags": [
    "vocab",
-   "v5g",
+   "v5m",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼は上着を脱いだ。",
-    "en": "He took off his coat.",
-    "source": "tatoeba:103995"
+    "ja": "水が飲みたい。",
+    "en": "I want to drink some water.",
+    "source": "tatoeba:143825"
    }
   ],
-  "meaning_th": "ถอด (เสื้อผ้า/รองเท้า)",
+  "meaning_th": "ดื่ม, กิน (ยา)",
+  "th_unverified": true
+ },
+ {
+  "id": "kj-飲",
+  "type": "kanji",
+  "world": 2,
+  "japanese": "飲",
+  "reading": "の",
+  "romaji": "no",
+  "meaning_en": "drink, smoke, take",
+  "tags": [
+   "kanji",
+   "strokes-12"
+  ],
+  "jlpt_level": 5,
+  "kanji_readings": {
+   "on": [
+    "イン",
+    "オン"
+   ],
+   "kun": [
+    "の.む",
+    "の.み"
+   ]
+  },
+  "alt_readings": [
+   "いん",
+   "おん"
+  ],
+  "meaning_th": "ดื่ม",
   "th_unverified": true
  },
  {
@@ -13297,57 +13337,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1169870",
+  "id": "v-1607260",
   "type": "vocab",
   "world": 2,
-  "japanese": "飲む",
-  "reading": "のむ",
-  "romaji": "nomu",
-  "meaning_en": "to drink",
+  "japanese": "履く",
+  "reading": "はく",
+  "romaji": "haku",
+  "meaning_en": "to wear,to put on trousers",
   "tags": [
    "vocab",
-   "v5m",
+   "v5k",
    "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "水が飲みたい。",
-    "en": "I want to drink some water.",
-    "source": "tatoeba:143825"
+    "ja": "彼はジーンズをはいていた。",
+    "en": "He had jeans on.",
+    "source": "tatoeba:113616"
    }
   ],
-  "meaning_th": "ดื่ม, กิน (ยา)",
-  "th_unverified": true
- },
- {
-  "id": "kj-飲",
-  "type": "kanji",
-  "world": 2,
-  "japanese": "飲",
-  "reading": "いん",
-  "romaji": "in",
-  "meaning_en": "drink, smoke, take",
-  "tags": [
-   "kanji",
-   "strokes-12"
-  ],
-  "jlpt_level": 5,
-  "kanji_readings": {
-   "on": [
-    "イン",
-    "オン"
-   ],
-   "kun": [
-    "の.む",
-    "の.み"
-   ]
-  },
-  "alt_readings": [
-   "の",
-   "おん"
-  ],
-  "meaning_th": "ดื่ม",
+  "meaning_th": "สวม (กางเกง/รองเท้า)",
   "th_unverified": true
  },
  {
@@ -13390,13 +13400,13 @@
   "th_unverified": true
  },
  {
-  "id": "v-1607260",
+  "id": "v-1419370",
   "type": "vocab",
   "world": 2,
-  "japanese": "履く",
-  "reading": "はく",
-  "romaji": "haku",
-  "meaning_en": "to wear,to put on trousers",
+  "japanese": "弾く",
+  "reading": "ひく",
+  "romaji": "hiku",
+  "meaning_en": "to play an instrument with strings, including piano",
   "tags": [
    "vocab",
    "v5k",
@@ -13405,12 +13415,12 @@
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼はジーンズをはいていた。",
-    "en": "He had jeans on.",
-    "source": "tatoeba:113616"
+    "ja": "彼女はギターを弾きます。",
+    "en": "She plays the guitar.",
+    "source": "tatoeba:92995"
    }
   ],
-  "meaning_th": "สวม (กางเกง/รองเท้า)",
+  "meaning_th": "เล่น (เปียโน/กีตาร์)",
   "th_unverified": true
  },
  {
@@ -13488,27 +13498,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1419370",
+  "id": "v-1282790",
   "type": "vocab",
   "world": 2,
-  "japanese": "弾く",
-  "reading": "ひく",
-  "romaji": "hiku",
-  "meaning_en": "to play an instrument with strings, including piano",
+  "japanese": "降る",
+  "reading": "ふる",
+  "romaji": "furu",
+  "meaning_en": "to fall, e.g. rain or snow",
   "tags": [
    "vocab",
-   "v5k",
-   "vt"
+   "v5r",
+   "vi"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "彼女はギターを弾きます。",
-    "en": "She plays the guitar.",
-    "source": "tatoeba:92995"
+    "ja": "雪がたくさん降った。",
+    "en": "Much snow has fallen.",
+    "source": "tatoeba:142041"
    }
   ],
-  "meaning_th": "เล่น (เปียโน/กีตาร์)",
+  "meaning_th": "(ฝน/หิมะ) ตก",
   "th_unverified": true
  },
  {
@@ -13552,27 +13562,27 @@
   "th_unverified": true
  },
  {
-  "id": "v-1282790",
+  "id": "v-1519210",
   "type": "vocab",
   "world": 2,
-  "japanese": "降る",
-  "reading": "ふる",
-  "romaji": "furu",
-  "meaning_en": "to fall, e.g. rain or snow",
+  "japanese": "忘れる",
+  "reading": "わすれる",
+  "romaji": "wasureru",
+  "meaning_en": "to forget",
   "tags": [
    "vocab",
-   "v5r",
-   "vi"
+   "v1",
+   "vt"
   ],
   "jlpt_level": 5,
   "examples": [
    {
-    "ja": "雪がたくさん降った。",
-    "en": "Much snow has fallen.",
-    "source": "tatoeba:142041"
+    "ja": "電車に傘を忘れた。",
+    "en": "I left my umbrella on the train.",
+    "source": "tatoeba:124806"
    }
   ],
-  "meaning_th": "(ฝน/หิมะ) ตก",
+  "meaning_th": "ลืม",
   "th_unverified": true
  },
  {
@@ -13623,30 +13633,6 @@
    }
   ],
   "meaning_th": "เด็ก, ลูก",
-  "th_unverified": true
- },
- {
-  "id": "v-1519210",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "忘れる",
-  "reading": "わすれる",
-  "romaji": "wasureru",
-  "meaning_en": "to forget",
-  "tags": [
-   "vocab",
-   "v1",
-   "vt"
-  ],
-  "jlpt_level": 5,
-  "examples": [
-   {
-    "ja": "電車に傘を忘れた。",
-    "en": "I left my umbrella on the train.",
-    "source": "tatoeba:124806"
-   }
-  ],
-  "meaning_th": "ลืม",
   "th_unverified": true
  },
  {
@@ -13898,7 +13884,7 @@
   "id": "v-1293660",
   "type": "vocab",
   "world": 2,
-  "japanese": "さ来年",
+  "japanese": "再来年",
   "reading": "さらいねん",
   "romaji": "sarainen",
   "meaning_en": "year after next",
@@ -13973,8 +13959,8 @@
   "type": "vocab",
   "world": 2,
   "japanese": "四",
-  "reading": "し",
-  "romaji": "shi",
+  "reading": "よん",
+  "romaji": "yon",
   "meaning_en": "four",
   "tags": [
    "vocab",
@@ -13982,7 +13968,7 @@
   ],
   "jlpt_level": 5,
   "alt_readings": [
-   "よん",
+   "し",
    "よ"
   ],
   "examples": [
@@ -14063,8 +14049,8 @@
   "type": "vocab",
   "world": 2,
   "japanese": "七",
-  "reading": "しち",
-  "romaji": "shichi",
+  "reading": "なな",
+  "romaji": "nana",
   "meaning_en": "seven",
   "tags": [
    "vocab",
@@ -14072,7 +14058,7 @@
   ],
   "jlpt_level": 5,
   "alt_readings": [
-   "なな"
+   "しち"
   ],
   "examples": [
    {
@@ -15364,9 +15350,6 @@
    "n"
   ],
   "jlpt_level": 5,
-  "alt_readings": [
-   "テープ・レコーダー"
-  ],
   "examples": [
    {
     "ja": "このテープレコーダーは新しくない。",
@@ -16842,7 +16825,7 @@
   "id": "v-1602340",
   "type": "vocab",
   "world": 2,
-  "japanese": "昼御飯",
+  "japanese": "昼ご飯",
   "reading": "ひるごはん",
   "romaji": "hirugohan",
   "meaning_en": "midday meal",
@@ -17243,9 +17226,6 @@
    "n"
   ],
   "jlpt_level": 5,
-  "alt_readings": [
-   "ボール・ペン"
-  ],
   "examples": [
    {
     "ja": "ボールペンで申込書に記入しなさい。",
@@ -18546,13 +18526,16 @@
   "japanese": "私",
   "reading": "わたし",
   "romaji": "watashi",
-  "meaning_en": "I,myself",
+  "meaning_en": "(humble) I,myself",
   "tags": [
    "vocab",
    "pn"
   ],
   "jlpt_level": 5,
-  "meaning_th": "ฉัน, ผม",
+  "alt_readings": [
+   "わたくし"
+  ],
+  "meaning_th": "ฉัน, ผม (ข้าพเจ้า เมื่อพูดสุภาพ)",
   "th_unverified": true
  },
  {
@@ -18562,7 +18545,7 @@
   "japanese": "方",
   "reading": "ほう",
   "romaji": "hou",
-  "meaning_en": "used for comparison.",
+  "meaning_en": "used for comparison",
   "tags": [
    "vocab",
    "n"
@@ -18692,10 +18675,6 @@
    "n"
   ],
   "jlpt_level": 5,
-  "alt_readings": [
-   "ぼたん",
-   "ぼうたん"
-  ],
   "meaning_th": "กระดุม, ปุ่ม",
   "th_unverified": true
  },
@@ -18744,9 +18723,6 @@
    "n"
   ],
   "jlpt_level": 5,
-  "alt_readings": [
-   "ラジオ・カセット"
-  ],
   "meaning_th": "วิทยุเทป",
   "th_unverified": true
  },
@@ -18764,22 +18740,6 @@
   ],
   "jlpt_level": 5,
   "meaning_th": "ศูนย์",
-  "th_unverified": true
- },
- {
-  "id": "v-2842390",
-  "type": "vocab",
-  "world": 2,
-  "japanese": "私",
-  "reading": "わたくし",
-  "romaji": "watakushi",
-  "meaning_en": "(humble) I,myself",
-  "tags": [
-   "vocab",
-   "pn"
-  ],
-  "jlpt_level": 5,
-  "meaning_th": "ข้าพเจ้า, ดิฉัน/กระผม (สุภาพมาก)",
   "th_unverified": true
  },
  {

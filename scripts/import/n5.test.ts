@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseCsv, groupRows, vocabItem, kanjiItem, pickExample, syllabusOrder, applyDrafts, primaryKanjiReadings, type JmWord, type KdChar } from './n5.ts'
+import { parseCsv, groupRows, vocabItem, kanjiItem, pickExample, syllabusOrder, applyDrafts, primaryKanjiReadings, fixRows, vocabItems, type JmWord, type KdChar } from './n5.ts'
 
 const word = (over: Partial<JmWord> = {}): JmWord => ({
   id: '1578150',
@@ -137,5 +137,76 @@ describe('primaryKanjiReadings', () => {
     const [, hon, wa] = primaryKanjiReadings(items) as { reading: string; romaji: string; alt_readings: string[] }[]
     expect([hon.reading, hon.romaji, hon.alt_readings]).toEqual(['ほん', 'hon', ['もと']])
     expect([wa.reading, wa.alt_readings]).toEqual(['わ', ['はな', 'はなし']])
+  })
+})
+
+describe('review fixes', () => {
+  const jw = (kanji: JmWord['kanji'], kana: string[], senses: JmWord['sense'] = [{ partOfSpeech: ['v5r'], misc: [], examples: [] }]): JmWord =>
+    ({ id: '1', kanji, kana: kana.map(text => ({ text, common: true, tags: [], appliesToKanji: ['*'] })), sense: senses })
+
+  it('shows the standard kanji spelling, not a search-only/rare/old one from the list', () => {
+    const w = jw([{ text: '明るい', common: true, tags: [] }, { text: '明い', common: false, tags: ['sK'] }], ['あかるい'])
+    expect(vocabItem({ seq: '1', kana: ['あかるい'], kanji: '明い', gloss: 'bright' }, w).japanese).toBe('明るい')
+    const old = jw([{ text: '終わる', common: true, tags: [] }, { text: '終る', common: false, tags: [] }], ['おわる'])
+    expect(vocabItem({ seq: '1', kana: ['おわる'], kanji: '終る', gloss: 'to finish' }, old).japanese).toBe('終わる')
+  })
+
+  it('keeps the list reading, except the overrides learners expect (毎月 → まいつき, 四 → よん)', () => {
+    const w = jw([{ text: '毎月', common: true, tags: [] }], ['まいつき', 'まいげつ'])
+    const i = vocabItem({ seq: '1584350', kana: ['まいげつ'], kanji: '毎月', gloss: 'every month' }, w)
+    expect([i.reading, i.alt_readings]).toEqual(['まいつき', ['まいげつ']])
+    expect(vocabItem({ seq: '1202150', kana: ['みんな'], kanji: '', gloss: 'everyone' }, jw([], ['みな', 'みんな'])).reading).toBe('みんな')
+    expect(vocabItem({ seq: '1579470', kana: ['し', 'よん'], kanji: '四', gloss: 'Four' }, jw([{ text: '四', common: true, tags: [] }], ['し', 'よん'])).reading).toBe('よん')
+  })
+  it('keeps the list spelling when it is a common one, never a full-width digit form', () => {
+    const w = jw([{ text: '５日', common: true, tags: [] }, { text: '五日', common: true, tags: [] }], ['いつか'])
+    expect(vocabItem({ seq: '1', kana: ['いつか'], kanji: '五日', gloss: 'fifth day' }, w).japanese).toBe('五日')
+  })
+  it('accepts only katakana readings for katakana words', () => {
+    const w = jw([{ text: '釦', common: false, tags: [] }], ['ボタン', 'ぼたん'])
+    expect(vocabItem({ seq: '1', kana: ['ボタン'], kanji: '', gloss: 'button' }, w).alt_readings).toBeUndefined()
+  })
+
+  it('fixes rows that point at the wrong JMdict entry, merges same-meaning duplicates and fixes glosses', () => {
+    const rows = fixRows([
+      { jmdict_seq: '2216120', kana: 'これ', kanji: '', waller_definition: 'this' },
+      { jmdict_seq: '2846738', kana: 'なん', kanji: '何', waller_definition: 'what' },
+      { jmdict_seq: '1577100', kana: 'なに', kanji: '何', waller_definition: 'what' },
+      { jmdict_seq: '1479890', kana: 'はんぶん', kanji: '半分', waller_definition: 'half minute' },
+      { jmdict_seq: '1013190', kana: 'より', kanji: '', waller_definition: 'used for comparison.' },
+    ])
+    expect(rows.map(r => r.jmdict_seq)).toEqual(['1628530', '1577100', '1577100', '1479890', '1013190'])
+    expect(rows.find(r => r.jmdict_seq === '1479890')!.waller_definition).toBe('half')
+    expect(rows.find(r => r.jmdict_seq === '1013190')!.waller_definition).toBe('used for comparison')
+  })
+
+  it('gives kana-only homographs their kanji so prompts differ (いる / 要る)', () => {
+    const be = { group: { seq: '1', kana: ['いる'], kanji: '', gloss: 'to be' }, word: jw([], ['いる']) }
+    const need = { group: { seq: '2', kana: ['いる'], kanji: '', gloss: 'to need' }, word: jw([{ text: '要る', common: true, tags: [] }], ['いる']) }
+    expect(vocabItems([be, need]).map(i => i.japanese)).toEqual(['いる', '要る'])
+  })
+
+  it('prefers an example from the sense that matches the gloss, written with N5 kanji only', () => {
+    const ex = (id: string, ja: string) => ({ source: { type: 'tatoeba', value: id }, text: '', sentences: [{ lang: 'jpn', text: ja }, { lang: 'eng', text: id }] })
+    const w = jw([], ['かける'], [
+      { partOfSpeech: ['v1'], misc: [], gloss: [{ text: 'to hang' }], examples: [ex('1', '４掛ける２')] },
+      { partOfSpeech: ['v1'], misc: [], gloss: [{ text: 'to call (on the phone)' }], examples: [ex('2', '母に電話を掛ける。'), ex('3', '友に電話をかける。')] },
+    ])
+    expect(pickExample(w, 'to call by phone', new Set('母電話友'))!.source).toBe('tatoeba:3')
+    expect(pickExample(w, 'to call by phone', new Set('母電話'))!.source).toBe('tatoeba:2')
+  })
+
+  it('reads a kanji the way its first N5 word starting with it does (聞く → き, 子供 → こ)', () => {
+    const k = (ch: string, on: string, kun: string[]) => ({ id: `kj-${ch}`, type: 'kanji', japanese: ch, reading: 'x', alt_readings: [], kanji_readings: { on: [on], kun } })
+    const items = [
+      { id: 'v-1', type: 'vocab', japanese: '聞く', reading: 'きく' }, k('聞', 'ブン', ['き.く', 'き.こえる']),
+      { id: 'v-2', type: 'vocab', japanese: '子供', reading: 'こども' }, k('子', 'シ', ['こ', 'ね']),
+      { id: 'v-3', type: 'vocab', japanese: '方', reading: 'かた' }, { id: 'v-4', type: 'vocab', japanese: '方', reading: 'ほう' }, k('方', 'ホウ', ['かた']),
+      { id: 'v-5', type: 'vocab', japanese: '大学', reading: 'だいがく' }, k('学', 'ガク', ['まな.ぶ']),
+      { id: 'v-6', type: 'vocab', japanese: '言葉', reading: 'ことば' }, { id: 'v-7', type: 'vocab', japanese: '言う', reading: 'いう' }, k('言', 'ゲン', ['い.う', 'こと']),
+      { id: 'v-8', type: 'vocab', japanese: '生まれる', reading: 'うまれる' }, k('生', 'セイ', ['い.きる', 'う.まれる', 'うまれ']),
+    ] as never[]
+    const r = Object.fromEntries((primaryKanjiReadings(items) as { id: string; reading: string }[]).map(i => [i.id, i.reading]))
+    expect([r['kj-聞'], r['kj-子'], r['kj-方'], r['kj-学'], r['kj-言'], r['kj-生']]).toEqual(['き', 'こ', 'かた', 'がく', 'い', 'う'])
   })
 })

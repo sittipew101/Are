@@ -26,3 +26,5 @@ export function knownItems(items: ContentItem[], results: { itemId: string; corr
     if (c / n >= PASS) items.filter(i => groupOf(i) === g && !wrong.has(i.id)).forEach(i => known.add(i.id))
   return [...known]
 }
+
+export const placementSize = (items: ContentItem[], perGroup: number) => samplePlacement(items, perGroup, () => 0).length

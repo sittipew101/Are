@@ -14,6 +14,7 @@ describe('Sources screen', () => {
       'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project',
       'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project',
       'https://www.tanos.co.uk/jlpt/',
+      'https://github.com/stephenmk/yomitan-jlpt-vocab',
       'https://tatoeba.org/',
       'https://creativecommons.org/licenses/by-sa/4.0/',
     ]) expect(hrefs).toContain(url)

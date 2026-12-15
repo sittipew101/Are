@@ -32,6 +32,23 @@ Generated `vocab.json` is CC BY-SA 4.0. Update procedure: `npm run content:fetch
 4. Extended katakana in `build-kana.ts` + test; syllabus estimate for world 2 = real count.
 5. Sources screen + Settings link + component tests; README licenses.
 
+## Review fixes (whole-branch review, 2026-12-15)
+- Standard spellings over the list's search-only/rare/uncommon ones (明い → 明るい, とり肉 → 鶏肉, 終る → 終わる); never full-width digit forms.
+- `fixRows`: これ/それ/あれ/あの pointed at interjection entries → pronoun entries; 何 なん + なに and 私 わたし + わたくし merged into one card each; glosses 半分 "half", 一日 "one day, all day".
+- Reading overrides learners expect: 四 よん, 七 なな, 何 なに, 私 わたし, 毎月 まいつき, 毎年 まいとし. Katakana words accept katakana readings only.
+- Kana-only homographs get their kanji (いる / 要る).
+- Examples: prefer the sense matching the list gloss, then sentences using only N5 kanji, then shortest (かける now gets a phone sentence).
+- Kanji main reading: solo word → okurigana word (聞く → き) → compound kun prefix (子供 → こ) → first on.
+- Placement text counts its questions (28); Sources screen credits yomitan-jlpt-vocab.
+
+Rulings (deferred, cost if wrong in brackets):
+- Kanji `alt_readings` keep every KANJIDIC reading (上 accepts しゃん): lenient only [a wrong typed answer could pass for a rare reading].
+- `parseCsv` does not handle quoted newlines; the source has none [a future CSV change breaks rows loudly via missing JMdict entries].
+- ヂ "ji (di)" and ディ "di" can be choices together in a speed round; texts differ [mild confusion].
+- World 1 grows 208 → 219: someone with all old kana introduced sits at 95% [no effect until world 2 is wired in 2b].
+
 ## Notes for 2b
-- Same written form, several items: 私 (わたし / わたくし), 何 (なん / なに), 一日 (いちにち / ついたち), 方 (かた / ほう). Type-the-reading must accept any reading of any item with the same `japanese`.
+- Homographs 一日 (いちにち / ついたち) and 方 (かた / ほう): meaning games must show the reading; type-the-reading accepts the reading of any item with the same `japanese`.
+- Examples have no reading (no furigana data) and only 74 of 633 use N5 kanji only: show them with the English line, or skip furigana-dependent display.
+- Example UI must link `source: tatoeba:<id>` to https://tatoeba.org/sentences/<id>.
 - Onboarding's placement samples `allItems`: restrict it to kana when vocab joins `allItems`.
