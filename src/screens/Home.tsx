@@ -1,0 +1,159 @@
+import { useEffect, useState } from 'react'
+import { db, type DayRecord, type Profile } from '../data/db'
+import { changePlan, currentUnlockedWorlds, openTodayChest, remainingQuest } from '../data/repo'
+import { allItems } from '../content'
+import { WORLDS } from '../domain/syllabus'
+import { isMastered } from '../domain/srs'
+import { dayKey, daysBetween } from '../domain/dates'
+import { displayStreak, levelFromXp, xpForLevel } from '../domain/progress'
+import type { Quest } from '../domain/planner'
+import { th } from '../i18n/th'
+import { saveFailed } from '../ui/toast'
+
+interface Props { profile: Profile; onStart: (q: Quest) => void; onQuick: () => void; onSettings: () => void }
+interface WorldStat { introduced: number; mastered: number; total: number }
+
+export function Home({ profile, onStart, onQuick, onSettings }: Props) {
+  const [quest, setQuest] = useState<Quest | null>(null)
+  const [day, setDay] = useState<DayRecord | undefined>()
+  const [worlds, setWorlds] = useState<{ unlocked: number[]; stats: Map<number, WorldStat> } | null>(null)
+  const [chestMsg, setChestMsg] = useState<string | null>(null)
+  const [today, setToday] = useState(dayKey())
+  useEffect(() => {
+    // A Home screen left open overnight must roll over to the new day.
+    const refresh = () => setToday(dayKey())
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh) }
+  }, [])
+
+  useEffect(() => {
+    void (async () => {
+      setQuest(await remainingQuest())
+      setDay(await db.days.get(today))
+      const cards = await db.cards.toArray()
+      const byId = new Map(cards.map(c => [c.itemId, c]))
+      const stats = new Map<number, WorldStat>()
+      for (const w of WORLDS) {
+        const own = allItems.filter(i => i.world === w.world)
+        stats.set(w.world, {
+          total: own.length,
+          introduced: own.filter(i => byId.has(i.id)).length,
+          mastered: own.filter(i => byId.has(i.id) && isMastered(byId.get(i.id)!)).length,
+        })
+      }
+      setWorlds({ unlocked: await currentUnlockedWorlds(), stats })
+    })()
+  }, [today, profile.targetDate, profile.minutesPerDay])
+
+  const level = levelFromXp(profile.xp)
+  const lvlStart = xpForLevel(level)
+  const lvlPct = ((profile.xp - lvlStart) / (xpForLevel(level + 1) - lvlStart)) * 100
+  const todo = quest ? quest.reviews.length + quest.mistakes.length + quest.newItems.length : 0
+  const f = quest?.feasibility
+
+  const chest = async () => {
+    const r = await openTodayChest().catch(saveFailed)
+    if (r) setChestMsg(r.freeze ? th.home.chestFreeze : th.home.chestXp(r.xp))
+    setDay(await db.days.get(today))
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <header className="flex items-center gap-3">
+        <div className="flex-1">
+          <div className="text-xs text-slate-500">{th.home.level} {level} · {profile.xp} XP</div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200">
+            <div className="h-full bg-shu-500" style={{ width: `${lvlPct}%` }} />
+          </div>
+        </div>
+        <div className="text-center" title={th.home.streak}>
+          <div className="text-lg font-bold text-orange-500">🔥 {displayStreak(profile, today)}</div>
+        </div>
+        <div className="text-center" title={th.home.freezes}><div className="text-lg font-bold text-sky-500">❄️ {profile.freezes}</div></div>
+        <button aria-label={th.home.settings} onClick={onSettings} className="text-2xl">⚙️</button>
+      </header>
+
+      <div className="text-xs text-slate-500">{th.home.daysLeft(Math.max(0, daysBetween(today, profile.targetDate)))}</div>
+
+      {f && !f.ok && (
+        <section className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm">
+          <div className="font-semibold text-amber-800">⚠️ {th.home.infeasibleTitle}</div>
+          <p className="mt-1 text-amber-900">{th.home.infeasibleBody(Math.ceil(f.requiredPerDay), profile.minutesPerDay)}</p>
+          {f.suggestedDate && (
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <span>{th.home.suggest(f.suggestedDate)}</span>
+              <button onClick={() => changePlan({ targetDate: f.suggestedDate! }).catch(saveFailed)} className="rounded-xl bg-amber-500 px-3 py-2 font-semibold text-white">
+                {th.home.useSuggested}
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
+      <section className="rounded-3xl bg-stone-900 p-5 text-white shadow-lg">
+        <h2 className="text-lg font-bold">{th.home.todayQuest}</h2>
+        {quest && (
+          <>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+              <Count n={quest.reviews.length} label={th.home.reviews} />
+              <Count n={quest.mistakes.length} label={th.home.mistakes} />
+              <Count n={quest.newItems.length} label={th.home.newItems} />
+            </div>
+            {day?.questDone || (todo === 0 && day?.quest) ? (
+              <div className="mt-4 text-center font-semibold">{day?.questDone ? th.home.questDone : th.home.nothingToday}</div>
+            ) : (
+              <button onClick={() => onStart(quest)} className="mt-4 h-14 w-full rounded-2xl bg-shu-500 text-lg font-bold text-white active:scale-95">
+                {day?.answers ? th.home.continueQuest : th.home.startQuest} · ~{Math.max(1, Math.round(quest.estMinutes))} {th.home.minutes}
+              </button>
+            )}
+          </>
+        )}
+      </section>
+
+      {day?.questDone && !day.chestOpened && (
+        <button onClick={chest} className="h-14 rounded-2xl bg-amber-400 text-lg font-bold text-amber-950 shadow active:scale-95">🎁 {th.home.chest}</button>
+      )}
+      {chestMsg && <div className="rounded-2xl bg-amber-100 p-3 text-center font-semibold text-amber-900">{chestMsg}</div>}
+
+      <button onClick={onQuick} className="h-12 rounded-2xl border-2 border-shu-200 bg-white font-semibold text-shu-700 active:scale-95">⚡ {th.home.quick}</button>
+
+      <section>
+        <h2 className="mb-2 font-semibold text-slate-600">{th.home.worlds}</h2>
+        <div className="flex flex-col gap-2">
+          {WORLDS.map(w => {
+            const s = worlds?.stats.get(w.world)
+            const unlocked = worlds?.unlocked.includes(w.world)
+            return (
+              <div key={w.world} className={`rounded-2xl bg-white p-4 shadow-sm ${unlocked ? '' : 'opacity-50'}`}>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">{w.world}. {w.name}</span>
+                  <span className="text-xs text-slate-500">{!s?.total ? th.home.comingSoon : unlocked ? '' : `🔒 ${th.home.locked}`}</span>
+                </div>
+                {!!s?.total && (
+                  <>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-full bg-emerald-400" style={{ width: `${(s.introduced / s.total) * 100}%` }} />
+                    </div>
+                    <div className="mt-1 text-xs text-slate-500">
+                      {th.home.introduced} {s.introduced}/{s.total} · {th.home.mastered} {s.mastered}
+                    </div>
+                  </>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function Count({ n, label }: { n: number; label: string }) {
+  return (
+    <div className="rounded-xl bg-white/10 py-2">
+      <div className="text-2xl font-bold">{n}</div>
+      <div className="text-xs opacity-90">{label}</div>
+    </div>
+  )
+}

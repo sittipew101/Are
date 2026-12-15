@@ -1,0 +1,46 @@
+import type { Card } from 'ts-fsrs'
+
+export type ItemType = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'passage' | 'dialogue'
+
+export interface Example { ja: string; reading: string; en: string; th?: string; source: string }
+
+export interface ContentItem {
+  id: string
+  type: ItemType
+  world: number
+  japanese: string
+  reading: string
+  romaji: string
+  meaning_en: string
+  meaning_th?: string
+  th_unverified?: boolean
+  tags: string[]
+  jlpt_level: 5
+  examples?: Example[]
+  audio?: string
+}
+
+export type UserCard = Card & { itemId: string; introducedAt: Date }
+
+export interface Mistake {
+  itemId: string
+  wrongCount: number
+  correctSinceWrong: number
+  tags: string[]
+  lastWrongAt: Date
+}
+
+// learn = first exposure ('got it'); placement = onboarding test. Neither counts as a scored answer.
+export type Game = 'learn' | 'flashcard' | 'match' | 'speed' | 'placement'
+
+export interface AnswerLog {
+  id?: number
+  itemId: string
+  world: number
+  correct: boolean
+  rating: number | null // null = not graded into FSRS
+  ms: number
+  game: Game
+  at: Date
+  day: string
+}
