@@ -162,3 +162,14 @@ export function historyEntry(m: Metrics): HistoryEntry {
 export function appendHistory(history: HistoryEntry[], entry: HistoryEntry, keep = 300): HistoryEntry[] {
   return [...history.filter((e) => e.sha !== entry.sha), entry].slice(-keep)
 }
+
+// The app is deployed under /<repo>/app/: every path in the built app must be relative, so a repo rename can't
+// break it. Returns one line per absolute path in index.html (src/href) or the manifest (start_url, scope, icons).
+export function pathProblems(html: string, manifestJson: string): string[] {
+  const abs = (u: string) => u.startsWith('/') || /^https?:\/\/[^/]*github\.io\//.test(u)
+  const out = [...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map(m => m[1]).filter(abs).map(u => `index.html: ${u}`)
+  const m = JSON.parse(manifestJson) as { start_url?: string; scope?: string; icons?: { src: string }[] }
+  for (const k of ['start_url', 'scope'] as const) if (m[k] && abs(m[k]!)) out.push(`manifest ${k}: ${m[k]}`)
+  for (const i of m.icons ?? []) if (abs(i.src)) out.push(`manifest icon: ${i.src}`)
+  return out
+}

@@ -1,12 +1,13 @@
 // CI glue. Run with plain Node (type stripping), no install needed.
 //   node scripts/ci/ci.ts report       reports/* + dist/ → reports/metrics.json, summary.md, comment-*.md
 //   node scripts/ci/ci.ts site <dir>   assemble the GitHub Pages site (gh-pages checkout) in <dir>
+//   node scripts/ci/ci.ts paths        fail if the built app (dist/) has an absolute path (must survive a repo rename)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import {
   appendHistory, assetKey, bundleComment, coverageComment, historyEntry, parseCoverage, parseJunit,
-  parseLighthouse, stepSummary, type Bundle, type HistoryEntry, type Metrics, type Pwa,
+  parseLighthouse, pathProblems, stepSummary, type Bundle, type HistoryEntry, type Metrics, type Pwa,
 } from './metrics.ts'
 
 const R = 'reports'
@@ -93,7 +94,15 @@ function site(dir: string) {
   console.log(`site ready in ${relative(process.cwd(), dir) || '.'}: ${m.sha.slice(0, 7)}, ${history.length} commits in history`)
 }
 
+function paths() {
+  const problems = pathProblems(readFileSync('dist/index.html', 'utf8'), readFileSync('dist/manifest.webmanifest', 'utf8'))
+  for (const p of problems) console.error(`absolute path in the build: ${p}`)
+  if (problems.length) process.exit(1)
+  console.log('build uses relative paths only')
+}
+
 const [cmd, arg] = process.argv.slice(2)
 if (cmd === 'report') report()
+else if (cmd === 'paths') paths()
 else if (cmd === 'site' && arg) site(arg)
-else { console.error('usage: ci.ts report | ci.ts site <dir>'); process.exit(2) }
+else { console.error('usage: ci.ts report | ci.ts site <dir> | ci.ts paths'); process.exit(2) }

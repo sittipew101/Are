@@ -1,19 +1,19 @@
-# CI for every PR into main and every push to main.
+# CI for every push to any branch (merge only after the branch is green) and every PR into main.
 # build → (lighthouse, test-report) → summary (step summary + PR comments) → deploy (push to main only:
 # dashboard, reports and the latest app go to the gh-pages branch, served by GitHub Pages).
 name: ci
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
     branches: [main]
 
-# A new push to a PR cancels its older run. Runs on main queue instead, so every
+# A new push to a branch or PR cancels its older run. Runs on main queue instead, so every
 # commit lands in the dashboard history and a deploy is never cut off halfway.
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions: {}
 
@@ -39,6 +39,8 @@ jobs:
       - name: Build
         if: ${{ !cancelled() }}
         run: npx vite build
+      - name: Build uses relative paths only (survives a repo rename)
+        run: node scripts/ci/ci.ts paths
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -164,7 +166,7 @@ jobs:
   deploy:
     name: deploy dashboard
     needs: [build, summary]
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.summary.result == 'success' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.summary.result == 'success' }}
     runs-on: ubuntu-latest
     concurrency:
       group: gh-pages
@@ -212,3 +214,18 @@ jobs:
             commit -q -m "dashboard: ${GITHUB_SHA::7}"
           git push origin gh-pages
           echo "Dashboard: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the deployed site
+        # The Pages URL comes from the repo name, so a rename can't leave this pointing at the old path.
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          for i in $(seq 1 30); do
+            sha=$(curl -fsS "$url/data/latest.json" 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).sha)}catch{}})")
+            [ "$sha" = "$GITHUB_SHA" ] && break
+            sleep 10
+          done
+          [ "$sha" = "$GITHUB_SHA" ] || { echo "Pages did not publish $GITHUB_SHA in time"; exit 1; }
+          for path in / /app/ /app/manifest.webmanifest /app/sw.js /data/coverage-badge.json; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url$path")
+            echo "$code $url$path" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$code" = 200 ] || exit 1
+          done
