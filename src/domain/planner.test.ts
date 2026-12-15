@@ -143,3 +143,19 @@ describe('onboarding defaults (fix 1)', () => {
     expect(pickMinutes(999, OPTIONS)).toBeNull()
   })
 })
+
+describe('planDay: which reviews can be typed', () => {
+  it('lists due reviews that are kanji/words in Review state (type-the-reading)', () => {
+    const word = (id: string): ContentItem => ({ id, type: 'vocab', world: 2, japanese: '切手', reading: 'きって', romaji: 'kitte', meaning_en: '', tags: [], jlpt_level: 5 })
+    const items = [word('v-a'), word('v-b'), ...kana(1)]
+    const past = new Date('2026-12-14')
+    const cards = {
+      'v-a': { ...card('v-a', past), state: 2 }, // Review
+      'v-b': card('v-b', past), // New/Learning
+      'w1-0': { ...card('w1-0', past), state: 2 },
+    } as Record<string, UserCard>
+    const q = planDay(base({ items, cards, unlockedWorlds: [1, 2] }))
+    expect(q.reviews.sort()).toEqual(['v-a', 'v-b', 'w1-0'])
+    expect(q.typeable).toEqual(['v-a'])
+  })
+})

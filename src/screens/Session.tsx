@@ -11,6 +11,7 @@ import { dayKey } from '../domain/dates'
 import { Flashcard } from '../games/Flashcard'
 import { MatchPairs } from '../games/MatchPairs'
 import { SpeedRound } from '../games/SpeedRound'
+import { TypeReading } from '../games/TypeReading'
 import type { Answer, ItemView } from '../games/types'
 import { th } from '../i18n/th'
 
@@ -94,6 +95,7 @@ export function Session({ quest, onExit }: Props) {
       </div>
       {current.game === 'flashcard' && <Flashcard key={key} items={items} view={view} learn={current.learn} onAnswer={onAnswer} onDone={onDone} />}
       {current.game === 'match' && <MatchPairs key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
+      {current.game === 'type' && <TypeReading key={key} items={items} view={view} onAnswer={onAnswer} onDone={onDone} />}
       {current.game === 'speed' && <SpeedRound key={key} items={items} view={view} timed={!current.check} onAnswer={onAnswer} onDone={onDone} />}
     </div>
   )

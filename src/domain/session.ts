@@ -2,7 +2,7 @@ import type { Difficulty } from './planner'
 import { shuffle } from './match'
 
 // check = untimed second retrieval of the session's new items (criterion of 2 correct, PEDAGOGY §2).
-export interface Round { game: 'flashcard' | 'match' | 'speed'; itemIds: string[]; learn?: boolean; check?: boolean }
+export interface Round { game: 'flashcard' | 'match' | 'speed' | 'type'; itemIds: string[]; learn?: boolean; check?: boolean }
 
 const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
 
@@ -14,10 +14,13 @@ function distinct(ids: string[], spellingOf: (id: string) => string): [string[],
 }
 
 export function buildRounds(
-  q: { reviews: string[]; mistakes: string[]; newItems: string[] }, difficulty: Difficulty, spellingOf: (id: string) => string = id => id,
+  q: { reviews: string[]; mistakes: string[]; newItems: string[]; typeable?: string[] }, difficulty: Difficulty, spellingOf: (id: string) => string = id => id,
 ): Round[] {
   const rounds: Round[] = []
-  const review = [...q.reviews, ...q.mistakes]
+  // Every third typeable review is typed (production, PEDAGOGY §5); typing is slow, so not all of them.
+  const typeable = new Set(difficulty === 'easy' ? [] : q.typeable)
+  const typed = q.reviews.filter((id, k) => k % 3 === 0 && typeable.has(id))
+  const review = [...q.reviews.filter(id => !typed.includes(id)), ...q.mistakes]
   if (difficulty === 'easy') chunk(review, 10).forEach(itemIds => rounds.push({ game: 'flashcard', itemIds }))
   else
     chunk(review, 6).forEach((itemIds, i) => {
@@ -26,6 +29,7 @@ export function buildRounds(
       if (keep.length >= 3) rounds.push({ game, itemIds: keep }); else rest.unshift(...keep)
       if (rest.length) rounds.push({ game: 'flashcard', itemIds: rest })
     })
+  chunk(typed, 5).forEach(itemIds => rounds.push({ game: 'type', itemIds }))
   for (const itemIds of chunk(q.newItems, 5)) {
     rounds.push({ game: 'flashcard', itemIds, learn: true })
     const [keep] = distinct(itemIds, spellingOf)

@@ -1,6 +1,7 @@
 import { addDays, daysBetween } from './dates'
 import { REVIEWS_PER_ITEM, remainingByWorld, worldInfo, WORLDS } from './syllabus'
 import type { ContentItem, Mistake, UserCard } from './types'
+import { canType } from './reading'
 
 export type Difficulty = 'easy' | 'normal' | 'hard'
 
@@ -21,6 +22,7 @@ export interface Quest {
   reviews: string[]
   mistakes: string[]
   newItems: string[]
+  typeable?: string[] // reviews that can be typed (kanji/words in Review state)
   estMinutes: number
   difficulty: Difficulty
   feasibility: { ok: boolean; requiredPerDay: number; suggestedDate?: string }
@@ -106,5 +108,6 @@ export function planDay(p: PlanInput): Quest {
     ? { ok, requiredPerDay }
     : { ok, requiredPerDay, suggestedDate: addDays(p.today, Math.ceil(load / p.minutesPerDay)) }
 
-  return { reviews, mistakes, newItems, estMinutes: used + newMinutes, difficulty, feasibility }
+  const typeable = reviews.filter(id => canType(byId.get(id)!, p.cards[id]))
+  return { reviews, mistakes, newItems, typeable, estMinutes: used + newMinutes, difficulty, feasibility }
 }

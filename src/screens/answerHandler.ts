@@ -1,4 +1,4 @@
-import { implicitRating } from '../domain/grading'
+import { implicitRating, FAST_MS, TYPE_FAST_MS } from '../domain/grading'
 import { xpForAnswer } from '../domain/progress'
 import type { AnswerInput } from '../data/repo'
 import type { Answer } from '../games/types'
@@ -15,7 +15,7 @@ export function createAnswerHandler(save: (a: AnswerInput) => Promise<void>, new
   async function handle(a: Answer): Promise<boolean> {
     const count = graded.get(a.itemId) ?? 0
     const gradable = a.game !== 'learn' && count < (newIds.has(a.itemId) ? 2 : 1)
-    const rating = gradable ? (a.explicitRating ?? implicitRating(a.correct, a.ms)) : null
+    const rating = gradable ? (a.explicitRating ?? implicitRating(a.correct, a.ms, a.game === 'type' ? TYPE_FAST_MS : FAST_MS)) : null
     const xp = xpForAnswer(a.correct, stats.combo)
     try {
       await save({ itemId: a.itemId, correct: a.correct, rating, ms: a.ms, game: a.game, xp })

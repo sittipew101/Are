@@ -37,7 +37,7 @@ export interface Mistake {
 }
 
 // learn = first exposure ('got it'); placement = onboarding test. Neither counts as a scored answer.
-export type Game = 'learn' | 'flashcard' | 'match' | 'speed' | 'placement'
+export type Game = 'learn' | 'flashcard' | 'match' | 'speed' | 'type' | 'listen' | 'placement'
 
 export interface AnswerLog {
   id?: number

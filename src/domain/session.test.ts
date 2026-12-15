@@ -60,3 +60,16 @@ describe('buildRounds: match boards never show two tiles that look the same', ()
     expect(r).toEqual([{ game: 'match', itemIds: ['v-mae', 'v-ue', 'v-x', 'v-y'] }, { game: 'flashcard', itemIds: ['kj-前', 'kj-上'] }])
   })
 })
+
+describe('buildRounds: type-the-reading rounds', () => {
+  it('every third typeable review is typed (rounds of up to 5), the rest play as before', () => {
+    const reviews = ids('r', 9)
+    const r = buildRounds({ reviews, mistakes: [], newItems: [], typeable: reviews }, 'normal')
+    expect(r.filter(x => x.game === 'type')).toEqual([{ game: 'type', itemIds: ['r0', 'r3', 'r6'] }])
+    expect(r.filter(x => x.game !== 'type').flatMap(x => x.itemIds)).toEqual(['r1', 'r2', 'r4', 'r5', 'r7', 'r8'])
+  })
+  it('no typing on easy difficulty', () => {
+    const reviews = ids('r', 9)
+    expect(buildRounds({ reviews, mistakes: [], newItems: [], typeable: reviews }, 'easy').some(x => x.game === 'type')).toBe(false)
+  })
+})

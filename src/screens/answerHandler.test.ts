@@ -63,3 +63,13 @@ describe('answer handler: first grade from the first retrieval, criterion of 2 (
     ])).toEqual([Rating.Good, null])
   })
 })
+
+describe('answer handler: typing takes longer', () => {
+  it('a correct typed answer within 8 s is Good, not Hard', async () => {
+    const saved: AnswerInput[] = []
+    const h = createAnswerHandler(async a => { saved.push(a) })
+    await h.handle({ itemId: 'a', game: 'type', correct: true, ms: 6000 })
+    await h.handle({ itemId: 'b', game: 'type', correct: true, ms: 9000 })
+    expect(saved.map(s => s.rating)).toEqual([Rating.Good, Rating.Hard])
+  })
+})
