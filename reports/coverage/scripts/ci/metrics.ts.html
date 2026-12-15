@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">65.04% </span>
+                <span class="strong">68.38% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>80/123</span>
+                <span class='fraction'>93/136</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">33.03% </span>
+                <span class="strong">37.7% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>37/112</span>
+                <span class='fraction'>46/122</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">84.61% </span>
+                <span class="strong">86.66% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>22/26</span>
+                <span class='fraction'>26/30</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">67.04% </span>
+                <span class="strong">69.14% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>59/88</span>
+                <span class='fraction'>65/94</span>
             </div>
         
             
@@ -227,7 +227,18 @@
 <a name='L162'></a><a href='#L162'>162</a>
 <a name='L163'></a><a href='#L163'>163</a>
 <a name='L164'></a><a href='#L164'>164</a>
-<a name='L165'></a><a href='#L165'>165</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -390,6 +401,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Pure helpers for CI: parse reports into one Metrics object and render markdown from it.
 // Kept free of fs/process so they are unit-tested (metrics.test.ts); ci.ts does the I/O.
@@ -555,6 +577,17 @@ export function <span class="fstat-no" title="function not covered" >historyEntr
 export function appendHistory(history: HistoryEntry[], entry: HistoryEntry, keep = 300): HistoryEntry[] {
   return [...history.filter((e) =&gt; e.sha !== entry.sha), entry].slice(-keep)
 }
+&nbsp;
+// The app is deployed under /&lt;repo&gt;/app/: every path in the built app must be relative, so a repo rename can't
+// break it. Returns one line per absolute path in index.html (src/href) or the manifest (start_url, scope, icons).
+export function pathProblems(html: string, manifestJson: string): string[] {
+  const abs = (u: string) =&gt; u.startsWith('/') || /^https?:\/\/[^/]*github\.io\//.test(u)
+  const out = [...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map(m =&gt; m[1]).filter(abs).map(u =&gt; `index.html: ${u}`)
+  const m = JSON.parse(manifestJson) as { start_url?: string; scope?: string; icons?: { src: string }[] }
+  for (const k of ['start_url', 'scope'] as const) if (m[k] &amp;&amp; abs(m[k]!)) out.push(`manifest ${k}: ${m[k]}`)
+  for (const i of m.icons ?? <span class="branch-1 cbranch-no" title="branch not covered" >[])</span> if (abs(i.src)) out.push(`manifest icon: ${i.src}`)
+  return out
+}
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -562,7 +595,7 @@ export function appendHistory(history: HistoryEntry[], entry: HistoryEntry, keep
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T10:11:08.665Z
+                at 2026-12-15T13:18:52.169Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

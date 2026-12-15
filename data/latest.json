@@ -1,202 +1,202 @@
 {
-  "sha": "f4bdbd14bf8ebfef1d4928baaa3185adc5c256f9",
-  "date": "2026-12-15T10:12:27.087Z",
-  "status": "success",
-  "runUrl": "https://github.com/sittipew101/N5-Quest/actions/runs/49515677938",
+  "sha": "4db9b9429aa97798275f082c9b131a7b5a038ffd",
+  "date": "2026-12-15T13:19:11.760Z",
+  "status": "failure",
+  "runUrl": "https://github.com/sittipew101/N5-Quest/actions/runs/49549256582",
   "tests": {
-    "total": 231,
-    "passed": 231,
+    "total": 233,
+    "passed": 233,
     "failed": 0,
     "skipped": 0,
-    "seconds": 6.283899464000001,
+    "seconds": 7.169784527,
     "files": [
       {
         "name": "scripts/ci/metrics.test.ts",
-        "total": 8,
+        "total": 10,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.014394649
+        "seconds": 0.013410402
       },
       {
         "name": "scripts/fonts/chars.test.ts",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.056621666
-      },
-      {
-        "name": "src/audio/speak.test.ts",
-        "total": 3,
-        "failed": 0,
-        "skipped": 0,
-        "seconds": 0.054660523
+        "seconds": 0.068044451
       },
       {
         "name": "scripts/import/furigana.test.ts",
         "total": 16,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.013397171
+        "seconds": 0.024089442
       },
       {
         "name": "scripts/import/n5.test.ts",
         "total": 24,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.023116288
+        "seconds": 0.02349029
+      },
+      {
+        "name": "src/audio/speak.test.ts",
+        "total": 3,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.055731969
       },
       {
         "name": "src/content/content.test.ts",
         "total": 16,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.32466331
+        "seconds": 0.248544047
       },
       {
         "name": "src/data/repo.test.ts",
         "total": 20,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.350201681
+        "seconds": 0.421027919
       },
       {
         "name": "src/domain/dates.test.ts",
         "total": 5,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.006366246
+        "seconds": 0.012404606
       },
       {
         "name": "src/domain/match.test.ts",
         "total": 7,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.007701384
+        "seconds": 0.007095974
       },
       {
         "name": "src/domain/mnemonic.test.ts",
         "total": 6,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.006268357
+        "seconds": 0.00835225
       },
       {
         "name": "src/domain/placement.test.ts",
         "total": 4,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.007941018
+        "seconds": 0.008844314
       },
       {
         "name": "src/domain/planner.test.ts",
         "total": 28,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.026904159
+        "seconds": 0.026501949
       },
       {
         "name": "src/domain/progress.test.ts",
         "total": 11,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.006376862
+        "seconds": 0.008439874
       },
       {
         "name": "src/domain/prompt.test.ts",
         "total": 5,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.007856028
+        "seconds": 0.00740706
       },
       {
         "name": "src/domain/reading.test.ts",
         "total": 10,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.04140098
+        "seconds": 0.024942652
       },
       {
         "name": "src/domain/session.test.ts",
         "total": 14,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.021188771
+        "seconds": 0.021693688
       },
       {
         "name": "src/domain/srs.test.ts",
         "total": 10,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.014893293
+        "seconds": 0.01381994
       },
       {
         "name": "src/games/ListenChoose.test.tsx",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.749361839
+        "seconds": 0.896137642
       },
       {
         "name": "src/games/TeachInfo.test.tsx",
         "total": 4,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.271499615
+        "seconds": 0.330651106
       },
       {
         "name": "src/games/TypeReading.test.tsx",
         "total": 7,
         "failed": 0,
         "skipped": 0,
-        "seconds": 1.742937253
+        "seconds": 1.7771496
       },
       {
         "name": "src/games/games.test.tsx",
         "total": 9,
         "failed": 0,
         "skipped": 0,
-        "seconds": 1.71570134
+        "seconds": 1.81964844
       },
       {
         "name": "src/screens/Home.test.tsx",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.285517374
+        "seconds": 0.446021714
       },
       {
         "name": "src/screens/Settings.test.tsx",
         "total": 4,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.293017897
+        "seconds": 0.533967905
       },
       {
         "name": "src/screens/Sources.test.tsx",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.229583512
+        "seconds": 0.361887821
       },
       {
         "name": "src/screens/answerHandler.test.ts",
         "total": 8,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.012328248
+        "seconds": 0.010479472
       }
     ],
     "failures": []
   },
   "coverage": {
-    "lines": 70.22,
-    "statements": 67.95,
-    "functions": 70,
-    "branches": 66.25,
+    "lines": 70.07,
+    "statements": 67.87,
+    "functions": 70.09,
+    "branches": 66.23,
     "files": {
       "scripts/build-kana.ts": 0,
       "scripts/ci/ci.ts": 0,
-      "scripts/ci/metrics.ts": 67.04,
+      "scripts/ci/metrics.ts": 69.14,
       "scripts/fonts/chars.ts": 100,
       "scripts/fonts/subset.ts": 0,
       "scripts/import/build.ts": 0,
@@ -281,13 +281,7 @@
       }
     }
   },
-  "lighthouse": {
-    "performance": 100,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 90,
-    "html": "localhost-index_html-2026_12_15_10_11_58.report.html"
-  },
+  "lighthouse": null,
   "pwa": {
     "manifest": true,
     "icons": true,
