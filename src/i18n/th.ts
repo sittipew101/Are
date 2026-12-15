@@ -71,6 +71,7 @@ export const th = {
     onReading: 'อง (เสียงจีน)',
     kunReading: 'คุน (เสียงญี่ปุ่น)',
     relatedWords: 'คำที่ใช้ตัวนี้',
+    rightAnswer: 'คำตอบที่ถูก',
     checkTitle: 'ทวนคำใหม่ของรอบนี้',
     speedTitle: 'รอบความเร็ว',
     secondsLeft: (s: number) => `${s} วิ`,

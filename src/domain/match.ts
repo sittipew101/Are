@@ -1,7 +1,8 @@
 export interface Pair { itemId: string; prompt: string; answer: string }
 export interface Tile { id: string; itemId: string; side: 'q' | 'a'; text: string; answer: string; matched: boolean }
 export interface Board { tiles: Tile[]; selected: string | null; errored: string[]; done: boolean }
-export interface PickResult { board: Board; event?: { itemId: string; correct: boolean }; wrong?: boolean }
+// hint: on a wrong pair, the tapped prompt and the answer tile it belongs with (shown as feedback).
+export interface PickResult { board: Board; event?: { itemId: string; correct: boolean }; wrong?: boolean; hint?: { q: string; a: string; itemId: string } }
 
 export function shuffle<T>(xs: T[], rand: () => number): T[] {
   const a = [...xs]
@@ -31,7 +32,8 @@ export function pick(board: Board, tileId: string): PickResult {
   const a = sel.side === 'q' ? t : sel
   if (q.answer !== a.text) {
     const errored = board.errored.includes(q.itemId) ? board.errored : [...board.errored, q.itemId]
-    return { board: { ...board, selected: null, errored }, wrong: true }
+    const partner = board.tiles.find(x => x.side === 'a' && !x.matched && x.text === q.answer)!
+    return { board: { ...board, selected: null, errored }, wrong: true, hint: { q: q.id, a: partner.id, itemId: q.itemId } }
   }
   const wasLast = board.tiles.filter(x => x.side === 'q' && !x.matched).length === 1
   const tiles = board.tiles.map(x => (x.id === q.id || x.id === a.id ? { ...x, matched: true } : x))

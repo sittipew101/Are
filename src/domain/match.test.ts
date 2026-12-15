@@ -54,3 +54,13 @@ describe('match pairs (A3)', () => {
     expect(r.board.selected).toBe(tile(b, 'q', 'あ'))
   })
 })
+
+describe('pick: a wrong pair shows the right partner (PEDAGOGY §6)', () => {
+  it('returns the tapped prompt and the tile it should have been matched with', () => {
+    const b = newBoard([{ itemId: 'a', prompt: 'あ', answer: 'a' }, { itemId: 'i', prompt: 'い', answer: 'i' }, { itemId: 'u', prompt: 'う', answer: 'u' }], () => 0.5)
+    const q = b.tiles.find(t => t.text === 'あ')!, wrongA = b.tiles.find(t => t.text === 'i')!, rightA = b.tiles.find(t => t.text === 'a')!
+    const r = pick(pick(b, q.id).board, wrongA.id)
+    expect(r.wrong).toBe(true)
+    expect(r.hint).toEqual({ q: q.id, a: rightA.id, itemId: 'a' })
+  })
+})

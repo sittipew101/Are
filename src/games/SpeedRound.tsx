@@ -3,6 +3,7 @@ import { makeChoices } from '../domain/session'
 import { ChoiceGrid } from '../ui/ChoiceGrid'
 import { JpText } from '../ui/JpText'
 import { th } from '../i18n/th'
+import { Feedback } from './Feedback'
 import type { GameProps } from './types'
 
 const SECONDS = 45
@@ -13,17 +14,18 @@ export function SpeedRound({ items, view, onAnswer, onDone, timed = true }: Game
   const [i, setI] = useState(0)
   const [left, setLeft] = useState(SECONDS)
   const [reveal, setReveal] = useState<{ answer: string; picked: string } | null>(null)
+  const wrong = !!reveal && reveal.picked !== reveal.answer // feedback is open: the clock stops
   const shownAt = useRef(Date.now())
   const item = items[i]
   const answer = view.answer(item)
   const options = useMemo(() => makeChoices(answer, view.pool(item), Math.random), [answer, item, view])
 
   useEffect(() => {
-    if (!timed) return
+    if (!timed || wrong) return
     if (left <= 0) { onDone(); return }
     const t = setTimeout(() => setLeft(left - 1), 1000)
     return () => clearTimeout(t)
-  }, [left, onDone, timed])
+  }, [left, onDone, timed, wrong])
 
   const [busy, setBusy] = useState(false)
   const choose = async (o: string) => {
@@ -33,10 +35,11 @@ export function SpeedRound({ items, view, onAnswer, onDone, timed = true }: Game
     setBusy(false)
     if (!ok) return
     setReveal({ answer, picked: o })
-    setTimeout(() => {
-      if (i + 1 >= items.length) return onDone()
-      setReveal(null); setI(i + 1); shownAt.current = Date.now()
-    }, o === answer ? 350 : 1100)
+    if (o === answer) setTimeout(next, 350)
+  }
+  const next = () => {
+    if (i + 1 >= items.length) return onDone()
+    setReveal(null); setI(i + 1); shownAt.current = Date.now()
   }
 
   return (
@@ -54,7 +57,7 @@ export function SpeedRound({ items, view, onAnswer, onDone, timed = true }: Game
         <JpText ja={item.japanese} reading={item.reading} ruby={item.ruby} forceFurigana={view.showReading(item)}
           className={item.japanese.length <= 2 ? 'text-8xl' : item.japanese.length <= 4 ? 'text-6xl' : 'text-4xl'} />
       </div>
-      <ChoiceGrid options={options} onPick={choose} reveal={reveal} />
+      {wrong ? <Feedback item={item} answer={answer} onNext={next} /> : <ChoiceGrid options={options} onPick={choose} reveal={reveal} />}
     </div>
   )
 }
