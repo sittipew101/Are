@@ -67,3 +67,25 @@ describe('world 2 content (vocab + kanji)', () => {
     for (const e of world2.flatMap(i => i.examples ?? [])) expect(e.source).toMatch(/^tatoeba:\d+$/)
   })
 })
+
+describe('furigana (generated at build time)', () => {
+  const join = (r: [string, string?][]) => r.map(s => s[0]).join('')
+  const KANJI = /\p{Script=Han}/u
+  it('rejoins to the original text, with kana-only readings and every kanji covered', () => {
+    for (const i of world2) {
+      const all = [...(i.ruby ? [{ text: i.japanese, ruby: i.ruby }] : []), ...(i.examples ?? []).map(e => ({ text: e.ja, ruby: e.ruby! }))]
+      for (const { text, ruby } of all) {
+        expect(join(ruby), i.id).toBe(text)
+        for (const [t, r] of ruby) {
+          if (r) expect(r, `${i.id} ${t}`).toMatch(/^[ぁ-ゖー]+$/)
+          else expect(KANJI.test(t), `${i.id} ${t} has no reading`).toBe(false)
+        }
+      }
+    }
+  })
+  it('gives every word with kanji its own ruby, and the word inside its example its own reading', () => {
+    for (const i of world2.filter(i => i.type === 'vocab' && KANJI.test(i.japanese))) expect(i.ruby, i.id).toBeTruthy()
+    const today = world2.find(i => i.id === 'v-1579110')!
+    expect(today.examples![0].ruby).toContainEqual(['今日', 'きょう'])
+  })
+})

@@ -2,7 +2,10 @@ import type { Card } from 'ts-fsrs'
 
 export type ItemType = 'kana' | 'vocab' | 'kanji' | 'grammar' | 'passage' | 'dialogue'
 
-export interface Example { ja: string; reading?: string; en: string; th?: string; source: string } // source e.g. 'tatoeba:222'
+// Furigana segments: [text] or [kanji run, its reading]. Generated at build time (scripts/import/furigana.ts).
+export type Ruby = [text: string, reading?: string][]
+
+export interface Example { ja: string; ruby?: Ruby; en: string; th?: string; source: string } // source e.g. 'tatoeba:222'
 
 export interface ContentItem {
   id: string
@@ -17,6 +20,7 @@ export interface ContentItem {
   tags: string[]
   jlpt_level: 5
   examples?: Example[]
+  ruby?: Ruby // per-kanji furigana for japanese
   alt_readings?: string[] // other accepted readings (type-the-reading)
   kanji_readings?: { on: string[]; kun: string[] } // kanji only; kun keeps okurigana after '.'
   audio?: string
