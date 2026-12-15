@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import App from './App'
 import { db } from './data/db'
@@ -28,5 +28,17 @@ describe('App navigation', () => {
     back()
     expect(await screen.findByRole('button', { name: 'สถิติ' })).toBeTruthy()
     await screen.findByRole('button', { name: /เริ่มภารกิจ|ทำภารกิจต่อ|เรียนต่อ/ }) // let Home finish loading
+  })
+  it('a double tap on ← goes back once, never past the app', async () => {
+    const spy = vi.spyOn(history, 'back').mockImplementation(() => {})
+    render(<App />)
+    fireEvent.click(await screen.findByRole('button', { name: 'สถิติ' }))
+    const arrow = await screen.findByRole('button', { name: /ย้อนกลับ/ })
+    fireEvent.click(arrow)
+    fireEvent.click(arrow)
+    expect(spy).toHaveBeenCalledTimes(1)
+    back()
+    await screen.findByRole('button', { name: /เริ่มภารกิจ|ทำภารกิจต่อ|เรียนต่อ/ })
+    spy.mockRestore()
   })
 })

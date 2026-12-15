@@ -12,6 +12,10 @@ describe('skillBudget', () => {
     expect(b[0]).toMatchObject({ world: 1, perDay: 9, inApp: true })
     expect(b[2]).toMatchObject({ world: 3, perDay: 21, inApp: false })
   })
+  it('other levels use only their own items (no N5 hour budgets or estimates), as the planner does', () => {
+    const n4 = kana(10).map(i => ({ ...i, world: 2, jlpt_level: 4 }))
+    expect(skillBudget(n4, () => false, '2026-12-15', '2027-03-25', undefined, false).map(s => s.hoursLeft)).toEqual([0, 10 * 2.5 / 60, 0, 0, 0])
+  })
   it('a skill you have fully introduced has no hours left', () => {
     expect(skillBudget(kana(10), () => true, '2026-12-15', '2027-03-25')[0].hoursLeft).toBe(0)
   })

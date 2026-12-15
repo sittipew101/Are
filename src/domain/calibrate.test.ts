@@ -18,4 +18,8 @@ describe('calibrate (minutes per item from your own answer times)', () => {
     const w = calibrate([...logs(1, 30, 4000), { world: 1, ms: 600_000, game: 'speed' }, ...logs(1, 50, 90_000, 'learn')])[0]
     expect(w.minReview).toBeCloseTo(0.1)
   })
+  it('ignores answers without a time (match pairs log ms 0), so the median is never 0', () => {
+    const w = calibrate([...logs(1, 30, 4000), ...logs(1, 60, 0, 'match')])[0]
+    expect(w.minReview).toBeCloseTo(0.1)
+  })
 })

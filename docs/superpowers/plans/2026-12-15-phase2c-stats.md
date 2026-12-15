@@ -46,3 +46,25 @@
 - LOG_WINDOW
 - PWA install on a real phone
 - "Continue quest" minutes, now obsolete: Home shows the session estimate
+
+## Review fixes and rulings
+- **Fixed (Critical):**
+  - The Session pool cache was keyed by type only, so the first kana's group leaked to every other kana. It is now keyed by type and group.
+  - Calibration counted match answers (logged as ms 0), which could make the median 0 and the review cost 0. It now uses only answers with a time.
+- **Fixed (Important):**
+  - Leaving a session by the phone's back button now saves it: the session finishes on unmount. A finish with nothing answered no longer blocks a later finish.
+  - A double tap on back goes back only once.
+  - A double tap on quick session opens only one session.
+  - Each stack entry has its own key, so a new screen never reuses the old one's state.
+  - Stats is level-aware, as the planner is.
+- **Ruling (Important 6):** existing users will now see the "not enough time" warning. This is intended: the user decided the plan budgets ~150 h across skills. The warning now says the figure includes grammar, reading and listening.
+- **Verified by reading only:**
+  - the pool cache key
+  - the unmount finish, because there is no Session screen test
+  - the stats level test, which wasn't run red
+- **Deferred minors:**
+  - History entries left over after a reset
+  - Forward also pops a screen
+  - Stats calibrates from all logs, the planner from the last 500
+  - "Hours left" counts only items not yet introduced
+  - The quick button doesn't re-enable when a learning card falls due while Home stays open

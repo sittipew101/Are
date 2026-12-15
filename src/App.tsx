@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { DEFAULT_SETTINGS, getProfile, quickQuest } from './data/repo'
 import type { Quest } from './domain/planner'
@@ -17,16 +17,29 @@ type Screen = { name: 'home' } | { name: 'settings' } | { name: 'sources' } | { 
 // returns to the previous screen instead of leaving the app. shortcut: no deep links; add a router if they're needed.
 export default function App() {
   const profile = useLiveQuery(async () => (await getProfile()) ?? null)
-  const [stack, setStack] = useState<Screen[]>([{ name: 'home' }])
-  const screen = stack[stack.length - 1]
-  const go = (s: Screen) => { history.pushState(null, ''); setStack(st => [...st, s]) }
-  const back = () => history.back()
+  // Each entry has its own id, so a new screen in the same place never reuses the old one's state.
+  const [stack, setStack] = useState<{ screen: Screen; id: number }[]>([{ screen: { name: 'home' }, id: 0 }])
+  const { screen, id } = stack[stack.length - 1]
+  const nextId = useRef(1)
+  const leaving = useRef(false) // a back is in flight: a second tap must not go past the app
+  const starting = useRef(false) // a quick session is loading: a second tap must not open two
+  const go = (s: Screen) => { history.pushState(null, ''); setStack(st => [...st, { screen: s, id: nextId.current++ }]) }
+  const back = () => {
+    if (leaving.current || stack.length <= 1) return
+    leaving.current = true
+    history.back()
+  }
+  const quick = async () => {
+    if (starting.current) return
+    starting.current = true
+    try { go({ name: 'session', quest: await quickQuest() }) } finally { starting.current = false }
+  }
   useEffect(() => {
-    const pop = () => setStack(st => (st.length > 1 ? st.slice(0, -1) : st))
+    const pop = () => { leaving.current = false; setStack(st => (st.length > 1 ? st.slice(0, -1) : st)) }
     window.addEventListener('popstate', pop)
     return () => window.removeEventListener('popstate', pop)
   }, [])
-  useEffect(() => { if (profile === null) setStack([{ name: 'home' }]) }, [profile]) // after a reset, start over at Home
+  useEffect(() => { if (profile === null) setStack([{ screen: { name: 'home' }, id: 0 }]) }, [profile]) // after a reset, start over at Home
 
   let body: React.ReactNode = null
   if (profile === null) body = <Onboarding />
@@ -39,7 +52,7 @@ export default function App() {
       body = (
         <Home profile={profile}
           onStart={quest => go({ name: 'session', quest })}
-          onQuick={async () => go({ name: 'session', quest: await quickQuest() })}
+          onQuick={quick}
           onSettings={() => go({ name: 'settings' })} onStats={() => go({ name: 'stats' })} />
       )
   }
@@ -47,7 +60,7 @@ export default function App() {
   return (
     <SettingsContext.Provider value={profile?.settings ?? DEFAULT_SETTINGS}>
       <main className="mx-auto flex min-h-dvh max-w-md flex-col px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
-        {body}
+        <Fragment key={id}>{body}</Fragment>
       </main>
       <Toaster />
     </SettingsContext.Provider>

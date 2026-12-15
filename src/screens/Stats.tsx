@@ -25,7 +25,7 @@ export function Stats({ profile, onBack }: { profile: Profile; onBack: () => voi
       if (!alive) return
       setData({
         studied: days.reduce((s, d) => s + (d.minutes ?? 0), 0) / 60,
-        budget: skillBudget(allItems.filter(i => i.jlpt_level === (profile.level ?? 5)), id => introduced.has(id), today, profile.targetDate, worlds),
+        budget: skillBudget(allItems.filter(i => i.jlpt_level === (profile.level ?? 5)), id => introduced.has(id), today, profile.targetDate, worlds, (profile.level ?? 5) === 5),
         days: studyDays(days, today),
         acc: accuracy(logs.filter(l => l.day >= week && l.game !== 'learn' && l.game !== 'placement')),
       })

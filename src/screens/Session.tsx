@@ -45,7 +45,8 @@ export function Session({ quest, onExit }: Props) {
     return {
       answer: i => answerOf(i, fixes),
       prompt: i => promptOf(i, homographs),
-      pool: i => pools.get(i.type) ?? pools.set(i.type, poolFor(allItems, i, fixes)).get(i.type)!,
+      // Keyed by type and kana group: poolFor depends on both.
+      pool: i => { const k = `${i.type}/${i.tags[0]}/${i.tags[1]}`; return pools.get(k) ?? pools.set(k, poolFor(allItems, i, fixes)).get(k)! },
       showReading: i => isHomograph(i, homographs),
     }
   }, [fixRows])
@@ -56,9 +57,9 @@ export function Session({ quest, onExit }: Props) {
 
   // Quest completion is decided from saved answers (repo), not from reaching the end of the rounds.
   const finish = useCallback(() => {
-    if (finished.current) return
+    if (finished.current || stats.answers === 0) return // nothing answered yet: nothing to save, and a later finish still counts
     finished.current = true
-    if (stats.answers > 0) finishSession(questDay.current, (Date.now() - startedAt.current) / 60000).catch(saveFailed)
+    finishSession(questDay.current, (Date.now() - startedAt.current) / 60000).catch(saveFailed)
   }, [stats])
 
   const onAnswer = useCallback(async (a: Answer) => {
@@ -70,6 +71,10 @@ export function Session({ quest, onExit }: Props) {
 
   // Closing or swiping the app away still counts the session's minutes.
   useEffect(() => { window.addEventListener('pagehide', finish); return () => window.removeEventListener('pagehide', finish) }, [finish])
+  // Leaving by the phone's back button unmounts the session: it still counts.
+  const finishRef = useRef(finish)
+  finishRef.current = finish
+  useEffect(() => () => finishRef.current(), [])
 
   // Idempotent per round: a game may call onDone twice (e.g. timer + last answer).
   const next = useCallback((from: number) => setRound(r => (r === from ? r + 1 : r)), [])
