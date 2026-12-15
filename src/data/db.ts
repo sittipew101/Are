@@ -11,6 +11,7 @@ export interface Profile extends StreakState {
   targetDate: string // the ready date: be N5-ready by then (UI: วันที่พร้อมสอบ)
   examDate?: string // optional real exam date; caps intervals instead of the ready date while ahead
   level?: number // active JLPT level (default 5); new items come only from it
+  sessionMinutes?: number // one study session (default 50); the day is several sessions with breaks
   minutesPerDay: number
   startLevel: StartLevel
   settings: Settings
@@ -24,6 +25,7 @@ export interface DayRecord {
   answers: number
   correct: number
   sessions: number
+  minutes?: number // studied today, summed over sessions
   quest?: Quest
   questDone: boolean
   chestOpened: boolean

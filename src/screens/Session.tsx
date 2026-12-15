@@ -29,6 +29,7 @@ export function Session({ quest, onExit }: Props) {
   const [round, setRound] = useState(0)
   const [combo, setCombo] = useState(0)
   const questDay = useRef(dayKey()) // the session's day, even if it crosses midnight
+  const startedAt = useRef(Date.now())
   const handler = useRef<ReturnType<typeof createAnswerHandler>>(null)
   handler.current ??= createAnswerHandler(a => recordAnswer(a, new Date(), questDay.current), new Set(quest.newItems))
   const stats = handler.current.stats
@@ -57,7 +58,7 @@ export function Session({ quest, onExit }: Props) {
   const finish = useCallback(() => {
     if (finished.current) return
     finished.current = true
-    if (stats.answers > 0) finishSession(questDay.current).catch(saveFailed)
+    if (stats.answers > 0) finishSession(questDay.current, (Date.now() - startedAt.current) / 60000).catch(saveFailed)
   }, [stats])
 
   const onAnswer = useCallback(async (a: Answer) => {

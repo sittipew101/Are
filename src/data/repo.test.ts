@@ -42,7 +42,7 @@ describe('today quest', () => {
   it('remaining items exclude ones answered today', async () => {
     const q = await repo.getTodayQuest(now)
     await repo.recordAnswer({ itemId: q.newItems[0], correct: true, rating: Rating.Good, ms: 900, game: 'flashcard', xp: 10 }, now)
-    const r = await repo.remainingQuest(now)
+    const r = await repo.sessionQuest(now)
     expect(r.newItems).not.toContain(q.newItems[0])
     expect(r.newItems).toHaveLength(q.newItems.length - 1)
   })
@@ -96,7 +96,31 @@ describe('learn exposures (PEDAGOGY §2)', () => {
     const id = q.newItems[0]
     await repo.recordAnswer({ itemId: id, correct: true, rating: null, ms: 0, game: 'learn', xp: 0 }, now)
     expect(await db.cards.get(id)).toBeUndefined()
-    expect((await repo.remainingQuest(now)).newItems).toContain(id)
+    expect((await repo.sessionQuest(now)).newItems).toContain(id)
+  })
+})
+
+describe('sessions (several a day)', () => {
+  it('a session counts its real minutes (capped at 1.5× the session) and the day is done at the daily minutes', async () => {
+    await repo.updateProfile({ minutesPerDay: 60, sessionMinutes: 25 })
+    await repo.getTodayQuest(now)
+    await repo.finishSession('2026-12-16', 30)
+    expect(await db.days.get('2026-12-16')).toMatchObject({ minutes: 30, sessions: 1, questDone: false })
+    await repo.finishSession('2026-12-16', 200) // left open: counts at most 37.5
+    expect((await db.days.get('2026-12-16'))!.minutes).toBe(67.5)
+    expect((await db.days.get('2026-12-16'))!.questDone).toBe(true)
+  })
+  it("each session takes today's new items not yet introduced, and brings back what was missed once it is due", async () => {
+    await repo.updateProfile({ sessionMinutes: 50 })
+    const day = await repo.getTodayQuest(now)
+    const first = await repo.sessionQuest(now)
+    expect(first.newItems).toEqual(day.newItems)
+    const missed = first.newItems[0]
+    await repo.recordAnswer({ itemId: missed, correct: false, rating: Rating.Again, ms: 900, game: 'match', xp: 2 }, now)
+    const soon = await repo.sessionQuest(now)
+    expect(soon.newItems).not.toContain(missed)
+    const later = await repo.sessionQuest(new Date(now.getTime() + 20 * 60_000))
+    expect(later.reviews).toContain(missed)
   })
 })
 
@@ -138,7 +162,7 @@ describe('changePlan', () => {
     const q = await repo.getTodayQuest(now)
     await repo.recordAnswer({ itemId: q.newItems[0], correct: true, rating: Rating.Good, ms: 900, game: 'flashcard', xp: 10 }, now)
     await repo.changePlan({ targetDate: '2027-01-15', minutesPerDay: 10 }, now)
-    const r = await repo.remainingQuest(now)
+    const r = await repo.sessionQuest(now)
     expect(r.newItems).toEqual(q.newItems.slice(1))
     expect(r.feasibility.ok).toBe(false)
   })

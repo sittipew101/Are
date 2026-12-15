@@ -54,30 +54,22 @@ export function requiredMinutesPerDay(items: ContentItem[], introduced: (id: str
 export const pickMinutes = (required: number, options: number[]): number | null =>
   options.find(m => m + EPS >= required) ?? null
 
-export function planDay(p: PlanInput): Quest {
-  const daysLeft = Math.max(1, daysBetween(p.today, p.targetDate))
-  const maintenance = daysBetween(p.today, p.targetDate) < 0
-  const level = p.level ?? 5
-  const levelItems = p.items.filter(i => i.jlpt_level === level)
-  const budget = p.quick ? QUICK_MINUTES : p.minutesPerDay
-  const difficulty = difficultyOf(p.recentLogs)
+// Steps 1–2 shared by the day plan and each session: due reviews (most overdue first, capped at reviewShare of the
+// budget so a backlog spreads out), then Mistake Bank items.
+function reviewsAndMistakes(p: PlanInput, budget: number, reviewShare: number) {
   const byId = new Map(p.items.map(i => [i.id, i]))
   const reviewCost = (id: string) => worldInfo(byId.get(id)?.world ?? 1).minReview
   let used = 0
-
-  // 1. Due reviews, most overdue first, capped so a backlog spreads over several days.
   const reviews: string[] = []
   const due = Object.values(p.cards)
     .filter(c => byId.has(c.itemId) && c.due.getTime() <= p.now.getTime())
     .sort((a, b) => a.due.getTime() - b.due.getTime())
   for (const c of due) {
     const cost = reviewCost(c.itemId)
-    if (used + cost > budget * REVIEW_SHARE + EPS) break
+    if (used + cost > budget * reviewShare + EPS) break
     reviews.push(c.itemId)
     used += cost
   }
-
-  // 2. Mistake Bank items not already reviewed today.
   const mistakes: string[] = []
   for (const m of [...p.mistakes].sort((a, b) => a.lastWrongAt.getTime() - b.lastWrongAt.getTime())) {
     if (mistakes.length >= MAX_MISTAKES) break
@@ -87,6 +79,35 @@ export function planDay(p: PlanInput): Quest {
     mistakes.push(m.itemId)
     used += cost
   }
+  const typeable = reviews.filter(id => canType(byId.get(id)!, p.cards[id]))
+  return { reviews, mistakes, typeable, used, byId }
+}
+
+// One study session (several a day, with breaks): what is due right now — including items missed earlier today
+// whose learning step has come round — then the day's planned new items not introduced yet, within sessionMinutes.
+export function planSession(p: PlanInput, sessionMinutes: number, dayNew: string[]): Quest {
+  const pending = dayNew.filter(id => !(id in p.cards))
+  const { reviews, mistakes, typeable, used, byId } = reviewsAndMistakes(p, sessionMinutes, pending.length ? REVIEW_SHARE : 1)
+  const newItems: string[] = []
+  let total = used
+  for (const id of pending) {
+    const cost = worldInfo(byId.get(id)?.world ?? 1).minNew
+    if (total + cost > sessionMinutes + EPS) break
+    newItems.push(id)
+    total += cost
+  }
+  const day = planDay(p)
+  return { reviews, mistakes, newItems, typeable, estMinutes: total, difficulty: day.difficulty, feasibility: day.feasibility, maintenance: day.maintenance }
+}
+
+export function planDay(p: PlanInput): Quest {
+  const daysLeft = Math.max(1, daysBetween(p.today, p.targetDate))
+  const maintenance = daysBetween(p.today, p.targetDate) < 0
+  const level = p.level ?? 5
+  const levelItems = p.items.filter(i => i.jlpt_level === level)
+  const budget = p.quick ? QUICK_MINUTES : p.minutesPerDay
+  const difficulty = difficultyOf(p.recentLogs)
+  const { reviews, mistakes, typeable, used } = reviewsAndMistakes(p, budget, REVIEW_SHARE)
 
   // 3. New items, paced in minutes over the whole syllabus.
   const remaining = remainingByWorld(levelItems, id => id in p.cards, level === 5)
@@ -113,6 +134,5 @@ export function planDay(p: PlanInput): Quest {
     ? { ok, requiredPerDay }
     : { ok, requiredPerDay, suggestedDate: addDays(p.today, Math.ceil(load / p.minutesPerDay)) }
 
-  const typeable = reviews.filter(id => canType(byId.get(id)!, p.cards[id]))
   return { reviews, mistakes, newItems, typeable, maintenance, estMinutes: used + newMinutes, difficulty, feasibility }
 }

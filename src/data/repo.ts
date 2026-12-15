@@ -5,7 +5,7 @@ import { allItems, itemById } from '../content'
 import { addDays, dayKey, parseDay } from '../domain/dates'
 import { grade, intervalCap, newCard } from '../domain/srs'
 import { applyMistake } from '../domain/mistakes'
-import { planDay, type Quest } from '../domain/planner'
+import { planDay, planSession, type Quest } from '../domain/planner'
 import { unlockedWorlds } from '../domain/unlock'
 import { openChest, updateStreak } from '../domain/progress'
 import type { Game, UserCard } from '../domain/types'
@@ -54,7 +54,7 @@ export async function getTodayQuest(now = new Date()): Promise<Quest> {
   return quest
 }
 
-// Item lists come from the frozen quest; feasibility is recomputed so plan changes show at once.
+// Items of the frozen day plan not answered yet today (decides whether the day's plan is done).
 const unanswered = async (q: Quest, day: string): Promise<Quest> => {
   // A learn exposure alone doesn't count: the item still needs its first retrieval.
   const done = new Set((await db.logs.where('day').equals(day).toArray()).filter(l => l.game !== 'learn').map(l => l.itemId))
@@ -62,16 +62,23 @@ const unanswered = async (q: Quest, day: string): Promise<Quest> => {
   return { ...q, reviews: keep(q.reviews), mistakes: keep(q.mistakes), newItems: keep(q.newItems) }
 }
 
-export async function remainingQuest(now = new Date()): Promise<Quest> {
-  const q = await unanswered(await getTodayQuest(now), dayKey(now))
-  return { ...q, feasibility: planDay((await planContext(now)).input).feasibility }
-}
-
 // Changing target/minutes replans today only if nothing was answered yet.
-export async function changePlan(changes: { targetDate?: string; minutesPerDay?: number; examDate?: string; level?: number }, now = new Date()) {
+export async function changePlan(changes: { targetDate?: string; minutesPerDay?: number; examDate?: string; level?: number; sessionMinutes?: number }, now = new Date()) {
   await updateProfile(changes)
   const day = await db.days.get(dayKey(now))
   if (day && !day.answers) await db.days.put({ ...day, quest: undefined })
+}
+
+export const SESSION_MINUTES = 50
+
+// When the next card falls due (for "come back at …" when nothing is due now).
+export const nextDueAt = async (now = new Date()) => (await db.cards.where('due').above(now).first())?.due
+
+// The next session, planned when it starts: due now (incl. items missed earlier today), then today's new items.
+export async function sessionQuest(now = new Date()): Promise<Quest> {
+  const day = await getTodayQuest(now)
+  const { profile, input } = await planContext(now)
+  return planSession(input, profile.sessionMinutes ?? SESSION_MINUTES, day.newItems)
 }
 
 export async function quickQuest(now = new Date()): Promise<Quest> {
@@ -107,14 +114,17 @@ export async function recordAnswer(a: AnswerInput, now = new Date(), day = dayKe
   })
 }
 
-// The quest is done only when every one of its items was actually answered on questDay
-// (a timed-out speed round leaves items open). questDay = the session's start day.
-export async function finishSession(questDay: string) {
-  await db.transaction('rw', [db.days, db.logs], async () => {
+// The day is done when the daily minutes are studied, or every item planned for it was actually answered on
+// questDay (a timed-out speed round leaves items open). minutes = the session's real length; a session left
+// open counts at most 1.5× its planned length. questDay = the session's start day.
+export async function finishSession(questDay: string, minutes = 0) {
+  await db.transaction('rw', [db.days, db.logs, db.profile], async () => {
+    const p = (await getProfile())!
     const d = await getDay(questDay)
+    const total = (d.minutes ?? 0) + Math.min(minutes, 1.5 * (p.sessionMinutes ?? SESSION_MINUTES))
     const left = d.quest ? await unanswered(d.quest, questDay) : null
-    const done = !!left && left.reviews.length + left.mistakes.length + left.newItems.length === 0
-    await db.days.put({ ...d, sessions: d.sessions + 1, questDone: d.questDone || done })
+    const done = total >= p.minutesPerDay || (!!left && left.reviews.length + left.mistakes.length + left.newItems.length === 0)
+    await db.days.put({ ...d, sessions: d.sessions + 1, minutes: total, questDone: d.questDone || done })
   })
 }
 

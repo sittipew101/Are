@@ -11,7 +11,8 @@ import { ChoiceGrid } from '../ui/ChoiceGrid'
 import { JpText } from '../ui/JpText'
 import { th } from '../i18n/th'
 
-export const MINUTES = [10, 15, 20, 30, 45, 60]
+export const MINUTES = [10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300]
+export const SESSIONS = [25, 45, 50, 60]
 const PER_GROUP = 4
 
 type Step = 'welcome' | 'target' | 'minutes' | 'level' | 'placementIntro' | 'placement'

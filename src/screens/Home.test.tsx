@@ -30,3 +30,15 @@ describe('Home: ready date', () => {
     expect(screen.queryByRole('button', { name: /เริ่ม N4/ })).toBeNull()
   })
 })
+
+describe('Home: several sessions a day', () => {
+  it('shows the session number, minutes studied today, and a break hint after a session', async () => {
+    await createProfile({ targetDate: addDays(dayKey(), 30), minutesPerDay: 120, startLevel: 'zero' })
+    await db.days.put({ day: dayKey(), xp: 0, answers: 5, correct: 5, sessions: 1, minutes: 48, questDone: false, chestOpened: false })
+    render(<Home profile={(await getProfile())!} onStart={() => {}} onQuick={() => {}} onSettings={() => {}} />)
+    expect(await screen.findByText(/เซสชันที่ 2/)).toBeTruthy()
+    expect(screen.getByText(/48\/120 นาที/)).toBeTruthy()
+    expect(screen.getByText(/พัก/)).toBeTruthy()
+    await screen.findByRole('button', { name: /เริ่มเซสชัน/ })
+  })
+})

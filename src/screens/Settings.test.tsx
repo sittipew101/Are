@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { Settings } from './Settings'
 import { DEFAULT_SETTINGS } from '../data/repo'
 import type { Profile } from '../data/db'
@@ -36,5 +36,14 @@ describe('Settings: exam date', () => {
     rerender(<Settings profile={(await getProfile())!} onBack={() => {}} onSources={() => {}} />)
     fireEvent.click(screen.getByRole('button', { name: /ไม่ระบุ/ }))
     await vi.waitFor(async () => expect((await getProfile())!.examDate).toBeUndefined())
+  })
+})
+
+describe('Settings: intensive schedule', () => {
+  it('offers up to 300 minutes a day and a session length (default 50)', () => {
+    render(<Settings profile={{ ...profile, minutesPerDay: 300 }} onBack={() => {}} onSources={() => {}} />)
+    expect(screen.getByRole('button', { name: '300' }).getAttribute('aria-pressed')).toBe('true')
+    const session = screen.getByRole('group', { name: /ความยาวต่อเซสชัน/ })
+    expect(within(session).getByRole('button', { name: '50' }).getAttribute('aria-pressed')).toBe('true')
   })
 })

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { db, type DayRecord, type Profile } from '../data/db'
-import { changePlan, currentUnlockedWorlds, openTodayChest, remainingQuest } from '../data/repo'
+import { changePlan, currentUnlockedWorlds, nextDueAt, openTodayChest, sessionQuest } from '../data/repo'
 import { allItems, levels } from '../content'
 import { WORLDS } from '../domain/syllabus'
 import { isMastered } from '../domain/srs'
@@ -18,6 +18,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
   const [day, setDay] = useState<DayRecord | undefined>()
   const [worlds, setWorlds] = useState<{ unlocked: number[]; stats: Map<number, WorldStat> } | null>(null)
   const [chestMsg, setChestMsg] = useState<string | null>(null)
+  const [nextDue, setNextDue] = useState<Date>()
   const [today, setToday] = useState(dayKey())
   useEffect(() => {
     // A Home screen left open overnight must roll over to the new day.
@@ -29,7 +30,8 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
 
   useEffect(() => {
     void (async () => {
-      setQuest(await remainingQuest())
+      setQuest(await sessionQuest())
+      setNextDue(await nextDueAt())
       setDay(await db.days.get(today))
       const cards = await db.cards.toArray()
       const byId = new Map(cards.map(c => [c.itemId, c]))
@@ -115,13 +117,20 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
               <Count n={quest.mistakes.length} label={th.home.mistakes} />
               <Count n={quest.newItems.length} label={th.home.newItems} />
             </div>
-            {day?.questDone || (todo === 0 && day?.quest) ? (
-              <div className="mt-4 text-center font-semibold">{day?.questDone ? th.home.questDone : th.home.nothingToday}</div>
-            ) : (
+            <div className="mt-3 text-sm opacity-90">{th.home.sessionLine((day?.sessions ?? 0) + 1, Math.round(day?.minutes ?? 0), profile.minutesPerDay)}</div>
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/20">
+              <div className="h-full bg-shu-500" style={{ width: `${Math.min(100, ((day?.minutes ?? 0) / profile.minutesPerDay) * 100)}%` }} />
+            </div>
+            {todo > 0 ? (
               <button onClick={() => onStart(quest)} className="mt-4 h-14 w-full rounded-2xl bg-shu-500 text-lg font-bold text-white active:scale-95">
-                {day?.answers ? th.home.continueQuest : th.home.startQuest} · ~{Math.max(1, Math.round(quest.estMinutes))} {th.home.minutes}
+                {day?.questDone ? th.home.extraSession : day?.sessions ? th.home.startSession : th.home.startQuest} · ~{Math.max(1, Math.round(quest.estMinutes))} {th.home.minutes}
               </button>
+            ) : (
+              <div className="mt-4 text-center font-semibold">
+                {day?.questDone ? th.home.questDone : nextDue ? th.home.nothingNow(nextDue.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })) : th.home.nothingToday}
+              </div>
             )}
+            {!!day?.sessions && !day.questDone && todo > 0 && <p className="mt-3 text-xs opacity-80">☕ {th.home.breakHint}</p>}
           </>
         )}
       </section>

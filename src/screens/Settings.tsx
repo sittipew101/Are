@@ -1,9 +1,9 @@
 import type { Profile } from '../data/db'
 import { db } from '../data/db'
-import { changePlan, updateProfile } from '../data/repo'
+import { changePlan, SESSION_MINUTES, updateProfile } from '../data/repo'
 import { addDays, dayKey } from '../domain/dates'
 import { th } from '../i18n/th'
-import { MINUTES } from './Onboarding'
+import { MINUTES, SESSIONS } from './Onboarding'
 import { saveFailed } from '../ui/toast'
 
 export function Settings({ profile, onBack, onSources }: { profile: Profile; onBack: () => void; onSources: () => void }) {
@@ -31,6 +31,18 @@ export function Settings({ profile, onBack, onSources }: { profile: Profile; onB
               {m}
             </button>
           ))}
+        </div>
+      </div>
+      <div role="group" aria-label={th.settings.session} className="rounded-2xl bg-white p-4 shadow-sm">
+        <div className="mb-2">{th.settings.session}</div>
+        <div className="grid grid-cols-4 gap-2">
+          {SESSIONS.map(m => {
+            const on = m === (profile.sessionMinutes ?? SESSION_MINUTES)
+            return (
+              <button key={m} aria-pressed={on} onClick={() => updateProfile({ sessionMinutes: m }).catch(saveFailed)}
+                className={`h-11 rounded-xl border-2 font-semibold ${on ? 'border-shu-500 bg-shu-50 text-shu-700' : 'border-slate-200'}`}>{m}</button>
+            )
+          })}
         </div>
       </div>
       <label className="flex h-14 items-center justify-between rounded-2xl bg-white px-4 shadow-sm">
