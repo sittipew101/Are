@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>3/3</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>3/3</span>
             </div>
         
             
@@ -111,7 +111,15 @@
 <a name='L46'></a><a href='#L46'>46</a>
 <a name='L47'></a><a href='#L47'>47</a>
 <a name='L48'></a><a href='#L48'>48</a>
-<a name='L49'></a><a href='#L49'>49</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -142,7 +150,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -151,7 +164,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -159,6 +173,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import Dexie, { type EntityTable } from 'dexie'
 import type { AnswerLog, Mistake, UserCard } from '../domain/types'
 import type { StreakState } from '../domain/progress'
@@ -169,7 +185,10 @@ export type StartLevel = 'zero' | 'kana' | 'some'
 &nbsp;
 export interface Profile extends StreakState {
   id: 'me'
-  targetDate: string
+  targetDate: string // the ready date: be N5-ready by then (UI: วันที่พร้อมสอบ)
+  examDate?: string // optional real exam date; caps intervals instead of the ready date while ahead
+  level?: number // active JLPT level (default 5); new items come only from it
+  sessionMinutes?: number // one study session (default 50); the day is several sessions with breaks
   minutesPerDay: number
   startLevel: StartLevel
   settings: Settings
@@ -183,12 +202,14 @@ export interface DayRecord {
   answers: number
   correct: number
   sessions: number
+  minutes?: number // studied today, summed over sessions
   quest?: Quest
   questDone: boolean
   chestOpened: boolean
 }
 &nbsp;
 export interface MeaningFix { itemId: string; meaning_th: string; at: Date }
+export interface OwnMnemonic { itemId: string; text: string; at: Date }
 &nbsp;
 export const db = new Dexie('n5quest') as Dexie &amp; {
   profile: EntityTable&lt;Profile, 'id'&gt;
@@ -197,6 +218,7 @@ export const db = new Dexie('n5quest') as Dexie &amp; {
   mistakes: EntityTable&lt;Mistake, 'itemId'&gt;
   days: EntityTable&lt;DayRecord, 'day'&gt;
   meaningFixes: EntityTable&lt;MeaningFix, 'itemId'&gt;
+  mnemonics: EntityTable&lt;OwnMnemonic, 'itemId'&gt;
 }
 &nbsp;
 db.version(1).stores({
@@ -207,6 +229,8 @@ db.version(1).stores({
   days: 'day',
   meaningFixes: 'itemId',
 })
+// v2 (2b-2): your own mnemonics. Existing tables and data are kept.
+db.version(2).stores({ mnemonics: 'itemId' })
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -214,7 +238,7 @@ db.version(1).stores({
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T09:38:15.684Z
+                at 2026-12-15T10:11:08.665Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

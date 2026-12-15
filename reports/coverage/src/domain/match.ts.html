@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">96.96% </span>
+                <span class="strong">97.14% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>32/33</span>
+                <span class='fraction'>34/35</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">84.37% </span>
+                <span class="strong">85.71% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>27/32</span>
+                <span class='fraction'>30/35</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>9/9</span>
+                <span class='fraction'>10/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>23/23</span>
+                <span class='fraction'>24/24</span>
             </div>
         
             
@@ -104,40 +104,44 @@
 <a name='L39'></a><a href='#L39'>39</a>
 <a name='L40'></a><a href='#L40'>40</a>
 <a name='L41'></a><a href='#L41'>41</a>
-<a name='L42'></a><a href='#L42'>42</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">59x</span>
-<span class="cline-any cline-yes">59x</span>
-<span class="cline-any cline-yes">732x</span>
-<span class="cline-any cline-yes">732x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">59x</span>
+<span class="cline-any cline-yes">68x</span>
+<span class="cline-any cline-yes">68x</span>
+<span class="cline-any cline-yes">755x</span>
+<span class="cline-any cline-yes">755x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">24x</span>
-<span class="cline-any cline-yes">24x</span>
-<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">68x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">30x</span>
+<span class="cline-any cline-yes">30x</span>
+<span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">92x</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">109x</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">12x</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">26x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">105x</span>
+<span class="cline-any cline-yes">30x</span>
+<span class="cline-any cline-yes">124x</span>
+<span class="cline-any cline-yes">30x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">30x</span>
+<span class="cline-any cline-yes">30x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">60x</span>
 <span class="cline-any cline-yes">60x</span>
@@ -148,7 +152,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">export interface Pair { itemId: string; prompt: string; answer: string }
 export interface Tile { id: string; itemId: string; side: 'q' | 'a'; text: string; answer: string; matched: boolean }
 export interface Board { tiles: Tile[]; selected: string | null; errored: string[]; done: boolean }
-export interface PickResult { board: Board; event?: { itemId: string; correct: boolean }; wrong?: boolean }
+// hint: on a wrong pair, the tapped prompt and the answer tile it belongs with (shown as feedback).
+export interface PickResult { board: Board; event?: { itemId: string; correct: boolean }; wrong?: boolean; hint?: { q: string; a: string; itemId: string } }
 &nbsp;
 export function shuffle&lt;T&gt;(xs: T[], rand: () =&gt; number): T[] {
   const a = [...xs]
@@ -178,7 +183,8 @@ export function pick(board: Board, tileId: string): PickResult {
   const a = sel.side === 'q' ? t : <span class="branch-1 cbranch-no" title="branch not covered" >sel</span>
   if (q.answer !== a.text) {
     const errored = board.errored.includes(q.itemId) ? <span class="branch-0 cbranch-no" title="branch not covered" >board.errored </span>: [...board.errored, q.itemId]
-    return { board: { ...board, selected: null, errored }, wrong: true }
+    const partner = board.tiles.find(x =&gt; x.side === 'a' &amp;&amp; !x.matched &amp;&amp; x.text === q.answer)!
+    return { board: { ...board, selected: null, errored }, wrong: true, hint: { q: q.id, a: partner.id, itemId: q.itemId } }
   }
   const wasLast = board.tiles.filter(x =&gt; x.side === 'q' &amp;&amp; !x.matched).length === 1
   const tiles = board.tiles.map(x =&gt; (x.id === q.id || x.id === a.id ? { ...x, matched: true } : x))
@@ -193,7 +199,7 @@ export function pick(board: Board, tileId: string): PickResult {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T09:38:15.684Z
+                at 2026-12-15T10:11:08.665Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
