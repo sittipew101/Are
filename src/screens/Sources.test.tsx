@@ -18,7 +18,7 @@ describe('Sources screen', () => {
       'https://tatoeba.org/',
       'https://creativecommons.org/licenses/by-sa/4.0/',
       'https://github.com/takuyaa/kuromoji.js',
-      'https://openfontlicense.org/',
+      'https://fonts.google.com/noto',
     ]) expect(hrefs).toContain(url)
     expect(screen.getByText(/ความหมายภาษาไทยเป็นฉบับร่าง/)).toBeTruthy()
   })

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useLiveQuery } from 'dexie-react-hooks'
 import { allItems, homographs, itemById } from '../content'
 import { db } from '../data/db'
 import { answerOf, isHomograph, poolFor, promptOf } from '../domain/prompt'
@@ -28,7 +27,9 @@ export function Session({ quest, onExit }: Props) {
   const stats = handler.current.stats
   const finished = useRef(false)
   // Your meaning fixes are the answers in match/speed games; load them before the first round.
-  const fixRows = useLiveQuery(() => db.meaningFixes.toArray(), [])
+  // Loaded once per session so a fix saved mid-round can't reshuffle a game; a failed read just means no fixes.
+  const [fixRows, setFixRows] = useState<{ itemId: string; meaning_th: string }[]>()
+  useEffect(() => { db.meaningFixes.toArray().then(setFixRows, () => setFixRows([])) }, [])
   const view = useMemo<ItemView | null>(() => {
     if (!fixRows) return null
     const fixes = new Map(fixRows.map(f => [f.itemId, f.meaning_th]))

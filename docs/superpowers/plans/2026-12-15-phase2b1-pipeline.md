@@ -35,3 +35,10 @@
 1. Furigana: `align` + tests (okurigana, compounds, katakana, digits, failure fallback); kuromoji in `build.ts`; content tests (segments rejoin the original text, readings are kana, the target word uses the item's reading).
 2. Fonts: `requiredChars` + tests, subset script, `@font-face`, PWA precache, coverage test; credit OFL on the Sources screen.
 3. `prompt.ts` + tests; content index; games, Session and Onboarding wiring; component tests for Flashcard (word + example + homograph), MatchPairs and SpeedRound with vocab answers.
+
+## Review fixes and rulings
+- **Fixed (review, Important):** kuromoji split counter words (一人 → いち・にん, 二十日, 五日, 二十歳) and the old run-equality override forced 来ます → くます. Known words now replace whole-word spans (not inside a longer kanji run); every known multi-character word is applied (homographs excluded), and the taught word is applied last so it wins. Conjugated forms are left to kuromoji. The content test checks every known word in every example reads as itself.
+- **Fixed (minor):** meaning fixes load once per session, falling back to none on error (no blank screen, no mid-round reshuffle); long Thai choices fit; `lang` on Japanese tiles and English example lines; Sources credits IPADIC and links Noto.
+- **Ruling:** word 前 and kanji 前 never share a match board (`buildRounds(…, spellingOf)`); the duplicate stays on the flashcards. Cost if wrong: one fewer item per match board for kanji whose word was in the same batch.
+- **Ruling:** onboarding's minutes/day now counts world 2 too: it is the honest estimate for the whole N5 syllabus (see PEDAGOGY §0).
+- **Deferred:** no type badge between word 前 and kanji 前 on flashcards (2b-2 teach step shows kanji readings); woff2 glyph coverage is checked via chars.txt, not by parsing the fonts.

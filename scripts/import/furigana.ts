@@ -29,20 +29,51 @@ export function merge(ruby: Ruby): Ruby {
   return out
 }
 
-// word: the taught item's own runs; a sentence run with exactly the same text takes the item's reading.
-export function sentenceRuby(tokens: Token[], word: Ruby = []): Ruby {
-  const own = new Map(word.filter(s => s[1]).map(s => [s[0], s[1]!]))
-  const segs = tokens.flatMap(t => (t.reading && RUBY_CHAR.test(t.surface_form) ? align(t.surface_form, t.reading) : [[t.surface_form]] as Ruby))
-  return merge(segs.map(s => (s[1] && own.has(s[0]) ? [s[0], own.get(s[0])!] : s)))
+export function sentenceRuby(tokens: Token[]): Ruby {
+  return merge(tokens.flatMap(t => (t.reading && RUBY_CHAR.test(t.surface_form) ? align(t.surface_form, t.reading) : [[t.surface_form]] as Ruby)))
 }
 
+// Replace the segments covering text[start, end) with `insert`; null if an edge falls inside a ruby segment.
+function splice(ruby: Ruby, start: number, end: number, insert: Ruby): Ruby | null {
+  const before: Ruby = [], after: Ruby = []
+  let pos = 0
+  for (const seg of ruby) {
+    const [t, r] = seg, s = pos, e = (pos += t.length)
+    if (e <= start) before.push(seg)
+    else if (s >= end) after.push(seg)
+    else if (r) { if (s < start || e > end) return null }
+    else { if (s < start) before.push([t.slice(0, start - s)]); if (e > end) after.push([t.slice(end - s)]) }
+  }
+  return merge([...before, ...insert, ...after])
+}
+
+// Known words (exact spelling, not inside a longer kanji run) take their own reading over kuromoji's,
+// which splits numeral + counter (一人 → いち・にん). Conjugated forms don't match and stay with kuromoji.
+// Later words win, so pass the taught word last.
+export function applyWords(text: string, ruby: Ruby, words: { ja: string; ruby: Ruby }[]): Ruby {
+  for (const w of words)
+    for (let at = text.indexOf(w.ja); at >= 0; at = text.indexOf(w.ja, at + 1)) {
+      const end = at + w.ja.length
+      if (RUBY_CHAR.test(text[at - 1] ?? '') || RUBY_CHAR.test(text[end] ?? '')) continue
+      ruby = splice(ruby, at, end, w.ruby) ?? ruby
+    }
+  return ruby
+}
+
+// Every word with kanji gets ruby; examples use kuromoji, then known multi-character words
+// (homographs excluded: their reading depends on sense), then the taught word itself.
 export function addRuby(items: ContentItem[], tokenize: (text: string) => Token[]): ContentItem[] {
+  const own = new Map(items.filter(i => i.type === 'vocab' && RUBY_CHAR.test(i.japanese)).map(i => [i.id, { ja: i.japanese, ruby: align(i.japanese, i.reading) }]))
+  const count = new Map<string, number>()
+  for (const w of own.values()) count.set(w.ja, (count.get(w.ja) ?? 0) + 1)
+  const known = [...own.values()].filter(w => w.ja.length >= 2 && count.get(w.ja) === 1).sort((a, b) => b.ja.length - a.ja.length)
   return items.map(i => {
     const word = RUBY_CHAR.test(i.japanese) ? align(i.japanese, i.reading) : undefined
+    const words = [...known, ...(word ? [{ ja: i.japanese, ruby: word }] : [])]
     return {
       ...i,
       ...(word ? { ruby: word } : {}),
-      ...(i.examples ? { examples: i.examples.map(e => ({ ...e, ruby: sentenceRuby(tokenize(e.ja), word) })) } : {}),
+      ...(i.examples ? { examples: i.examples.map(e => ({ ...e, ruby: applyWords(e.ja, sentenceRuby(tokenize(e.ja)), words) })) } : {}),
     }
   })
 }

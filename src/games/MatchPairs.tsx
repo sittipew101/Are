@@ -31,7 +31,7 @@ export function MatchPairs({ items, view, onAnswer, onDone }: GameProps) {
         {cols.map((tiles, c) => (
           <div key={c} className="flex flex-col gap-3">
             {tiles.map(t => (
-              <button key={t.id} disabled={t.matched} onClick={() => tap(t.id)}
+              <button key={t.id} lang={t.side === 'q' ? 'ja' : undefined} disabled={t.matched} onClick={() => tap(t.id)}
                 className={`min-h-16 rounded-2xl border-2 px-2 font-semibold leading-snug transition active:scale-95
                   ${t.side === 'q' ? `font-jp ${t.text.length <= 2 ? 'text-3xl' : 'text-xl'}` : t.text.length <= 4 ? 'text-2xl' : 'text-base'}
                   ${t.matched ? 'border-transparent bg-emerald-100 text-emerald-400' : board.selected === t.id ? 'border-shu-500 bg-shu-50' : 'border-slate-200 bg-white'}

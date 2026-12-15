@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addRuby, align, sentenceRuby, type Token } from './furigana.ts'
+import { addRuby, align, applyWords, sentenceRuby, type Token } from './furigana.ts'
 
 describe('align', () => {
   it('puts the reading only over the kanji, not the okurigana', () => {
@@ -36,13 +36,6 @@ describe('sentenceRuby', () => {
     expect(sentenceRuby([tok('母', 'ハハ'), tok('に', 'ニ'), tok('会い', 'アイ'), tok('ます', 'マス'), tok('。', '。')]))
       .toEqual([['母', 'はは'], ['に'], ['会', 'あ'], ['います。']])
   })
-  it('lets the taught word override a run with exactly the same text', () => {
-    const ruby = sentenceRuby([tok('今日', 'コンニチ'), tok('は', 'ハ')], [['今日', 'きょう']])
-    expect(ruby).toEqual([['今日', 'きょう'], ['は']])
-  })
-  it('does not override a longer run that merely contains the word (九時 is くじ, not きゅうじ)', () => {
-    expect(sentenceRuby([tok('九時', 'クジ')], [['九', 'きゅう']])).toEqual([['九時', 'くじ']])
-  })
   it('leaves unknown words without a reading', () => {
     expect(sentenceRuby([tok('鯖', undefined)])).toEqual([['鯖']])
   })
@@ -59,5 +52,27 @@ describe('addRuby', () => {
     expect(today.ruby).toEqual([['今日', 'きょう']])
     expect(today.examples![0].ruby).toEqual([['今日', 'きょう'], ['は']])
     expect(kore.ruby).toBeUndefined()
+  })
+})
+
+describe('applyWords (known words win over kuromoji)', () => {
+  const W = (ja: string, ruby: [string, string?][]) => ({ ja, ruby })
+  it('rejoins a word kuromoji split into numeral + counter (一人 is ひとり, not いち・にん)', () => {
+    expect(applyWords('一人で行く', [['一', 'いち'], ['人', 'にん'], ['で'], ['行', 'い'], ['く']], [W('一人', [['一人', 'ひとり']])]))
+      .toEqual([['一人', 'ひとり'], ['で'], ['行', 'い'], ['く']])
+  })
+  it('only matches whole words: not inside a longer kanji run (人 in 三人)', () => {
+    expect(applyWords('三人です', [['三', 'さん'], ['人', 'にん'], ['です']], [W('人', [['人', 'ひと']])]))
+      .toEqual([['三', 'さん'], ['人', 'にん'], ['です']])
+  })
+  it('leaves conjugated forms to kuromoji (来ます is きます, never くます)', () => {
+    expect(applyWords('来ます', [['来', 'き'], ['ます']], [W('来る', [['来', 'く'], ['る']])])).toEqual([['来', 'き'], ['ます']])
+  })
+  it('skips a match whose edge falls inside a ruby segment', () => {
+    expect(applyWords('今日は', [['今日は', 'こんにちは']], [W('今日', [['今日', 'きょう']])])).toEqual([['今日は', 'こんにちは']])
+  })
+  it('applies words in order, so a later (taught) word wins', () => {
+    expect(applyWords('一日', [['一', 'いち'], ['日', 'にち']], [W('一日', [['一日', 'いちにち']]), W('一日', [['一日', 'ついたち']])]))
+      .toEqual([['一日', 'ついたち']])
   })
 })

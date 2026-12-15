@@ -1,3 +1,4 @@
+import { toHiragana } from 'wanakana'
 import { describe, it, expect } from 'vitest'
 import kana from '../../content/kana.json'
 import vocab from '../../content/vocab.json'
@@ -86,6 +87,36 @@ describe('furigana (generated at build time)', () => {
   it('gives every word with kanji its own ruby, and the word inside its example its own reading', () => {
     for (const i of world2.filter(i => i.type === 'vocab' && KANJI.test(i.japanese))) expect(i.ruby, i.id).toBeTruthy()
     const today = world2.find(i => i.id === 'v-1579110')!
+    const one = world2.find(i => i.japanese === '一人')!
+    expect(one.examples![0].ruby).toContainEqual(['一人', 'ひとり'])
     expect(today.examples![0].ruby).toContainEqual(['今日', 'きょう'])
+  })
+})
+
+describe('furigana: a known word in any example reads as itself', () => {
+  const KANJI = /[\p{Script=Han}々]/u
+  const words = world2.filter(i => i.type === 'vocab' && KANJI.test(i.japanese))
+  const count = new Map<string, number>()
+  for (const w of words) count.set(w.japanese, (count.get(w.japanese) ?? 0) + 1)
+  // The reading the ruby gives to text[start, end), or null if a ruby segment crosses an edge.
+  const readingAt = (ruby: [string, string?][], start: number, end: number) => {
+    let pos = 0, out = ''
+    for (const [t, r] of ruby) {
+      const s = pos, e = (pos += t.length)
+      if (e <= start || s >= end) continue
+      if (r) { if (s < start || e > end) return null; out += r } else out += t.slice(Math.max(0, start - s), end - s)
+    }
+    return out
+  }
+  it('一人, 二十日, counters and other multi-character words keep their dictionary reading', () => {
+    const wrong: string[] = []
+    for (const w of words.filter(w => w.japanese.length >= 2 && count.get(w.japanese) === 1))
+      for (const i of world2) for (const e of i.examples ?? []) {
+        const at = e.ja.indexOf(w.japanese), end = at + w.japanese.length
+        if (at < 0 || KANJI.test(e.ja[at - 1] ?? '') || KANJI.test(e.ja[end] ?? '')) continue
+        const r = readingAt(e.ruby!, at, end)
+        if (r !== null && r !== toHiragana(w.reading)) wrong.push(`${w.japanese}=${r} in ${e.ja}`)
+      }
+    expect(wrong).toEqual([])
   })
 })

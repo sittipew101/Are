@@ -10,6 +10,7 @@ export const requiredChars = (texts: string[]) =>
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => String.fromCodePoint(from + i)).join('')
 
 // Whole blocks for what users can type themselves (meaning fixes, own mnemonics, typed readings).
+// A kanji typed by the user that no content uses falls back to the system font (mixed style, never tofu).
 const BLOCKS = [
   range(0x20, 0x7e), // ASCII
   range(0x3000, 0x303f), // CJK punctuation
