@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">3.27% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/60</span>
+                <span class='fraction'>2/61</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">4.25% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/46</span>
+                <span class='fraction'>2/47</span>
             </div>
         
             
@@ -190,7 +190,9 @@
 <a name='L125'></a><a href='#L125'>125</a>
 <a name='L126'></a><a href='#L126'>126</a>
 <a name='L127'></a><a href='#L127'>127</a>
-<a name='L128'></a><a href='#L128'>128</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -203,7 +205,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -320,7 +324,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useMemo, useRef, useState } from 'react'
 import { allItems, itemById } from '../content'
 import { addDays, dayKey } from '../domain/dates'
-import { samplePlacement } from '../domain/placement'
+import { placementSize, samplePlacement } from '../domain/placement'
 import { makeChoices } from '../domain/session'
 import { pickMinutes, requiredMinutesPerDay } from '../domain/planner'
 import { saveFailed } from '../ui/toast'
@@ -330,7 +334,9 @@ import { ChoiceGrid } from '../ui/ChoiceGrid'
 import { JpText } from '../ui/JpText'
 import { th } from '../i18n/th'
 &nbsp;
-export const MINUTES = <span class="cstat-no" title="statement not covered" >[10, 15, 20, 30, 45, 60]</span>
+export const MINUTES = [10, 15, 20, 30, 45, 60]
+const PER_GROUP = 4
+&nbsp;
 type Step = 'welcome' | 'target' | 'minutes' | 'level' | 'placementIntro' | 'placement'
 &nbsp;
 export function <span class="fstat-no" title="function not covered" >Onboarding(</span>) {
@@ -408,7 +414,7 @@ export function <span class="fstat-no" title="function not covered" >Onboarding(
         primary(th.<span class="fstat-no" title="function not covered" >next, () =&gt; (<span class="cstat-no" title="statement not covered" >l</span>evel === 'zero' ? void finish() : setStep('placementIntro')))</span>)
     case 'placementIntro':
 <span class="cstat-no" title="statement not covered" >      return card(th.onboarding.placementTitle,</span>
-        &lt;p className="text-slate-600"&gt;{th.onboarding.placementBody}&lt;/p&gt;,
+        &lt;p className="text-slate-600"&gt;{th.onboarding.placementBody(placementSize(allItems, PER_GROUP))}&lt;/p&gt;,
         &lt;div className="flex flex-col gap-3"&gt;
           {primary(th.onboarding.<span class="fstat-no" title="function not covered" >placementStart, ()</span> =&gt; <span class="cstat-no" title="statement not covered" >setStep('placement'))</span>}
           &lt;button <span class="fstat-no" title="function not covered" >onClick={()</span> =&gt; <span class="cstat-no" title="statement not covered" >void finish()} c</span>lassName="h-12 text-slate-500"&gt;{th.onboarding.placementSkip}&lt;/button&gt;
@@ -419,7 +425,7 @@ export function <span class="fstat-no" title="function not covered" >Onboarding(
 }
 &nbsp;
 function <span class="fstat-no" title="function not covered" >Placement(</span>{ onDone }: { onDone: (r: { itemId: string; correct: boolean }[]) =&gt; void }) {
-  const ids = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >useMemo(() =&gt; <span class="cstat-no" title="statement not covered" >s</span>amplePlacement(allItems, 4, Math.random),</span> [])</span>
+  const ids = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >useMemo(() =&gt; <span class="cstat-no" title="statement not covered" >s</span>amplePlacement(allItems, PER_GROUP, Math.random),</span> [])</span>
   const pool = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >useMemo(() =&gt; <span class="cstat-no" title="statement not covered" >a</span>llItems.<span class="fstat-no" title="function not covered" >map(i</span> =&gt; <span class="cstat-no" title="statement not covered" >i.romaji)</span>,</span> [])</span>
   const [i, setI] = <span class="cstat-no" title="statement not covered" >useState(0)</span>
   const [results, setResults] = <span class="cstat-no" title="statement not covered" >useState&lt;{ itemId: string; correct: boolean }[]&gt;([])</span>
@@ -451,7 +457,7 @@ function <span class="fstat-no" title="function not covered" >Placement(</span>{
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T08:43:50.954Z
+                at 2026-12-15T09:13:37.864Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
