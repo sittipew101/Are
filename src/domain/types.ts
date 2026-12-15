@@ -30,7 +30,8 @@ export interface Mistake {
   lastWrongAt: Date
 }
 
-export type Game = 'flashcard' | 'match' | 'speed' | 'placement'
+// learn = first exposure ('got it'); placement = onboarding test. Neither counts as a scored answer.
+export type Game = 'learn' | 'flashcard' | 'match' | 'speed' | 'placement'
 
 export interface AnswerLog {
   id?: number

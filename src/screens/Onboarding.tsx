@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { allItems, itemById } from '../content'
 import { addDays, dayKey } from '../domain/dates'
 import { samplePlacement } from '../domain/placement'
@@ -9,7 +9,7 @@ import { ChoiceGrid } from '../ui/ChoiceGrid'
 import { JpText } from '../ui/JpText'
 import { th } from '../i18n/th'
 
-const MINUTES = [10, 15, 20, 30, 45, 60]
+export const MINUTES = [10, 15, 20, 30, 45, 60]
 type Step = 'welcome' | 'target' | 'minutes' | 'level' | 'placementIntro' | 'placement'
 
 export function Onboarding() {
@@ -33,14 +33,14 @@ export function Onboarding() {
     </div>
   )
   const primary = (label: string, onClick: () => void, disabled = false) => (
-    <button disabled={disabled} onClick={onClick} className="h-14 w-full rounded-2xl bg-indigo-600 text-lg font-semibold text-white disabled:opacity-40">{label}</button>
+    <button disabled={disabled} onClick={onClick} className="h-14 w-full rounded-2xl bg-shu-600 text-lg font-semibold text-white disabled:opacity-40">{label}</button>
   )
 
   switch (step) {
     case 'welcome':
       return card(th.onboarding.welcomeTitle,
         <div className="flex flex-col items-center gap-6 pt-8 text-center">
-          <JpText ja="がんばろう!" className="text-5xl text-indigo-600" />
+          <JpText ja="がんばろう!" className="text-5xl text-shu-600" />
           <p className="text-slate-600">{th.onboarding.welcomeBody}</p>
         </div>,
         primary(th.next, () => setStep('target')))
@@ -57,7 +57,7 @@ export function Onboarding() {
         <div className="grid grid-cols-3 gap-3">
           {MINUTES.map(m => (
             <button key={m} onClick={() => setMinutes(m)}
-              className={`h-16 rounded-2xl border-2 text-lg font-semibold ${m === minutes ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white'}`}>
+              className={`h-16 rounded-2xl border-2 text-lg font-semibold ${m === minutes ? 'border-shu-500 bg-shu-50 text-shu-700' : 'border-slate-200 bg-white'}`}>
               {m} {th.onboarding.minutesUnit}
             </button>
           ))}
@@ -68,7 +68,7 @@ export function Onboarding() {
         <div className="flex flex-col gap-3">
           {(Object.keys(th.onboarding.levels) as StartLevel[]).map(l => (
             <button key={l} onClick={() => setLevel(l)}
-              className={`h-14 rounded-2xl border-2 px-4 text-left font-semibold ${l === level ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white'}`}>
+              className={`h-14 rounded-2xl border-2 px-4 text-left font-semibold ${l === level ? 'border-shu-500 bg-shu-50 text-shu-700' : 'border-slate-200 bg-white'}`}>
               {th.onboarding.levels[l]}
             </button>
           ))}
@@ -91,12 +91,13 @@ function Placement({ onDone }: { onDone: (r: { itemId: string; correct: boolean 
   const pool = useMemo(() => allItems.map(i => i.romaji), [])
   const [i, setI] = useState(0)
   const [results, setResults] = useState<{ itemId: string; correct: boolean }[]>([])
+  const done = useRef(false)
   const item = itemById.get(ids[i])!
   const options = useMemo(() => makeChoices(item.romaji, pool, Math.random), [item, pool])
 
   const answer = (correct: boolean) => {
     const r = [...results, { itemId: item.id, correct }]
-    if (i + 1 >= ids.length) onDone(r)
+    if (i + 1 >= ids.length) { if (!done.current) { done.current = true; onDone(r) } }
     else { setResults(r); setI(i + 1) }
   }
 

@@ -32,7 +32,7 @@ const getDay = async (day: string) => (await db.days.get(day)) ?? emptyDay(day)
 async function planContext(now: Date) {
   const profile = (await getProfile())!
   const cards = Object.fromEntries((await db.cards.toArray()).map(c => [c.itemId, c]))
-  const logs = (await db.logs.orderBy('id').reverse().limit(LOG_WINDOW).toArray()).reverse()
+  const logs = (await db.logs.orderBy('id').reverse().limit(LOG_WINDOW).toArray()).reverse().filter(l => l.game !== 'learn')
   return {
     profile, cards,
     input: {
@@ -96,18 +96,18 @@ export async function recordAnswer(a: AnswerInput, now = new Date()) {
     else await db.mistakes.delete(a.itemId)
     const d = await getDay(day)
     await db.days.put({ ...d, xp: d.xp + a.xp, answers: d.answers + 1, correct: d.correct + (a.correct ? 1 : 0) })
-    await db.profile.update('me', { xp: profile.xp + a.xp })
+    // Streak updates on every answer, so closing the app mid-session still counts the day.
+    const s = updateStreak(profile, day)
+    await db.profile.update('me', { xp: profile.xp + a.xp, streak: s.streak, longestStreak: s.longestStreak, freezes: s.freezes, lastActiveDay: s.lastActiveDay })
   })
 }
 
-export async function finishSession(now = new Date(), questDone: boolean) {
-  const today = dayKey(now)
-  await db.transaction('rw', [db.days, db.profile], async () => {
-    const d = await getDay(today)
+// questDay = the day the session's quest belongs to (captured at session start), so finishing after midnight
+// doesn't mark the next day's quest done.
+export async function finishSession(questDay: string, questDone: boolean) {
+  await db.transaction('rw', [db.days], async () => {
+    const d = await getDay(questDay)
     await db.days.put({ ...d, sessions: d.sessions + 1, questDone: d.questDone || questDone })
-    const p = (await getProfile())!
-    const s = updateStreak(p, today)
-    await db.profile.update('me', { streak: s.streak, longestStreak: s.longestStreak, freezes: s.freezes, lastActiveDay: s.lastActiveDay })
   })
 }
 

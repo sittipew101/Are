@@ -49,7 +49,8 @@ describe('today quest', () => {
 describe('finishSession + chest', () => {
   it('updates the streak on the local day and allows one chest after the quest', async () => {
     expect(await repo.openTodayChest(now, () => 0.5)).toBeNull() // quest not done
-    await repo.finishSession(now, true)
+    await repo.recordAnswer({ itemId: 'h-a', correct: true, rating: Rating.Good, ms: 900, game: 'speed', xp: 10 }, now)
+    await repo.finishSession('2026-12-16', true)
     expect(await repo.getProfile()).toMatchObject({ streak: 1, lastActiveDay: '2026-12-16' })
     expect(await repo.openTodayChest(now, () => 0.5)).toEqual({ xp: 35, freeze: false })
     expect(await repo.openTodayChest(now, () => 0.5)).toBeNull()
@@ -88,5 +89,22 @@ describe('changePlan', () => {
     const r = await repo.remainingQuest(now)
     expect(r.newItems).toEqual(q.newItems.slice(1))
     expect(r.feasibility.ok).toBe(false)
+  })
+})
+
+describe('review fixes', () => {
+  it('a quest finished after midnight marks the quest’s own day done, not the next day', async () => {
+    await repo.finishSession('2026-12-15', true) // quest started on Dec 15, finished 00:30 Dec 16
+    expect((await db.days.get('2026-12-15'))?.questDone).toBe(true)
+    expect((await db.days.get('2026-12-16'))?.questDone).toBeFalsy()
+  })
+  it('answering updates the streak even if the session never finishes (app closed)', async () => {
+    await repo.recordAnswer({ itemId: 'h-a', correct: true, rating: Rating.Good, ms: 900, game: 'speed', xp: 10 }, now)
+    expect(await repo.getProfile()).toMatchObject({ streak: 1, lastActiveDay: '2026-12-16' })
+  })
+  it('learn exposures ("got it") do not count as answers for difficulty', async () => {
+    for (let i = 0; i < 12; i++)
+      await repo.recordAnswer({ itemId: `h-${['a', 'i', 'u', 'e', 'o', 'ka', 'ki', 'ku', 'ke', 'ko', 'sa', 'shi'][i]}`, correct: true, rating: Rating.Good, ms: 900, game: 'learn', xp: 10 }, now)
+    expect((await repo.quickQuest(now)).difficulty).toBe('normal') // would be 'hard' if 12/12 counted
   })
 })

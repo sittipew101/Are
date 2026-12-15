@@ -20,19 +20,19 @@ export function Flashcard({ items, onAnswer, onDone, learn }: GameProps & { lear
   const shownAt = useRef(Date.now())
   const item = items[i]
 
-  useEffect(() => { shownAt.current = Date.now(); setRevealed(!!learn); if (learn && item) speak(item) }, [i, learn, item])
+  useEffect(() => { shownAt.current = Date.now(); if (learn && item) speak(item) }, [i, learn, item])
 
   const rate = (r: Grade) => {
-    onAnswer({ itemId: item.id, game: 'flashcard', correct: r !== Rating.Again, ms: Date.now() - shownAt.current, explicitRating: r })
+    onAnswer({ itemId: item.id, game: learn ? 'learn' : 'flashcard', correct: r !== Rating.Again, ms: Date.now() - shownAt.current, explicitRating: r })
     if (i + 1 >= items.length) onDone()
-    else setI(i + 1)
+    else { setRevealed(!!learn); setI(i + 1) } // reset in the same render so the next answer never flashes
   }
 
   return (
     <div className="flex flex-1 flex-col gap-4">
       <button onClick={() => { if (!revealed) { setRevealed(true); speak(item) } }}
         className="flex min-h-72 flex-1 flex-col items-center justify-center rounded-3xl bg-white p-6 shadow-sm">
-        {learn && <span className="mb-2 rounded-full bg-indigo-100 px-3 py-1 text-xs text-indigo-700">{th.game.newBadge}</span>}
+        {learn && <span className="mb-2 rounded-full bg-shu-100 px-3 py-1 text-xs text-shu-700">{th.game.newBadge}</span>}
         <JpText ja={item.japanese} reading={item.reading} romaji={revealed ? item.romaji : undefined} forceRomaji className="text-8xl" />
         {revealed ? <MeaningLine item={item} /> : <span className="mt-6 text-sm text-slate-400">{th.game.tapToReveal}</span>}
       </button>
@@ -40,7 +40,7 @@ export function Flashcard({ items, onAnswer, onDone, learn }: GameProps & { lear
         <div className="flex items-center gap-2">
           <button aria-label={th.game.listen} onClick={() => speak(item)} className="h-14 w-14 shrink-0 rounded-2xl bg-white text-2xl shadow-sm">🔊</button>
           {learn ? (
-            <button onClick={() => rate(Rating.Good)} className="h-14 flex-1 rounded-2xl bg-indigo-600 text-lg font-semibold text-white">{th.game.gotIt}</button>
+            <button onClick={() => rate(Rating.Good)} className="h-14 flex-1 rounded-2xl bg-shu-600 text-lg font-semibold text-white">{th.game.gotIt}</button>
           ) : (
             <div className="grid flex-1 grid-cols-4 gap-2">
               {BUTTONS.map(([r, label, color]) => (

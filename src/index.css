@@ -3,9 +3,16 @@
 @theme {
   --font-sans: "Noto Sans Thai", "Noto Sans JP", system-ui, sans-serif;
   --font-jp: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  /* 朱色 (shu-iro) vermilion: the one accent. Ink (stone-900) for the hero card. */
+  --color-shu-50: #fdf2ef;
+  --color-shu-100: #fbe2db;
+  --color-shu-200: #f5c3b6;
+  --color-shu-500: #e04a2f;
+  --color-shu-600: #c73c23;
+  --color-shu-700: #9f2f1b;
 }
 
-body { @apply bg-slate-50 text-slate-800 antialiased; -webkit-tap-highlight-color: transparent; }
+body { @apply bg-stone-50 text-stone-800 antialiased; -webkit-tap-highlight-color: transparent; }
 
 @keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
 .shake { animation: shake 0.25s 2; }

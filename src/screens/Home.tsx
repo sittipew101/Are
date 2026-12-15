@@ -17,7 +17,14 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
   const [day, setDay] = useState<DayRecord | undefined>()
   const [worlds, setWorlds] = useState<{ unlocked: number[]; stats: Map<number, WorldStat> } | null>(null)
   const [chestMsg, setChestMsg] = useState<string | null>(null)
-  const today = dayKey()
+  const [today, setToday] = useState(dayKey())
+  useEffect(() => {
+    // A Home screen left open overnight must roll over to the new day.
+    const refresh = () => setToday(dayKey())
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh) }
+  }, [])
 
   useEffect(() => {
     void (async () => {
@@ -56,7 +63,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
         <div className="flex-1">
           <div className="text-xs text-slate-500">{th.home.level} {level} · {profile.xp} XP</div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full bg-indigo-500" style={{ width: `${lvlPct}%` }} />
+            <div className="h-full bg-shu-500" style={{ width: `${lvlPct}%` }} />
           </div>
         </div>
         <div className="text-center" title={th.home.streak}>
@@ -83,7 +90,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
         </section>
       )}
 
-      <section className="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 p-5 text-white shadow-lg">
+      <section className="rounded-3xl bg-stone-900 p-5 text-white shadow-lg">
         <h2 className="text-lg font-bold">{th.home.todayQuest}</h2>
         {quest && (
           <>
@@ -95,7 +102,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
             {day?.questDone || (todo === 0 && day?.quest) ? (
               <div className="mt-4 text-center font-semibold">{day?.questDone ? th.home.questDone : th.home.nothingToday}</div>
             ) : (
-              <button onClick={() => onStart(quest, false)} className="mt-4 h-14 w-full rounded-2xl bg-white text-lg font-bold text-indigo-700 active:scale-95">
+              <button onClick={() => onStart(quest, false)} className="mt-4 h-14 w-full rounded-2xl bg-shu-500 text-lg font-bold text-white active:scale-95">
                 {day?.answers ? th.home.continueQuest : th.home.startQuest} · ~{Math.max(1, Math.round(quest.estMinutes))} {th.home.minutes}
               </button>
             )}
@@ -108,7 +115,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
       )}
       {chestMsg && <div className="rounded-2xl bg-amber-100 p-3 text-center font-semibold text-amber-900">{chestMsg}</div>}
 
-      <button onClick={onQuick} className="h-12 rounded-2xl border-2 border-indigo-200 bg-white font-semibold text-indigo-700 active:scale-95">⚡ {th.home.quick}</button>
+      <button onClick={onQuick} className="h-12 rounded-2xl border-2 border-shu-200 bg-white font-semibold text-shu-700 active:scale-95">⚡ {th.home.quick}</button>
 
       <section>
         <h2 className="mb-2 font-semibold text-slate-600">{th.home.worlds}</h2>
@@ -143,7 +150,7 @@ export function Home({ profile, onStart, onQuick, onSettings }: Props) {
 
 function Count({ n, label }: { n: number; label: string }) {
   return (
-    <div className="rounded-xl bg-white/15 py-2">
+    <div className="rounded-xl bg-white/10 py-2">
       <div className="text-2xl font-bold">{n}</div>
       <div className="text-xs opacity-90">{label}</div>
     </div>

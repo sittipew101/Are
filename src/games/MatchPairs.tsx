@@ -27,7 +27,7 @@ export function MatchPairs({ items, onAnswer, onDone }: GameProps) {
               <button key={t.id} disabled={t.matched} onClick={() => tap(t.id)}
                 className={`h-16 rounded-2xl border-2 text-2xl font-semibold transition active:scale-95
                   ${t.side === 'q' ? 'font-jp text-3xl' : ''}
-                  ${t.matched ? 'border-transparent bg-emerald-100 text-emerald-400' : board.selected === t.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'}
+                  ${t.matched ? 'border-transparent bg-emerald-100 text-emerald-400' : board.selected === t.id ? 'border-shu-500 bg-shu-50' : 'border-slate-200 bg-white'}
                   ${shake === t.id ? 'shake border-rose-400' : ''}`}>
                 {t.text}
               </button>

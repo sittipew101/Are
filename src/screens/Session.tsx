@@ -5,6 +5,7 @@ import { implicitRating } from '../domain/grading'
 import { xpForAnswer } from '../domain/progress'
 import type { Quest } from '../domain/planner'
 import { finishSession, recordAnswer } from '../data/repo'
+import { dayKey } from '../domain/dates'
 import { Flashcard } from '../games/Flashcard'
 import { MatchPairs } from '../games/MatchPairs'
 import { SpeedRound } from '../games/SpeedRound'
@@ -23,11 +24,12 @@ export function Session({ quest, quick, onExit }: Props) {
   const graded = useRef(new Set<string>())
   const finished = useRef(false)
   const comboRef = useRef(0)
+  const questDay = useRef(dayKey()) // the quest's own day, even if the session crosses midnight
 
   const finish = useCallback((questDone: boolean) => {
     if (finished.current) return
     finished.current = true
-    if (stats.current.answers > 0 || questDone) void finishSession(new Date(), questDone)
+    if (stats.current.answers > 0 || questDone) void finishSession(questDay.current, questDone)
   }, [])
 
   const onAnswer = useCallback((a: Answer) => {
@@ -59,7 +61,7 @@ export function Session({ quest, quick, onExit }: Props) {
           <Stat label={th.results.accuracy} value={s.answers ? `${Math.round((s.correct / s.answers) * 100)}%` : '–'} />
           <Stat label={th.results.maxCombo} value={String(s.maxCombo)} />
         </div>
-        <button onClick={onExit} className="h-14 w-full rounded-2xl bg-indigo-600 text-lg font-semibold text-white">{th.results.home}</button>
+        <button onClick={onExit} className="h-14 w-full rounded-2xl bg-shu-600 text-lg font-semibold text-white">{th.results.home}</button>
       </div>
     )
   }
@@ -71,7 +73,7 @@ export function Session({ quest, quick, onExit }: Props) {
       <div className="flex items-center gap-3">
         <button onClick={() => { finish(false); onExit() }} className="text-sm text-slate-500">✕ {th.game.exit}</button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full bg-indigo-500 transition-all" style={{ width: `${(round / rounds.length) * 100}%` }} />
+          <div className="h-full bg-shu-500 transition-all" style={{ width: `${(round / rounds.length) * 100}%` }} />
         </div>
         <span className={`w-20 text-right text-sm font-semibold ${combo >= 5 ? 'text-amber-500' : 'text-slate-400'}`}>
           {combo >= 2 ? th.game.combo(combo) : ''}
@@ -87,7 +89,7 @@ export function Session({ quest, quick, onExit }: Props) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl bg-white p-3 shadow-sm">
-      <div className="text-2xl font-bold text-indigo-600">{value}</div>
+      <div className="text-2xl font-bold text-shu-600">{value}</div>
       <div className="text-xs text-slate-500">{label}</div>
     </div>
   )

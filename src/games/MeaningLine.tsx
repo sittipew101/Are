@@ -26,7 +26,7 @@ export function MeaningLine({ item }: { item: ContentItem }) {
           onSubmit={async e => { e.preventDefault(); if (text.trim()) await saveMeaningFix(item.id, text.trim()); setEditing(false) }}>
           <input autoFocus value={text} onChange={e => setText(e.target.value)} placeholder={th.game.fixPlaceholder}
             className="flex-1 rounded-lg border border-slate-300 px-2 py-1" />
-          <button className="rounded-lg bg-indigo-600 px-3 text-white">{th.save}</button>
+          <button className="rounded-lg bg-shu-600 px-3 text-white">{th.save}</button>
         </form>
       )}
     </div>

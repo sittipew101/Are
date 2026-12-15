@@ -17,7 +17,7 @@ export default defineConfig({
         short_name: 'N5 Quest',
         description: 'ฝึกภาษาญี่ปุ่น JLPT N5 แบบเกม',
         lang: 'th',
-        theme_color: '#4f46e5',
+        theme_color: '#c73c23',
         background_color: '#f8fafc',
         display: 'standalone',
         start_url: './',
