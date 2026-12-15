@@ -1,0 +1,127 @@
+import { describe, it, expect } from 'vitest'
+import { planDay, type PlanInput } from './planner'
+import { unlockedWorlds } from './unlock'
+import { newCard } from './srs'
+import type { ContentItem, UserCard } from './types'
+
+const now = new Date('2026-12-15T03:00:00Z')
+const kana = (n: number, world = 1): ContentItem[] =>
+  Array.from({ length: n }, (_, i) => ({ id: `w${world}-${i}`, type: 'kana', world, japanese: 'あ', reading: 'あ', romaji: 'a', meaning_en: '', tags: [], jlpt_level: 5 }))
+const card = (itemId: string, due: Date): UserCard => ({ ...newCard(now), due, itemId, introducedAt: now })
+const base = (over: Partial<PlanInput> = {}): PlanInput => ({
+  today: '2026-12-15', targetDate: '2027-06-13', minutesPerDay: 30, items: kana(208), cards: {},
+  mistakes: [], recentLogs: [], unlockedWorlds: [1], now, ...over,
+})
+
+describe('planDay pacing', () => {
+  it('introduces fewer new items when more days are left', () => {
+    const soon = planDay(base({ targetDate: '2027-03-15' })).newItems.length
+    const late = planDay(base({ targetDate: '2027-12-15' })).newItems.length
+    expect(soon).toBeGreaterThan(late)
+    expect(late).toBeGreaterThan(0)
+  })
+  it('takes new items in syllabus order', () => {
+    expect(planDay(base()).newItems.slice(0, 3)).toEqual(['w1-0', 'w1-1', 'w1-2'])
+  })
+  it('never plans more than the daily budget', () => {
+    const q = planDay(base({ targetDate: '2026-12-20', minutesPerDay: 10 }))
+    expect(q.estMinutes).toBeLessThanOrEqual(10)
+  })
+  it('returns 0 new items when no unlocked content is left, without crashing', () => {
+    const items = kana(5)
+    const cards = Object.fromEntries(items.map(i => [i.id, card(i.id, new Date('2027-01-01'))]))
+    const q = planDay(base({ items, cards }))
+    expect(q.newItems).toEqual([])
+  })
+  it('does not introduce items from locked worlds', () => {
+    const q = planDay(base({ items: kana(3, 2), unlockedWorlds: [1] }))
+    expect(q.newItems).toEqual([])
+  })
+})
+
+describe('catch-up', () => {
+  it('caps overdue reviews at 70% of the budget, most overdue first', () => {
+    const items = kana(208)
+    const cards: Record<string, UserCard> = {}
+    items.slice(0, 200).forEach((it, i) => { cards[it.id] = card(it.id, new Date(now.getTime() - (i + 1) * 3600_000)) })
+    const q = planDay(base({ items, cards, minutesPerDay: 15 }))
+    expect(q.reviews.length).toBe(Math.floor((15 * 0.7) / 0.15)) // 70 of 200 due
+    expect(q.reviews[0]).toBe('w1-199') // most overdue
+    expect(q.estMinutes).toBeLessThanOrEqual(15)
+  })
+})
+
+describe('quick session', () => {
+  it('has no new items and fits in 5 minutes', () => {
+    const items = kana(208)
+    const cards = Object.fromEntries(items.slice(0, 100).map(i => [i.id, card(i.id, new Date(now.getTime() - 1000))]))
+    const q = planDay(base({ items, cards, quick: true }))
+    expect(q.newItems).toEqual([])
+    expect(q.reviews.length).toBeGreaterThan(0)
+    expect(q.estMinutes).toBeLessThanOrEqual(5)
+  })
+})
+
+describe('mistakes', () => {
+  it('adds up to 5 mistake items not already in reviews', () => {
+    const items = kana(20)
+    const cards = Object.fromEntries(items.map(i => [i.id, card(i.id, new Date('2027-01-01'))]))
+    const mistakes = items.slice(0, 8).map(i => ({ itemId: i.id, wrongCount: 1, correctSinceWrong: 0, tags: [], lastWrongAt: now }))
+    expect(planDay(base({ items, cards, mistakes })).mistakes).toHaveLength(5)
+  })
+})
+
+describe('difficulty', () => {
+  const logs = (acc: number) => Array.from({ length: 50 }, (_, i) => ({ correct: i < acc * 50 }))
+  it('low accuracy → easy + fewer new items; high → hard + more', () => {
+    const normal = planDay(base({ recentLogs: logs(0.8) }))
+    const easy = planDay(base({ recentLogs: logs(0.5) }))
+    const hard = planDay(base({ recentLogs: logs(0.96) }))
+    expect([easy.difficulty, normal.difficulty, hard.difficulty]).toEqual(['easy', 'normal', 'hard'])
+    expect(easy.newItems.length).toBeLessThan(normal.newItems.length)
+    expect(hard.newItems.length).toBeGreaterThan(normal.newItems.length)
+  })
+  it('stays normal with fewer than 10 answers', () => {
+    expect(planDay(base({ recentLogs: [{ correct: false }] })).difficulty).toBe('normal')
+  })
+})
+
+describe('feasibility', () => {
+  it('is ok with a generous target', () => {
+    expect(planDay(base({ targetDate: '2028-12-15', minutesPerDay: 60 })).feasibility.ok).toBe(true)
+  })
+  it('warns and suggests a later date when the load exceeds the minutes', () => {
+    const f = planDay(base({ targetDate: '2027-02-15', minutesPerDay: 15 })).feasibility
+    expect(f.ok).toBe(false)
+    expect(f.requiredPerDay).toBeGreaterThan(15)
+    expect(f.suggestedDate! > '2027-02-15').toBe(true)
+  })
+  it('treats a past target date as 1 day left and stays infeasible', () => {
+    const q = planDay(base({ targetDate: '2026-12-01' }))
+    expect(q.feasibility.ok).toBe(false)
+    expect(q.estMinutes).toBeLessThanOrEqual(30)
+  })
+})
+
+describe('unlockedWorlds (A1)', () => {
+  const items = [...kana(10, 1), ...kana(10, 2)]
+  const intro = (n: number) => Object.fromEntries(items.slice(0, n).map(i => [i.id, card(i.id, now)]))
+  const logs = (n: number, acc: number) => Array.from({ length: n }, (_, i) => ({ world: 1, correct: i < acc * n }))
+  it('world 1 is always unlocked', () => {
+    expect(unlockedWorlds(items, {}, [], 0.8)).toEqual([1])
+  })
+  it('unlocks world 2 when ≥80% introduced AND accuracy ≥80%', () => {
+    expect(unlockedWorlds(items, intro(8), logs(30, 0.85), 0.8)).toEqual([1, 2])
+  })
+  it('stays locked if introduced is below threshold', () => {
+    expect(unlockedWorlds(items, intro(7), logs(30, 0.9), 0.8)).toEqual([1])
+  })
+  it('stays locked if accuracy is below threshold or too few answers', () => {
+    expect(unlockedWorlds(items, intro(10), logs(30, 0.7), 0.8)).toEqual([1])
+    expect(unlockedWorlds(items, intro(10), logs(10, 1), 0.8)).toEqual([1])
+  })
+  it('only the last 50 answers of the world count', () => {
+    const old = Array.from({ length: 100 }, () => ({ world: 1, correct: false }))
+    expect(unlockedWorlds(items, intro(10), [...old, ...logs(50, 0.9)], 0.8)).toEqual([1, 2])
+  })
+})
