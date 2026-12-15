@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">95.23% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>11/11</span>
+                <span class='fraction'>20/21</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>5/5</span>
+                <span class='fraction'>17/17</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">85.71% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>4/4</span>
+                <span class='fraction'>6/7</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>8/8</span>
+                <span class='fraction'>16/16</span>
             </div>
         
             
@@ -91,13 +91,29 @@
 <a name='L26'></a><a href='#L26'>26</a>
 <a name='L27'></a><a href='#L27'>27</a>
 <a name='L28'></a><a href='#L28'>28</a>
-<a name='L29'></a><a href='#L29'>29</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">12x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -106,37 +122,69 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">8x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1491x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">58x</span>
-<span class="cline-any cline-yes">58x</span>
-<span class="cline-any cline-yes">152210x</span>
-<span class="cline-any cline-yes">30442x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">58x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">75x</span>
+<span class="cline-any cline-yes">75x</span>
+<span class="cline-any cline-yes">209765x</span>
+<span class="cline-any cline-yes">375x</span>
+<span class="cline-any cline-yes">41953x</span>
+<span class="cline-any cline-yes">375x</span>
+<span class="cline-any cline-yes">375x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">75x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">60x</span>
+<span class="cline-any cline-yes">185450x</span>
+<span class="cline-any cline-yes">37090x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">60x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { ContentItem } from './types'
 &nbsp;
-export interface WorldInfo { world: number; name: string; minNew: number; minReview: number; estimatedCount: number }
+export interface WorldInfo { world: number; name: string; minNew: number; minReview: number; estimatedCount: number; hours: number }
 &nbsp;
 // Minutes per item are estimates; estimatedCount is used until a world's content exists,
 // so the planner paces against the WHOLE N5 syllabus from day one.
 export const WORLDS: WorldInfo[] = [
-  { world: 1, name: 'คานะ', minNew: 0.5, minReview: 0.15, estimatedCount: 219 },
-  { world: 2, name: 'คำศัพท์ + คันจิ', minNew: 1, minReview: 0.25, estimatedCount: 770 },
-  { world: 3, name: 'ไวยากรณ์', minNew: 3, minReview: 0.5, estimatedCount: 80 },
-  { world: 4, name: 'การอ่าน', minNew: 5, minReview: 2, estimatedCount: 40 },
-  { world: 5, name: 'การฟัง', minNew: 4, minReview: 1.5, estimatedCount: 40 },
+// hours: the study-hour budget per skill; they add up to the old Level 4 spec's ~150 h (PEDAGOGY §0). The split is our estimate.
+  { world: 1, name: 'คานะ', minNew: 0.5, minReview: 0.15, estimatedCount: 219, hours: 15 },
+  { world: 2, name: 'คำศัพท์ + คันจิ', minNew: 1, minReview: 0.25, estimatedCount: 770, hours: 60 },
+  { world: 3, name: 'ไวยากรณ์', minNew: 3, minReview: 0.5, estimatedCount: 80, hours: 35 },
+  { world: 4, name: 'การอ่าน', minNew: 5, minReview: 2, estimatedCount: 40, hours: 20 },
+  { world: 5, name: 'การฟัง', minNew: 4, minReview: 1.5, estimatedCount: 40, hours: 20 },
 ]
 &nbsp;
 // Expected future reviews per introduced item, for load/feasibility estimates.
 export const REVIEWS_PER_ITEM = 6
 &nbsp;
-export const worldInfo = (w: number) =&gt; WORLDS[w - 1]
+export const <span class="fstat-no" title="function not covered" >worldInfo = (w</span>: number) =&gt; <span class="cstat-no" title="statement not covered" >WORLDS[w - 1]</span>
+&nbsp;
+// Minutes still needed per skill: the larger of the item estimate (teach + reviews) and the skill's hour budget
+// times the share not yet introduced. The hours cover what the items leave out (grammar study, reading, listening).
+// shortcut: the hour budget is N5's; other levels use only the item estimate until they get their own hours.
+export function skillMinutes(items: ContentItem[], introduced: (id: string) =&gt; boolean, estimates = true, worlds = WORLDS): Map&lt;number, number&gt; {
+  const out = new Map&lt;number, number&gt;()
+  for (const w of worlds) {
+    const own = items.filter(i =&gt; i.world === w.world)
+    const total = own.length || (estimates ? w.estimatedCount : 0)
+    const left = own.length ? own.filter(i =&gt; !introduced(i.id)).length : total
+    const byItems = left * (w.minNew + REVIEWS_PER_ITEM * w.minReview)
+    out.set(w.world, total &amp;&amp; estimates ? Math.max(byItems, (w.hours * 60 * left) / total) : byItems)
+  }
+  return out
+}
 &nbsp;
 // Unintroduced count per world: real content if present, else the N5 estimate (estimates = false for other levels).
 export function remainingByWorld(items: ContentItem[], introduced: (id: string) =&gt; boolean, estimates = true): Map&lt;number, number&gt; {
@@ -154,7 +202,7 @@ export function remainingByWorld(items: ContentItem[], introduced: (id: string) 
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-15T14:00:55.838Z
+                at 2026-12-15T14:17:21.166Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

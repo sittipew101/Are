@@ -1,198 +1,226 @@
 {
-  "sha": "cf550f32bad10d855ce7d71f98bc3c30177ab5ab",
-  "date": "2026-12-15T14:02:04.647Z",
+  "sha": "0f6e7367dd638a3f81437136e2b72507c0113c73",
+  "date": "2026-12-15T14:18:39.927Z",
   "status": "success",
-  "runUrl": "https://github.com/sittipew101/N5-Quest/actions/runs/49557481914",
+  "runUrl": "https://github.com/sittipew101/N5-Quest/actions/runs/49560834091",
   "tests": {
-    "total": 234,
-    "passed": 234,
+    "total": 251,
+    "passed": 251,
     "failed": 0,
     "skipped": 0,
-    "seconds": 6.286493739000001,
+    "seconds": 8.470736501,
     "files": [
+      {
+        "name": "src/App.test.tsx",
+        "total": 2,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.616498479
+      },
       {
         "name": "scripts/ci/metrics.test.ts",
         "total": 10,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.008209876
+        "seconds": 0.011036592
       },
       {
         "name": "scripts/fonts/chars.test.ts",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.043194663
+        "seconds": 0.047488816
       },
       {
         "name": "scripts/import/furigana.test.ts",
         "total": 16,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.011126197
+        "seconds": 0.014996665
       },
       {
         "name": "scripts/import/n5.test.ts",
         "total": 24,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.017219383
+        "seconds": 0.018460443
       },
       {
         "name": "src/audio/speak.test.ts",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.055780043
+        "seconds": 0.056172023
       },
       {
         "name": "src/content/content.test.ts",
         "total": 16,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.24048491
+        "seconds": 0.35965098
       },
       {
         "name": "src/data/repo.test.ts",
         "total": 20,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.282435638
+        "seconds": 0.385650875
+      },
+      {
+        "name": "src/domain/calibrate.test.ts",
+        "total": 4,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.007624251
       },
       {
         "name": "src/domain/dates.test.ts",
         "total": 5,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.00759373
+        "seconds": 0.008226453
       },
       {
         "name": "src/domain/match.test.ts",
         "total": 7,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.005735484
+        "seconds": 0.015273714
       },
       {
         "name": "src/domain/mnemonic.test.ts",
         "total": 6,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.006063722
+        "seconds": 0.009810204
       },
       {
         "name": "src/domain/placement.test.ts",
         "total": 4,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.006326646
+        "seconds": 0.012684798
       },
       {
         "name": "src/domain/planner.test.ts",
-        "total": 28,
+        "total": 31,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.020389918
+        "seconds": 0.040259084
       },
       {
         "name": "src/domain/progress.test.ts",
         "total": 11,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.007922885
+        "seconds": 0.014861232
       },
       {
         "name": "src/domain/prompt.test.ts",
-        "total": 5,
+        "total": 6,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.005728182
+        "seconds": 0.010321336
       },
       {
         "name": "src/domain/reading.test.ts",
         "total": 10,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.016488505
+        "seconds": 0.025779681
       },
       {
         "name": "src/domain/session.test.ts",
         "total": 14,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.013691463
+        "seconds": 0.015824663
       },
       {
         "name": "src/domain/srs.test.ts",
         "total": 10,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.010278196
+        "seconds": 0.020266511
+      },
+      {
+        "name": "src/domain/stats.test.ts",
+        "total": 5,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.010526508
       },
       {
         "name": "src/games/ListenChoose.test.tsx",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.739528861
+        "seconds": 0.83595262
       },
       {
         "name": "src/games/TeachInfo.test.tsx",
         "total": 4,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.196220835
+        "seconds": 0.427109126
       },
       {
         "name": "src/games/TypeReading.test.tsx",
         "total": 7,
         "failed": 0,
         "skipped": 0,
-        "seconds": 1.664864711
+        "seconds": 1.7528163
       },
       {
         "name": "src/games/games.test.tsx",
         "total": 9,
         "failed": 0,
         "skipped": 0,
-        "seconds": 1.678542884
+        "seconds": 1.820163693
       },
       {
         "name": "src/screens/Home.test.tsx",
-        "total": 4,
+        "total": 5,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.557278226
+        "seconds": 0.702716471
       },
       {
         "name": "src/screens/Settings.test.tsx",
         "total": 4,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.440286845
+        "seconds": 0.514687036
       },
       {
         "name": "src/screens/Sources.test.tsx",
         "total": 3,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.238995436
+        "seconds": 0.405463467
+      },
+      {
+        "name": "src/screens/Stats.test.tsx",
+        "total": 1,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 0.299630352
       },
       {
         "name": "src/screens/answerHandler.test.ts",
         "total": 8,
         "failed": 0,
         "skipped": 0,
-        "seconds": 0.0121065
+        "seconds": 0.010784128
       }
     ],
     "failures": []
   },
   "coverage": {
-    "lines": 70.15,
-    "statements": 67.91,
-    "functions": 70.21,
-    "branches": 66.2,
+    "lines": 72.96,
+    "statements": 70.7,
+    "functions": 73.54,
+    "branches": 68.35,
     "files": {
       "scripts/build-kana.ts": 0,
       "scripts/ci/ci.ts": 0,
@@ -203,11 +231,12 @@
       "scripts/import/fetch.ts": 0,
       "scripts/import/furigana.ts": 97.43,
       "scripts/import/n5.ts": 100,
-      "src/App.tsx": 0,
+      "src/App.tsx": 87.09,
       "src/audio/speak.ts": 57.89,
       "src/content/index.ts": 100,
       "src/data/db.ts": 100,
       "src/data/repo.ts": 100,
+      "src/domain/calibrate.ts": 100,
       "src/domain/dates.ts": 100,
       "src/domain/grading.ts": 100,
       "src/domain/match.ts": 100,
@@ -220,6 +249,7 @@
       "src/domain/reading.ts": 100,
       "src/domain/session.ts": 100,
       "src/domain/srs.ts": 100,
+      "src/domain/stats.ts": 100,
       "src/domain/syllabus.ts": 100,
       "src/domain/types.ts": 100,
       "src/domain/unlock.ts": 100,
@@ -233,27 +263,28 @@
       "src/games/TeachInfo.tsx": 100,
       "src/games/TypeReading.tsx": 91.3,
       "src/games/types.ts": 100,
-      "src/i18n/th.ts": 57.14,
+      "src/i18n/th.ts": 62.5,
       "src/screens/Home.tsx": 87.23,
       "src/screens/Onboarding.tsx": 6.25,
       "src/screens/Session.tsx": 0,
       "src/screens/Settings.tsx": 64.28,
       "src/screens/Sources.tsx": 100,
+      "src/screens/Stats.tsx": 96,
       "src/screens/answerHandler.ts": 100,
       "src/ui/ChoiceGrid.tsx": 100,
       "src/ui/JpText.tsx": 100,
       "src/ui/settings.ts": 100,
-      "src/ui/toast.tsx": 27.27
+      "src/ui/toast.tsx": 81.81
     }
   },
   "bundle": {
-    "gzip": 232408,
-    "raw": 868664,
+    "gzip": 234504,
+    "raw": 876505,
     "fonts": 446660,
     "files": {
       "index.html": {
         "raw": 686,
-        "gzip": 382
+        "gzip": 381
       },
       "manifest.webmanifest": {
         "raw": 450,
@@ -271,13 +302,13 @@
         "raw": 15112,
         "gzip": 5191
       },
-      "assets/index.css": {
-        "raw": 21053,
-        "gzip": 5101
-      },
       "assets/index.js": {
-        "raw": 829543,
-        "gzip": 220443
+        "raw": 836269,
+        "gzip": 222315
+      },
+      "assets/index.css": {
+        "raw": 22168,
+        "gzip": 5326
       }
     }
   },
@@ -286,7 +317,7 @@
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 90,
-    "html": "localhost-index_html-2026_12_15_14_01_40.report.html"
+    "html": "localhost-index_html-2026_12_15_14_18_13.report.html"
   },
   "pwa": {
     "manifest": true,
