@@ -36,3 +36,20 @@ describe('makeChoices', () => {
     expect(makeChoices('a', ['a', 'i'], Math.random).sort()).toEqual(['a', 'i'])
   })
 })
+
+describe('buildRounds: match boards never show two tiles that look the same', () => {
+  const spelling = (id: string) => ({ 'v-mae': '前', 'kj-前': '前', 'v-ue': '上', 'kj-上': '上' })[id] ?? id
+  it('keeps a word and its same-spelled kanji off one new-item board (both still on the flashcards)', () => {
+    const r = buildRounds({ reviews: [], mistakes: [], newItems: ['v-mae', 'kj-前', 'v-ue', 'kj-上', 'v-x'] }, 'normal', spelling)
+    expect(r[0]).toEqual({ game: 'flashcard', itemIds: ['v-mae', 'kj-前', 'v-ue', 'kj-上', 'v-x'], learn: true })
+    expect(r[1]).toEqual({ game: 'match', itemIds: ['v-mae', 'v-ue', 'v-x'] })
+  })
+  it('drops the board when fewer than 3 distinct tiles remain', () => {
+    const r = buildRounds({ reviews: [], mistakes: [], newItems: ['v-mae', 'kj-前', 'v-ue', 'kj-上'] }, 'normal', spelling)
+    expect(r.map(x => x.game)).toEqual(['flashcard'])
+  })
+  it('splits review matches the same way and falls back to a flashcard round', () => {
+    const r = buildRounds({ reviews: ['v-mae', 'kj-前', 'v-ue', 'kj-上', 'v-x', 'v-y'], mistakes: [], newItems: [] }, 'normal', spelling)
+    expect(r).toEqual([{ game: 'match', itemIds: ['v-mae', 'v-ue', 'v-x', 'v-y'] }, { game: 'flashcard', itemIds: ['kj-前', 'kj-上'] }])
+  })
+})

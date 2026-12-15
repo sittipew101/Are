@@ -8,13 +8,14 @@ import type { GameProps } from './types'
 const SECONDS = 45
 
 // Timed multiple choice. Items not reached before time runs out are simply not graded (stay due).
-export function SpeedRound({ items, pool, onAnswer, onDone }: GameProps & { pool: string[] }) {
+export function SpeedRound({ items, view, onAnswer, onDone }: GameProps) {
   const [i, setI] = useState(0)
   const [left, setLeft] = useState(SECONDS)
   const [reveal, setReveal] = useState<{ answer: string; picked: string } | null>(null)
   const shownAt = useRef(Date.now())
   const item = items[i]
-  const options = useMemo(() => makeChoices(item.romaji, pool, Math.random), [item, pool])
+  const answer = view.answer(item)
+  const options = useMemo(() => makeChoices(answer, view.pool(item), Math.random), [answer, item, view])
 
   useEffect(() => {
     if (left <= 0) { onDone(); return }
@@ -26,14 +27,14 @@ export function SpeedRound({ items, pool, onAnswer, onDone }: GameProps & { pool
   const choose = async (o: string) => {
     if (busy) return
     setBusy(true)
-    const ok = await onAnswer({ itemId: item.id, game: 'speed', correct: o === item.romaji, ms: Date.now() - shownAt.current })
+    const ok = await onAnswer({ itemId: item.id, game: 'speed', correct: o === answer, ms: Date.now() - shownAt.current })
     setBusy(false)
     if (!ok) return
-    setReveal({ answer: item.romaji, picked: o })
+    setReveal({ answer, picked: o })
     setTimeout(() => {
       if (i + 1 >= items.length) return onDone()
       setReveal(null); setI(i + 1); shownAt.current = Date.now()
-    }, o === item.romaji ? 350 : 1100)
+    }, o === answer ? 350 : 1100)
   }
 
   return (
@@ -46,7 +47,8 @@ export function SpeedRound({ items, pool, onAnswer, onDone }: GameProps & { pool
         <div className="h-full bg-amber-400 transition-all" style={{ width: `${(left / SECONDS) * 100}%` }} />
       </div>
       <div className="flex min-h-56 items-center justify-center rounded-3xl bg-white shadow-sm">
-        <JpText ja={item.japanese} className="text-8xl" />
+        <JpText ja={item.japanese} reading={item.reading} ruby={item.ruby} forceFurigana={view.showReading(item)}
+          className={item.japanese.length <= 2 ? 'text-8xl' : item.japanese.length <= 4 ? 'text-6xl' : 'text-4xl'} />
       </div>
       <ChoiceGrid options={options} onPick={choose} reveal={reveal} />
     </div>

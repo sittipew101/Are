@@ -17,6 +17,8 @@ describe('Sources screen', () => {
       'https://github.com/stephenmk/yomitan-jlpt-vocab',
       'https://tatoeba.org/',
       'https://creativecommons.org/licenses/by-sa/4.0/',
+      'https://github.com/takuyaa/kuromoji.js',
+      'https://fonts.google.com/noto',
     ]) expect(hrefs).toContain(url)
     expect(screen.getByText(/ความหมายภาษาไทยเป็นฉบับร่าง/)).toBeTruthy()
   })

@@ -28,13 +28,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
-        // Noto Sans JP ships ~100 unicode-range chunks; cache only the ones a page actually uses.
-        runtimeCaching: [{
-          urlPattern: ({ url }) => url.pathname.endsWith('.woff2'),
-          handler: 'CacheFirst',
-          options: { cacheName: 'fonts', expiration: { maxEntries: 200 } },
-        }],
+        // Fonts are subset to the app's characters (~0.4 MB), so they are precached for offline use.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
       },
     }),
   ],

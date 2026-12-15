@@ -3,8 +3,8 @@ import { newBoard, pick } from '../domain/match'
 import { th } from '../i18n/th'
 import type { GameProps } from './types'
 
-export function MatchPairs({ items, onAnswer, onDone }: GameProps) {
-  const [board, setBoard] = useState(() => newBoard(items.map(i => ({ itemId: i.id, prompt: i.japanese, answer: i.romaji }))))
+export function MatchPairs({ items, view, onAnswer, onDone }: GameProps) {
+  const [board, setBoard] = useState(() => newBoard(items.map(i => ({ itemId: i.id, prompt: view.prompt(i), answer: view.answer(i) }))))
   const [shake, setShake] = useState<string | null>(null)
   const cols = useMemo(() => (['q', 'a'] as const).map(side => board.tiles.filter(t => t.side === side)), [board])
 
@@ -31,9 +31,9 @@ export function MatchPairs({ items, onAnswer, onDone }: GameProps) {
         {cols.map((tiles, c) => (
           <div key={c} className="flex flex-col gap-3">
             {tiles.map(t => (
-              <button key={t.id} disabled={t.matched} onClick={() => tap(t.id)}
-                className={`h-16 rounded-2xl border-2 text-2xl font-semibold transition active:scale-95
-                  ${t.side === 'q' ? 'font-jp text-3xl' : ''}
+              <button key={t.id} lang={t.side === 'q' ? 'ja' : undefined} disabled={t.matched} onClick={() => tap(t.id)}
+                className={`min-h-16 rounded-2xl border-2 px-2 font-semibold leading-snug transition active:scale-95
+                  ${t.side === 'q' ? `font-jp ${t.text.length <= 2 ? 'text-3xl' : 'text-xl'}` : t.text.length <= 4 ? 'text-2xl' : 'text-base'}
                   ${t.matched ? 'border-transparent bg-emerald-100 text-emerald-400' : board.selected === t.id ? 'border-shu-500 bg-shu-50' : 'border-slate-200 bg-white'}
                   ${shake === t.id ? 'shake border-rose-400' : ''}`}>
                 {t.text}

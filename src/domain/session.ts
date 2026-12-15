@@ -5,16 +5,30 @@ export interface Round { game: 'flashcard' | 'match' | 'speed'; itemIds: string[
 
 const chunk = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
 
-export function buildRounds(q: { reviews: string[]; mistakes: string[]; newItems: string[] }, difficulty: Difficulty): Round[] {
+// First item of each spelling, and the rest: a match board must not show two tiles that look the same (word 前 / kanji 前).
+function distinct(ids: string[], spellingOf: (id: string) => string): [string[], string[]] {
+  const seen = new Set<string>(), keep: string[] = [], rest: string[] = []
+  for (const id of ids) (seen.has(spellingOf(id)) ? rest : keep).push(id), seen.add(spellingOf(id))
+  return [keep, rest]
+}
+
+export function buildRounds(
+  q: { reviews: string[]; mistakes: string[]; newItems: string[] }, difficulty: Difficulty, spellingOf: (id: string) => string = id => id,
+): Round[] {
   const rounds: Round[] = []
   const review = [...q.reviews, ...q.mistakes]
   if (difficulty === 'easy') chunk(review, 10).forEach(itemIds => rounds.push({ game: 'flashcard', itemIds }))
   else
-    chunk(review, 6).forEach((itemIds, i) =>
-      rounds.push({ game: itemIds.length < 3 ? 'flashcard' : i % 2 ? 'speed' : 'match', itemIds }))
+    chunk(review, 6).forEach((itemIds, i) => {
+      const game = i % 2 ? 'speed' : 'match'
+      const [keep, rest] = game === 'match' ? distinct(itemIds, spellingOf) : [itemIds, []]
+      if (keep.length >= 3) rounds.push({ game, itemIds: keep }); else rest.unshift(...keep)
+      if (rest.length) rounds.push({ game: 'flashcard', itemIds: rest })
+    })
   for (const itemIds of chunk(q.newItems, 5)) {
     rounds.push({ game: 'flashcard', itemIds, learn: true })
-    if (itemIds.length >= 3) rounds.push({ game: 'match', itemIds })
+    const [keep] = distinct(itemIds, spellingOf)
+    if (keep.length >= 3) rounds.push({ game: 'match', itemIds: keep })
   }
   return rounds
 }

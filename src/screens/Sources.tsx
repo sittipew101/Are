@@ -7,6 +7,8 @@ const SOURCES = [
   { name: 'JLPT N5 list — Jonathan Waller', what: th.sources.waller, url: 'https://www.tanos.co.uk/jlpt/', license: 'CC BY' },
   { name: 'yomitan-jlpt-vocab — stephenmk', what: th.sources.yomitan, url: 'https://github.com/stephenmk/yomitan-jlpt-vocab', license: 'CC BY-SA 4.0' },
   { name: 'Tatoeba (Tanaka Corpus)', what: th.sources.tatoeba, url: 'https://tatoeba.org/', license: 'CC BY 2.0 FR' },
+  { name: 'kuromoji.js + IPADIC', what: th.sources.kuromoji, url: 'https://github.com/takuyaa/kuromoji.js', license: 'Apache-2.0 / IPADIC licence' },
+  { name: 'Noto Sans JP / Noto Sans Thai', what: th.sources.fonts, url: 'https://fonts.google.com/noto', license: 'SIL OFL 1.1' },
 ]
 
 const Link = ({ href, children }: { href: string; children: React.ReactNode }) => (

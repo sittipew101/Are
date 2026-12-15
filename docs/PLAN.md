@@ -87,7 +87,7 @@ User data (Dexie `n5quest`):
 - Home's "today" refreshes on focus/visibility only: a desktop tab left focused overnight keeps yesterday until refocused.
 - No router: the phone back button leaves the app.
 - ~~Extended katakana~~ done in 2a (11 items; ウォ left out, its romaji clashes with ヲ).
-- Japanese font chunks are cached on first use: a glyph never seen online falls back to the system font offline.
+- ~~Japanese font chunks cached on first use~~ done in 2b-1: fonts subset to the app's characters and precached.
 - Difficulty/unlock read only the latest 500 answers (`LOG_WINDOW`): switch to per-world indexed queries if needed.
 - PWA install not yet tested on a real phone.
 
